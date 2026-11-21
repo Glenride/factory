@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brotherhood — a 30-day path for men in their 20s</title>
+<style>
+  :root {
+    --ink: #14171c;
+    --paper: #f4f2ee;
+    --card: #ffffff;
+    --line: #d6d2c8;
+    --accent: #b4530f;
+    --done: #2f6b46;
+    --muted: #6b7280;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.45;
+  }
+  header {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--line);
+    background: var(--card);
+  }
+  header h1 { margin: 0 0 6px; font-size: 22px; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; }
+  #status { margin-top: 10px; font-size: 13px; color: var(--ink); }
+  main { max-width: 900px; margin: 0 auto; padding: 20px 24px 40px; }
+  section {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 20px;
+  }
+  section h2 { margin: 0 0 4px; font-size: 18px; }
+  section h2 span { color: var(--accent); }
+  section p.lede { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
+  .q { margin: 12px 0; }
+  .q p { margin: 0 0 6px; font-weight: 600; font-size: 14px; }
+  .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .opts label { font-size: 13px; border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; }
+  .opts input { margin-right: 6px; }
+  button {
+    background: var(--accent);
+    color: #fff;
+    border: 0;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  button[disabled] { background: var(--muted); cursor: not-allowed; }
+  .error { color: #9b1c1c; font-size: 13px; margin: 10px 0 0; }
+  .meta { display: flex; flex-wrap: wrap; gap: 12px; margin: 12px 0; font-size: 13px; }
+  .meta div { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+  ul.weeks { list-style: none; margin: 0; padding: 0; }
+  ul.weeks li {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px;
+    margin: 10px 0;
+  }
+  ul.weeks li.done { border-color: var(--done); }
+  ul.weeks li.locked { opacity: .55; }
+  .week-head { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+  .week-head strong { font-size: 14px; }
+  .tag { font-size: 12px; color: var(--muted); }
+  .tag.open { color: var(--accent); }
+  .tag.done { color: var(--done); }
+  .check { margin: 8px 0 0; display: flex; flex-direction: column; gap: 6px; }
+  .check label { font-size: 13px; }
+  .check input[disabled] { opacity: .5; }
+  .check .done-item { color: var(--done); }
+  form.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 10px; }
+  input[type=text], select, textarea {
+    font: inherit;
+    font-size: 13px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+  textarea { width: 100%; min-height: 60px; }
+  #wins { margin: 12px 0 0; padding: 0; list-style: none; }
+  #wins li { border: 1px solid var(--line); border-radius: 8px; padding: 10px; margin: 8px 0; font-size: 13px; }
+  #wins li em { display: block; color: var(--done); margin-top: 4px; }
+  #feedback { margin: 12px 0 0; font-size: 13px; color: var(--done); }
+  .bars { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 12px; font-size: 13px; }
+  .bars div { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+  .note { font-size: 12px; color: var(--muted); margin-top: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Brotherhood — a 30-day path for men in their 20s</h1>
+  <p>Answer five questions, get a 30-day path, report your wins, unlock the next mission.</p>
+  <p id="status">Status: no diagnosis yet. Step 1 — Diagnose.</p>
+</header>
+<main>
+  <section id="diagnose">
+    <h2><span>Step 1.</span> Diagnose</h2>
+    <p class="lede">Five honest questions about work, people, health, purpose, and the time you really have.</p>
+    <form id="quiz">
+      <div class="q">
+        <p>1. Where are you with work right now?</p>
+        <div class="opts">
+          <label><input type="radio" name="work" value="0">Drifting — no direction</label>
+          <label><input type="radio" name="work" value="1">A job I don't want, but I stay</label>
+          <label><input type="radio" name="work" value="2">Work is fine, I want more</label>
+        </div>
+      </div>
+      <div class="q">
+        <p>2. How many people could you call at 2 a.m.?</p>
+        <div class="opts">
+          <label><input type="radio" name="relationships" value="0">Nobody</label>
+          <label><input type="radio" name="relationships" value="1">One or two</label>
+          <label><input type="radio" name="relationships" value="2">A real circle</label>
+        </div>
+      </div>
+      <div class="q">
+        <p>3. In the last seven days, how much movement did you actually get?</p>
+        <div class="opts">
+          <label><input type="radio" name="health" value="0">None</label>
+          <label><input type="radio" name="health" value="1">A few times</label>
+          <label><input type="radio" name="health" value="2">Most days</label>
+        </div>
+      </div>
+      <div class="q">
+        <p>4. Do you know what you are working toward?</p>
+        <div class="opts">
+          <label><input type="radio" name="purpose" value="0">No idea</label>
+          <label><input type="radio" name="purpose" value="1">A vague idea</label>
+          <label><input type="radio" name="purpose" value="2">Yes, clearly</label>
+        </div>
+      </div>
+      <div class="q">
+        <p>5. How much time can you honestly give this week?</p>
+        <div class="opts">
+          <label><input type="radio" name="time" value="0">Under 30 minutes</label>
+          <label><input type="radio" name="time" value="1">About an hour</label>
+          <label><input type="radio" name="time" value="2">Two hours or more</label>
+        </div>
+      </div>
+      <button type="submit">Build my path</button>
+      <p class="error" id="quiz-error"></p>
+    </form>
+  </section>
+
+  <section id="path" hidden>
+    <h2><span>Step 2.</span> Your 30-day path</h2>
+    <p class="lede" id="diagnosis-summary"></p>
+    <div class="meta">
+      <div><strong>One skill</strong><br><span id="skill-out">—</span></div>
+      <div><strong>Daily time</strong><br><span id="time-out">—</span></div>
+      <div><strong>Accountability partner</strong><br><span id="partner-out">not set — add one below</span></div>
+    </div>
+    <ul class="weeks" id="weeks"></ul>
+  </section>
+
+  <section id="mentor">
+    <h2><span>Find a</span> brother or mentor</h2>
+    <p class="lede">One person, named, with one thing they can help you with. No accounts, no inboxes.</p>
+    <form id="mentor-form" class="row">
+      <input type="text" id="mentor-name" placeholder="Name of the brother or mentor" aria-label="Name of the brother or mentor">
+      <select id="mentor-help" aria-label="What they can help with">
+        <option value="work">work</option>
+        <option value="relationships">showing up</option>
+        <option value="health">training</option>
+        <option value="purpose">finishing the project</option>
+        <option value="accountability">checking in weekly</option>
+      </select>
+      <button type="submit">Add as my accountability partner</button>
+    </form>
+    <p class="error" id="mentor-error"></p>
+    <p class="note" id="mentor-note">No partner yet. The path needs one name you can actually meet.</p>
+  </section>
+
+  <section id="progress" hidden>
+    <h2><span>Step 3.</span> Progress</h2>
+    <p class="lede">Log the win for the week you have unlocked. Your brother answers back with one line, and the next mission opens.</p>
+    <form id="win-form">
+      <label for="win-week">Week</label>
+      <select id="win-week"></select>
+      <textarea id="win-text" placeholder="What did you actually do this week?"></textarea>
+      <button type="submit">Report this week's win</button>
+    </form>
+    <p class="error" id="win-error"></p>
+    <p id="feedback"></p>
+    <div class="bars">
+      <div>Weeks completed: <strong id="weeks-done">0</strong> of 4</div>
+      <div>Wins logged: <strong id="wins-count">0</strong></div>
+      <div>Checklist items done: <strong id="items-done">0</strong> of 12</div>
+      <div>Next mission: <strong id="next-mission">—</strong></div>
+    </div>
+    <ul id="wins"></ul>
+  </section>
+  <p class="note">Static prototype: everything happens in this page. No accounts, no servers, no data leaves the browser.</p>
+</main>
+<script>
+const PLAN = {
+  work: {
+    skill: "Ask clearly: 10 outreach notes a week, one 15-minute call a week",
+    weeks: [
+      { mission: "Write one page: what you can do, and what you want next.", checklist: ["Draft the page", "Read it out loud once", "Send it to one person"] },
+      { mission: "Send 10 outreach notes to people already doing that work.", checklist: ["List 10 names", "Send 5 notes", "Send the other 5"] },
+      { mission: "Do one small job that proves the skill, paid or free.", checklist: ["Pick the job", "Do it", "Write down the result"] },
+      { mission: "Show the work to one person and ask for the next step.", checklist: ["Pick the person", "Show it", "Ask for the next step"] }
+    ]
+  },
+  relationships: {
+    skill: "Show up on the same day, in the same place, every week",
+    weeks: [
+      { mission: "Pick a day and a place you can be at every week.", checklist: ["Choose the day", "Choose the place", "Write it down"] },
+      { mission: "Invite one person. Meet. No phones for the first 30 minutes.", checklist: ["Send the invite", "Show up", "Put the phone away"] },
+      { mission: "Bring someone new to the same day and place.", checklist: ["Find the new person", "Confirm the meetup", "Show up again"] },
+      { mission: "Ask each of them one real question about what they are trying to do.", checklist: ["Ask person one", "Ask person two", "Write both answers down"] }
+    ]
+  },
+  health: {
+    skill: "Train three times a week, same two movements",
+    weeks: [
+      { mission: "Pick two movements and do them three times this week.", checklist: ["Pick the movements", "Session 1", "Session 2 and 3"] },
+      { mission: "Walk 30 minutes twice, phone not in your hand.", checklist: ["Walk once", "Walk again", "Leave the phone home"] },
+      { mission: "Sleep to one fixed time for seven days.", checklist: ["Set the time", "Hold it four nights", "Hold it seven nights"] },
+      { mission: "Repeat week 1 and count the reps.", checklist: ["Do session 1", "Do session 2", "Write the numbers down"] }
+    ]
+  },
+  purpose: {
+    skill: "Finish one project instead of starting three",
+    weeks: [
+      { mission: "Write down the one thing you would actually want to build.", checklist: ["Name it in one sentence", "List the first step", "Put it where you can see it"] },
+      { mission: "Do the smallest version of it once.", checklist: ["Define the smallest version", "Do it", "Note what broke"] },
+      { mission: "Show it to two people and take the criticism.", checklist: ["Show person one", "Show person two", "Fix one thing"] },
+      { mission: "Set the next 30 days: same project, next step.", checklist: ["Write the next step", "Pick the date", "Tell your partner"] }
+    ]
+  }
+};
+
+const AREAS = ["work", "relationships", "health", "purpose"];
+const QUESTION_NO = { work: 1, relationships: 2, health: 3, purpose: 4, time: 5 };
+const TIME_LABEL = ["30 minutes a day", "45 minutes a day", "60 minutes a day"];
+const FEEDBACK = [
+  "You showed up. That is the hard part. Week 2 is repeating it, not perfecting it.",
+  "Consistency beats intensity. Keep the same day and the same time.",
+  "Ask what you got wrong this week, then fix one thing, not five.",
+  "Finish it. Write the next 30 days down before you stop."
+];
+
+const state = {
+  area: null,
+  partner: null,
+  weeks: [],
+  wins: []
+};
+
+function setText(id, value) {
+  document.getElementById(id).textContent = value;
+}
+
+function checkedAnswer(name) {
+  const input = document.querySelector('input[name="' + name + '"]:checked');
+  return input ? Number(input.value) : null;
+}
+
+function buildPath() {
+  const answers = {};
+  const missing = [];
+  ["work", "relationships", "health", "purpose", "time"].forEach(function (key) {
+    const value = checkedAnswer(key);
+    if (value === null) {
+      missing.push(key);
+    } else {
+      answers[key] = value;
+    }
+  });
+
+  if (missing.length) {
+    setText("quiz-error", "Question " + QUESTION_NO[missing[0]] + " is blank. Answer all five to build a path.");
+    return;
+  }
+
+  setText("quiz-error", "");
+  let weakest = AREAS[0];
+  AREAS.forEach(function (area) {
+    if (answers[area] < answers[weakest]) weakest = area;
+  });
+
+  state.area = weakest;
+  state.weeks = PLAN[weakest].weeks.map(function (week, i) {
+    return {
+      week: i + 1,
+      mission: week.mission,
+      checklist: week.checklist.map(function (item) { return { text: item, done: false }; }),
+      status: i === 0 ? "open" : "locked",
+      win: null,
+      feedback: null
+    };
+  });
+
+  document.getElementById("path").hidden = false;
+  document.getElementById("progress").hidden = false;
+  setText("diagnosis-summary",
+    "Weakest area from your answers: " + weakest + ". The 30 days start there, one mission per week.");
+  setText("skill-out", PLAN[weakest].skill);
+  setText("time-out", TIME_LABEL[answers.time]);
+  render();
+}
+
+function render() {
+  const list = document.getElementById("weeks");
+  list.innerHTML = "";
+
+  state.weeks.forEach(function (week) {
+    const li = document.createElement("li");
+    if (week.status !== "open") li.className = week.status;
+
+    const head = document.createElement("div");
+    head.className = "week-head";
+    const title = document.createElement("strong");
+    title.textContent = "Week " + week.week + ": " + week.mission;
+    const tag = document.createElement("span");
+    tag.className = "tag " + week.status;
+    tag.textContent = week.status === "done" ? "done" : week.status === "open" ? "unlocked" : "locked until the previous win is reported";
+    head.appendChild(title);
+    head.appendChild(tag);
+    li.appendChild(head);
+
+    const check = document.createElement("ul");
+    check.className = "check";
+    week.checklist.forEach(function (item, index) {
+      const label = document.createElement("label");
+      if (item.done) label.className = "done-item";
+      const box = document.createElement("input");
+      box.type = "checkbox";
+      box.dataset.week = week.week;
+      box.dataset.item = index;
+      box.checked = item.done;
+      box.disabled = week.status === "locked";
+      label.appendChild(box);
+      label.appendChild(document.createTextNode(" " + item.text));
+      check.appendChild(label);
+    });
+    li.appendChild(check);
+
+    if (week.win) {
+      const winLine = document.createElement("div");
+      winLine.className = "tag done";
+      winLine.textContent = "Reported win: " + week.win;
+      li.appendChild(winLine);
+    }
+
+    list.appendChild(li);
+  });
+
+  const itemsDone = state.weeks.reduce(function (total, week) {
+    return total + week.checklist.filter(function (item) { return item.done; }).length;
+  }, 0);
+  const weeksDone = state.weeks.filter(function (week) { return week.status === "done"; }).length;
+  const openWeek = state.weeks.find(function (week) { return week.status === "open"; });
+
+  setText("weeks-done", String(weeksDone));
+  setText("wins-count", String(state.wins.length));
+  setText("items-done", String(itemsDone));
+  setText("next-mission", state.weeks.length === 0
+    ? "not built yet — answer the five questions in step 1"
+    : openWeek ? "week " + openWeek.week + " — " + openWeek.mission : "path complete — set the next 30 days");
+
+  const select = document.getElementById("win-week");
+  select.innerHTML = "";
+  state.weeks.forEach(function (week) {
+    if (week.status === "open") {
+      const option = document.createElement("option");
+      option.value = String(week.week);
+      option.textContent = "Week " + week.week;
+      select.appendChild(option);
+    }
+  });
+
+  const progress = state.weeks.length
+    ? "diagnosis " + state.area + " · " + weeksDone + " of 4 weeks done · " +
+      (openWeek ? "week " + openWeek.week + " unlocked" : "path complete")
+    : "no diagnosis yet. Step 1 — Diagnose";
+  setText("status", "Status: " + progress + " · partner " + (state.partner ? state.partner.name : "not set"));
+
+  const winsList = document.getElementById("wins");
+  winsList.innerHTML = "";
+  state.wins.forEach(function (win) {
+    const li = document.createElement("li");
+    li.textContent = "Week " + win.week + ": " + win.text;
+    const line = document.createElement("em");
+    line.textContent = weekByNumber(win.week).feedback;
+    li.appendChild(line);
+    winsList.appendChild(li);
+  });
+
+  const lastWin = state.wins[state.wins.length - 1];
+  setText("feedback", lastWin
+    ? weekByNumber(lastWin.week).feedback + " · " +
+      (openWeek ? "Week " + openWeek.week + " unlocked." : "30 days done. Write the next 30 days.")
+    : "");
+}
+
+function weekByNumber(number) {
+  return state.weeks.find(function (week) { return week.week === number; });
+}
+
+document.getElementById("quiz").addEventListener("submit", function (event) {
+  event.preventDefault();
+  buildPath();
+});
+
+document.getElementById("weeks").addEventListener("change", function (event) {
+  const box = event.target;
+  if (box.type !== "checkbox") return;
+  const week = weekByNumber(Number(box.dataset.week));
+  if (!week || week.status === "locked") return;
+  week.checklist[Number(box.dataset.item)].done = box.checked;
+  render();
+});
+
+document.getElementById("mentor-form").addEventListener("submit", function (event) {
+  event.preventDefault();
+  const name = document.getElementById("mentor-name").value.trim();
+  if (!name) {
+    setText("mentor-error", "No name given. A partner needs a person you can actually meet.");
+    return;
+  }
+  const helpSelect = document.getElementById("mentor-help");
+  setText("mentor-error", "");
+  state.partner = { name: name, help: helpSelect.options[helpSelect.selectedIndex].textContent };
+  setText("partner-out", state.partner.name + " — " + state.partner.help);
+  setText("mentor-note", "Partner set: " + state.partner.name + " (" + state.partner.help + "). Meet once a week, same day, same place.");
+  render();
+});
+
+document.getElementById("win-form").addEventListener("submit", function (event) {
+  event.preventDefault();
+  const week = weekByNumber(Number(document.getElementById("win-week").value));
+  const text = document.getElementById("win-text").value.trim();
+
+  if (!week || week.status !== "open") {
+    setText("win-error", "That week is not unlocked. Report the win for the week marked unlocked.");
+    return;
+  }
+  if (!text) {
+    setText("win-error", "Nothing reported. Write what you actually did this week.");
+    return;
+  }
+  const undone = week.checklist.filter(function (item) { return !item.done; }).length;
+  if (undone) {
+    setText("win-error", "Week " + week.week + " checklist: " + undone + " item(s) still unticked. Tick them, then report the win.");
+    return;
+  }
+
+  setText("win-error", "");
+  week.win = text;
+  week.status = "done";
+  week.feedback = (state.partner ? state.partner.name : "Brother") + ": " + FEEDBACK[week.week - 1];
+  const next = weekByNumber(week.week + 1);
+  if (next) next.status = "open";
+  state.wins.push({ week: week.week, text: text });
+  document.getElementById("win-text").value = "";
+  render();
+});
+</script>
+</body>
+</html>
