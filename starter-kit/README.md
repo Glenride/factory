@@ -62,9 +62,9 @@ Sign-in and billing need the steps below first.
 
 ## WorkOS setup (sign-in)
 
-1. In the WorkOS dashboard, create an application (or reuse the factory's)
-   and copy the **Client ID** and **API Key** into `.env`
-   (`WORKOS_CLIENT_ID`, `WORKOS_API_KEY`).
+1. All factory apps share the one Albert Pass WorkOS application — do not
+   create a per-app application. Copy the Albert Pass **Client ID** and
+   **API Key** into `.env` (`WORKOS_CLIENT_ID`, `WORKOS_API_KEY`).
 2. Under **Redirects** in the WorkOS dashboard, add:
    - Sign-in callback: `http://localhost:8000/authenticate` (and the
      production URL later — it must match `WORKOS_REDIRECT_URL` exactly).
@@ -73,8 +73,8 @@ Sign-in and billing need the steps below first.
 3. The session is Laravel's own (see `SESSION_LIFETIME` in `.env`);
    WorkOS holds no session on the kit's behalf.
 
-Each factory app should have its own WorkOS application (own client ID), so
-sign-in, redirect URLs, and SSO settings stay per-app.
+All factory apps share the Albert Pass WorkOS application (one client ID
+for every app); each app registers only its own redirect URLs under it.
 
 ## Stripe setup (billing)
 
@@ -164,8 +164,9 @@ on the iMac.
 2. Set the app's identity: `APP_NAME`, `APP_SLUG` (the project folder
    name), `DB_SCHEMA` (same slug), and the theme values from the
    preproduction branding step. Drop in the logo.
-3. Set up the app's WorkOS application and Stripe products/prices (see
-   above) and fill in `.env`. Never commit a filled-in `.env`.
+3. Register the app's redirect URLs under the shared Albert Pass WorkOS
+   application, set up its Stripe products/prices (see above), and fill in
+   `.env`. Never commit a filled-in `.env`.
 4. Add the app's features per its PRD: routes in `routes/web.php`,
    controllers in `app/Http/Controllers`, pages in `resources/views`,
    tables in `database/migrations`, models in `app/Models`.
@@ -177,10 +178,10 @@ on the iMac.
 
 - Its features, per its PRD (pages, routes, controllers, models,
   migrations). The kit is the foundation, not the product.
-- Its own WorkOS application (client ID, redirect URLs for its domain)
-  and its own Stripe products/prices (Price IDs in `.env`).
-- Its production host: any PHP 8.2+ host that can reach the shared
-  database (or run disconnected). Set `APP_DEBUG=false`,
+- Its redirect URLs registered under the shared Albert Pass WorkOS
+  application, and its own Stripe products/prices (Price IDs in `.env`).
+- Its production host: the iMac, which can reach the shared database.
+  Set `APP_DEBUG=false`,
   `SESSION_SECURE_COOKIE=true`, and a real `APP_KEY` in production.
   `php artisan serve` is for development only.
 - Any per-app webhook handling beyond Cashier's defaults, via the
@@ -225,8 +226,8 @@ Nov 21, 2026):
 
 Not yet verified (needs real credentials, none exist in this repo):
 
-- A real WorkOS sign-in end to end (real WorkOS application, real
-  client ID / API key, real callback). The code exchange path is
+- A real WorkOS sign-in end to end (the Albert Pass WorkOS application,
+  real client ID / API key, real callback). The code exchange path is
   written against the installed SDK, but no live WorkOS account was
   exercised.
 - A real Stripe Checkout subscription and webhook delivery with test
