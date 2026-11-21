@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unseen Places — offline, no-camera spaces</title>
+<style>
+  :root {
+    --ink: #1b1c1e;
+    --muted: #6b6f73;
+    --line: #d8d8d4;
+    --paper: #f7f6f2;
+    --card: #ffffff;
+    --dark: #101113;
+    --unseen: #1f6f5c;
+    --listed: #8a6d3b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.5;
+  }
+  main { max-width: 900px; margin: 0 auto; padding: 24px 20px 48px; }
+  h1 { font-size: 1.6rem; margin: 0 0 6px; }
+  h2 { font-size: 1.1rem; margin: 26px 0 10px; }
+  .lead { margin: 0 0 18px; color: var(--muted); }
+  .loop { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .loop li { border: 1px solid var(--line); background: var(--card); padding: 10px 12px; }
+  .loop b { display: block; }
+  form { border: 1px solid var(--line); background: var(--card); padding: 14px; display: grid; gap: 10px; }
+  label { font-size: 0.9rem; font-weight: 600; }
+  input, select { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; }
+  button { font: inherit; padding: 8px 12px; border: 1px solid var(--ink); border-radius: 6px; background: var(--dark); color: #fff; cursor: pointer; }
+  button.secondary { background: #fff; color: var(--ink); }
+  button[disabled] { background: var(--muted); cursor: not-allowed; }
+  .fields { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+  .places { display: grid; gap: 12px; }
+  .place { border: 1px solid var(--line); background: var(--card); padding: 12px; }
+  .place h3 { margin: 0 0 4px; font-size: 1rem; }
+  .meta { color: var(--muted); font-size: 0.88rem; margin: 0 0 8px; }
+  .status { font-size: 0.82rem; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; }
+  .status-listed { color: var(--listed); }
+  .status-attested { color: var(--unseen); }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .badges { display: grid; gap: 8px; }
+  .badge { border: 1px dashed var(--unseen); background: #eef7f3; padding: 10px 12px; font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 0.85rem; }
+  .badge small { display: block; color: var(--muted); font-family: inherit; }
+  .notice { margin: 12px 0; padding: 10px 12px; border: 1px solid var(--line); background: #fff; }
+  .notice.error { border-color: #b3423b; background: #fdf1ef; color: #7a2a24; }
+  .notice.ok { border-color: var(--unseen); background: #eef7f3; color: var(--unseen); }
+  .empty { color: var(--muted); font-size: 0.9rem; }
+  footer { margin-top: 28px; color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Unseen Places</h1>
+  <p class="lead">Places where you are not recorded.</p>
+
+  <h2>The loop</h2>
+  <ol class="loop">
+    <li><b>1. A place is listed</b> as “no cameras, no recording.”</li>
+    <li><b>2. Someone attests</b> that the place actually follows the rule.</li>
+    <li><b>3. You visit and claim unseen</b> — you get an ephemeral badge that proves you were there without being recorded.</li>
+  </ol>
+
+  <h2>Add a place</h2>
+  <form id="place-form">
+    <div class="fields">
+      <div>
+        <label for="name">Name</label>
+        <input id="name" name="name" required maxlength="60" placeholder="Back Room, Studio 4">
+      </div>
+      <div>
+        <label for="type">Type</label>
+        <input id="type" name="type" maxlength="40" placeholder="studio, lounge, classroom">
+      </div>
+      <div>
+        <label for="rule">Rule</label>
+        <input id="rule" name="rule" maxlength="80" value="No cameras, no recording">
+      </div>
+      <div>
+        <label for="host">Host (optional)</label>
+        <input id="host" name="host" maxlength="40" placeholder="who runs it">
+      </div>
+    </div>
+    <button type="submit">Add place</button>
+  </form>
+
+  <p class="notice" id="notice" role="status" aria-live="polite"></p>
+
+  <h2>Places</h2>
+  <section class="places" id="places"></section>
+
+  <h2>Badges you have claimed</h2>
+  <section class="badges" id="badges">
+    <p class="empty">No badges yet. Claim unseen at an attested place.</p>
+  </section>
+
+  <h2>Why being unseen is status</h2>
+  <p>
+    Visibility used to be the proof that you were somewhere worth being. Now the scarce
+    thing is the place that cannot be filmed, posted, or scraped. A room that forbids
+    recording is a room where people say what they actually mean. The badge is not a
+    screenshot of the night — it is the absence of one, and it expires, so it says
+    “I was there, and nothing of it is online.”
+  </p>
+
+  <footer>
+    Static page. Everything lives in this browser tab: no accounts, no tracking, no maps,
+    no camera detection, nothing sent anywhere. Badges are ephemeral and disappear when
+    you reload.
+  </footer>
+</main>
+
+<script>
+(function () {
+  var places = [
+    { id: 1, name: "The Back Room", type: "lounge", rule: "No cameras, no recording", host: "Ana", attestations: 3 },
+    { id: 2, name: "Studio 4", type: "rehearsal space", rule: "No cameras, phones in the box at the door", host: "Kofi", attestations: 1 },
+    { id: 3, name: "Night Kitchen", type: "pop-up dinner", rule: "No filming, no photos", host: "", attestations: 0 },
+    { id: 4, name: "Reading Hall", type: "library", rule: "No recording of any kind", host: "The librarians", attestations: 2 }
+  ];
+  var badges = [];
+  var nextId = 5;
+  var badgeSeq = 1;
+
+  var placesEl = document.getElementById("places");
+  var badgesEl = document.getElementById("badges");
+  var noticeEl = document.getElementById("notice");
+
+  function notice(text, kind) {
+    noticeEl.textContent = text;
+    noticeEl.className = kind ? "notice " + kind : "notice";
+  }
+
+  function statusOf(place) {
+    return place.attestations > 0 ? "attested" : "listed";
+  }
+
+  function render() {
+    placesEl.innerHTML = "";
+    places.forEach(function (place) {
+      var card = document.createElement("article");
+      card.className = "place";
+      card.setAttribute("data-place", place.name);
+
+      var title = document.createElement("h3");
+      title.textContent = place.name;
+      card.appendChild(title);
+
+      var meta = document.createElement("p");
+      meta.className = "meta";
+      meta.textContent = place.type + " · " + place.rule + " · " +
+        (place.host ? "host: " + place.host : "no host given") + " · " +
+        place.attestations + " attestation" + (place.attestations === 1 ? "" : "s");
+      card.appendChild(meta);
+
+      var status = document.createElement("p");
+      status.className = "status status-" + statusOf(place);
+      status.textContent = statusOf(place);
+      card.appendChild(status);
+
+      var actions = document.createElement("div");
+      actions.className = "actions";
+
+      var attestBtn = document.createElement("button");
+      attestBtn.className = "secondary";
+      attestBtn.textContent = "Attest";
+      attestBtn.addEventListener("click", function () {
+        place.attestations += 1;
+        notice(place.name + " is now " + statusOf(place) + " (" + place.attestations + " attestations).", "ok");
+        render();
+      });
+      actions.appendChild(attestBtn);
+
+      var claimBtn = document.createElement("button");
+      claimBtn.textContent = "Claim unseen";
+      claimBtn.addEventListener("click", function () {
+        if (place.attestations === 0) {
+          notice("Cannot claim unseen at " + place.name + ": not attested yet — attest it first.", "error");
+          return;
+        }
+        var now = new Date();
+        var expires = new Date(now.getTime() + 24 * 60 * 60 * 1000);
+        var code = "UNSEEN-" + String(badgeSeq).padStart(4, "0") + "-" +
+          place.name.toLowerCase().replace(/[^a-z0-9]+/g, "");
+        badgeSeq += 1;
+        badges.push({ code: code, issued: now.toISOString(), expires: expires.toISOString() });
+        notice("Badge claimed at " + place.name + ": " + code + " — valid until " +
+          expires.toLocaleString() + ", then it is gone.", "ok");
+        render();
+      });
+      actions.appendChild(claimBtn);
+
+      card.appendChild(actions);
+      placesEl.appendChild(card);
+    });
+
+    if (badges.length === 0) {
+      badgesEl.innerHTML = '<p class="empty">No badges yet. Claim unseen at an attested place.</p>';
+      return;
+    }
+    badgesEl.innerHTML = "";
+    badges.slice().reverse().forEach(function (b) {
+      var el = document.createElement("div");
+      el.className = "badge";
+      el.textContent = b.code;
+      var small = document.createElement("small");
+      small.textContent = "issued " + b.issued + " · expires " + b.expires + " · ephemeral, not stored";
+      el.appendChild(small);
+      badgesEl.appendChild(el);
+    });
+  }
+
+  document.getElementById("place-form").addEventListener("submit", function (event) {
+    event.preventDefault();
+    var name = document.getElementById("name").value.trim();
+    if (!name) {
+      notice("A place needs a name before it can be listed.", "error");
+      return;
+    }
+    places.push({
+      id: nextId++,
+      name: name,
+      type: document.getElementById("type").value.trim() || "unspecified",
+      rule: document.getElementById("rule").value.trim() || "No cameras, no recording",
+      host: document.getElementById("host").value.trim(),
+      attestations: 0
+    });
+    notice("Added " + name + " as listed. Attest it, then claim unseen.", "ok");
+    document.getElementById("place-form").reset();
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
