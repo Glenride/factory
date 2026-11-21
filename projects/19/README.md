@@ -1,3 +1,3 @@
-# 19
+# 19 — A human on the hook
 
-Unnamed project slot. File an issue naming projects/19 to start building here.
+Naomi PRD: PRD.md. GitHub issue names this folder. Prototype: single HTML page per the PRD, no login, no backend, no auth.
