@@ -1,3 +1,3 @@
-# 04
+# 04 — Focus and attention protection
 
-Unnamed project slot. File an issue naming projects/04 to start building here.
+Naomi PRD: PRD.md. GitHub issue names this folder. Prototype: single HTML page per the PRD, no login, no backend, no auth.
