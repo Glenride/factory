@@ -1,3 +1,3 @@
-# 41
+# 41 — Helping people actually own assets
 
-Unnamed project slot. File an issue naming projects/41 to start building here.
+Naomi PRD: PRD.md. GitHub issue names this folder. Prototype: single HTML page per the PRD, no login, no backend, no auth.
