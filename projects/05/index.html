@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trust Anchor — one trusted source</title>
+<style>
+  :root {
+    --ink: #1c1c1f;
+    --muted: #6b6f76;
+    --line: #d8dbe0;
+    --card: #ffffff;
+    --page: #f4f5f7;
+    --accent: #2f6f5f;
+    --supported: #2f6f5f;
+    --contested: #b07d2b;
+    --weak: #a13b3b;
+    --unknown: #6b6f76;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.45;
+  }
+  header, main, footer { max-width: 900px; margin: 0 auto; padding: 20px 24px; }
+  header h1 { margin: 0 0 6px; font-size: 1.5rem; }
+  header p { margin: 0; color: var(--muted); }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin-top: 18px; }
+  section h2 { margin: 0 0 10px; font-size: 1.05rem; }
+  form { display: flex; gap: 10px; flex-wrap: wrap; }
+  input[type="text"] { flex: 1 1 260px; min-width: 200px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+  button { padding: 10px 14px; border: 1px solid var(--accent); border-radius: 8px; background: var(--accent); color: #fff; font: inherit; cursor: pointer; }
+  button.secondary { background: #fff; color: var(--ink); border-color: var(--line); }
+  button:focus, input:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .status { margin: 10px 0 0; font-weight: 600; }
+  .hint { margin: 8px 0 0; color: var(--muted); font-size: 0.9rem; }
+  ul.claims { list-style: none; margin: 0; padding: 0; }
+  ul.claims li { margin: 8px 0; }
+  .claim-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; width: 100%; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; text-align: left; color: var(--ink); }
+  .claim-row.selected { border-color: var(--accent); background: #eef6f3; }
+  .scores { color: var(--muted); font-size: 0.9rem; }
+  .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 0.85rem; color: #fff; background: var(--unknown); }
+  .badge.supported { background: var(--supported); }
+  .badge.contested { background: var(--contested); }
+  .badge.weak { background: var(--weak); }
+  .badge.unknown { background: var(--unknown); }
+  .verdict-title { font-size: 1.2rem; margin: 0 0 4px; }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+  @media (max-width: 700px) { .cards { grid-template-columns: 1fr; } }
+  .card { border: 1px solid var(--line); border-radius: 8px; padding: 12px; background: #fbfcfd; }
+  .card h3 { margin: 0 0 6px; font-size: 0.95rem; }
+  .card p { margin: 0; }
+  .meta { margin-top: 8px; color: var(--muted); font-size: 0.9rem; }
+  .meter { margin-top: 12px; }
+  .meter-bar { height: 10px; border-radius: 6px; background: var(--line); overflow: hidden; }
+  .meter-fill { height: 100%; background: var(--accent); }
+  dl.rules { margin: 10px 0 0; }
+  dl.rules dt { font-weight: 600; }
+  dl.rules dd { margin: 2px 0 8px; }
+  footer { color: var(--muted); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Trust Anchor</h1>
+  <p>One trusted source for a claim: the strongest evidence for and against, a source trust score, a verdict, and the next question to ask. Static page — no login, no server, no live data.</p>
+</header>
+
+<main>
+  <section>
+    <h2>Step 1 — Enter a claim or question</h2>
+    <form id="claim-form">
+      <input type="text" id="claim-input" aria-label="Claim or question" placeholder="e.g. remote work productivity">
+      <button type="submit">Check the claim</button>
+    </form>
+    <p class="status" id="match-status" role="status">Showing the preloaded example claim.</p>
+    <p class="hint">Keywords that match a sample claim: remote work, productivity, office · coffee, heart, health · AI, chatbot, customer service · lobster, fishing, sustainability · vaccine, autism, health</p>
+  </section>
+
+  <section>
+    <h2>Step 2 — Sample claims on this page</h2>
+    <ul class="claims" id="claim-list"></ul>
+    <p class="hint">Each sample claim carries hardcoded for/against evidence, a source trust score, and a verdict label. Click one to see the verdict.</p>
+  </section>
+
+  <section>
+    <h2>Step 3 — The verdict</h2>
+    <p class="verdict-title" id="verdict-claim">Remote work increases productivity.</p>
+    <p><span class="badge" id="verdict-badge">unknown</span> <span id="confidence-label">No confidence</span></p>
+    <p id="verdict-explanation"></p>
+    <div class="meter">
+      <p class="meta" id="meter-label">Claim strength: weak</p>
+      <div class="meter-bar" role="img" aria-label="Claim strength meter"><div class="meter-fill" id="meter-fill"></div></div>
+    </div>
+    <dl class="rules">
+      <dt>What would change my mind</dt>
+      <dd id="change-mind"></dd>
+      <dt>Next best question to ask</dt>
+      <dd id="next-question"></dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Evidence for and against</h2>
+    <div class="cards">
+      <article class="card">
+        <h3>For</h3>
+        <p id="for-text"></p>
+        <p class="meta"><span id="for-trust"></span> · <span id="for-strength"></span> · for score <span id="for-score"></span></p>
+      </article>
+      <article class="card">
+        <h3>Against</h3>
+        <p id="against-text"></p>
+        <p class="meta"><span id="against-trust"></span> · <span id="against-strength"></span> · against score <span id="against-score"></span></p>
+      </article>
+    </div>
+    <p class="hint">Source trust: peer-reviewed study 5, government agency 4, major news outlet with named experts 3, vendor case study 2, podcast clip 2, anonymous viral post 1. Evidence strength: direct primary source +2, named expert quote +1, anecdote 0, missing source -1.</p>
+  </section>
+
+  <section>
+    <h2>Saved on this browser</h2>
+    <p id="saved-note">Nothing saved yet. Check a claim to save the last viewed claim and verdict in this browser.</p>
+  </section>
+</main>
+
+<footer>
+  Static prototype for project #05. No accounts, no messaging, no chatbot, no payments, no backend: everything on this page is a hardcoded sample dataset with the scoring rules printed above.
+</footer>
+
+<script>
+// Hardcoded sample dataset from projects/05/PRD.md.
+const SOURCE_TRUST = {
+  "Peer-reviewed study": 5,
+  "Government agency": 4,
+  "Major news outlet with named experts": 3,
+  "Vendor case study": 2,
+  "Podcast clip": 2,
+  "Anonymous viral post": 1
+};
+
+const EVIDENCE_STRENGTH = {
+  "Direct primary source": 2,
+  "Named expert quote": 1,
+  "Anecdote": 0,
+  "Missing source": -1
+};
+
+const CONFIDENCE = {
+  supported: "High confidence",
+  contested: "Medium confidence",
+  weak: "Low confidence",
+  unknown: "No confidence"
+};
+
+const NEXT_QUESTION = {
+  supported: "What population, time period, and sample size does the strongest study cover?",
+  contested: "Which study has the larger sample, primary data, and fewer conflicts of interest?",
+  weak: "Is there a primary source behind the claim, or only anecdote and repetition?",
+  unknown: "What primary data would make this claim testable?"
+};
+
+const KEYWORD_MAP = [
+  { keywords: ["remote work", "productivity", "office"], claim: "Remote work increases productivity." },
+  { keywords: ["coffee", "heart", "health"], claim: "Coffee causes heart disease." },
+  { keywords: ["ai", "chatbot", "customer service"], claim: "AI chatbots reduce customer service quality." },
+  { keywords: ["lobster", "fishing", "sustainability"], claim: "Lobster fishing is sustainable." },
+  { keywords: ["vaccine", "autism", "health"], claim: "Vaccines cause autism." }
+];
+
+const CLAIMS = [
+  {
+    claim: "Remote work increases productivity.",
+    verdict: "supported",
+    changeMind: "A larger study showing remote work lowers output for knowledge workers with no in-person collaboration.",
+    for: { text: "Stanford call-center study: productivity rose 13%.", source: "Peer-reviewed study", strength: "Direct primary source" },
+    against: { text: "Microsoft collaboration study: collaboration quality declined.", source: "Major news outlet with named experts", strength: "Named expert quote" }
+  },
+  {
+    claim: "Coffee causes heart disease.",
+    verdict: "contested",
+    changeMind: "A randomized controlled trial with 10,000+ participants showing coffee increases heart disease risk.",
+    for: { text: "2023 meta-analysis: high coffee consumption associated with higher risk.", source: "Peer-reviewed study", strength: "Direct primary source" },
+    against: { text: "2024 Harvard review: moderate coffee consumption neutral or beneficial.", source: "Peer-reviewed study", strength: "Direct primary source" }
+  },
+  {
+    claim: "AI chatbots reduce customer service quality.",
+    verdict: "unknown",
+    changeMind: "A primary-source customer satisfaction study comparing AI chatbots to human support.",
+    for: { text: "2024 customer survey: 31% said chatbots worsened experience.", source: "Major news outlet with named experts", strength: "Named expert quote" },
+    against: { text: "2023 vendor case study: resolution time improved 20%.", source: "Vendor case study", strength: "Vendor case study" }
+  },
+  {
+    claim: "Lobster fishing is sustainable.",
+    verdict: "supported",
+    changeMind: "A peer-reviewed study showing multi-year lobster stock decline across the same region.",
+    for: { text: "2024 state fishery report: lobster stocks stable.", source: "Government agency", strength: "Direct primary source" },
+    against: { text: "2023 independent fisherman podcast: catches declined in some areas.", source: "Podcast clip", strength: "Anecdote" }
+  },
+  {
+    claim: "Vaccines cause autism.",
+    verdict: "weak",
+    changeMind: "A peer-reviewed study with a large sample showing a causal link between vaccines and autism.",
+    for: { text: "2023 viral post: anecdotal claim from anonymous parent.", source: "Anonymous viral post", strength: "Anecdote" },
+    against: { text: "2024 CDC/WHO review: no link found.", source: "Government agency", strength: "Direct primary source" }
+  }
+];
+
+const DEFAULT_CLAIM = "Remote work increases productivity.";
+const STORAGE_KEY = "trust-anchor-last";
+
+function byClaim(claim) {
+  return CLAIMS.find(function (item) { return item.claim === claim; });
+}
+
+function strengthOf(side) {
+  return EVIDENCE_STRENGTH[side.strength];
+}
+
+function meter(total) {
+  if (total >= 5) return { label: "strong", percent: 100 };
+  if (total >= 3) return { label: "moderate", percent: 66 };
+  return { label: "weak", percent: 33 };
+}
+
+function explanation(claim) {
+  const total = strengthOf(claim.for) + strengthOf(claim.against);
+  return "Verdict label from the sample dataset: " + claim.verdict + ". Evidence on this page scores for " +
+    strengthOf(claim.for) + " and against " + strengthOf(claim.against) +
+    " (total " + total + "), so the strongest card is " +
+    (strengthOf(claim.for) > strengthOf(claim.against) ? "the 'for' side" :
+      strengthOf(claim.against) > strengthOf(claim.for) ? "the 'against' side" : "the two sides, evenly") +
+    ".";
+}
+
+function matchClaim(text) {
+  const query = (text || "").toLowerCase().trim();
+  for (const entry of KEYWORD_MAP) {
+    for (const keyword of entry.keywords) {
+      if (query.includes(keyword)) return { claim: entry.claim, keyword: keyword };
+    }
+  }
+  return null;
+}
+
+function renderClaim(claim, statusText) {
+  document.getElementById("verdict-claim").textContent = claim.claim;
+  const badge = document.getElementById("verdict-badge");
+  badge.textContent = claim.verdict;
+  badge.className = "badge " + claim.verdict;
+  document.getElementById("confidence-label").textContent = CONFIDENCE[claim.verdict];
+  document.getElementById("verdict-explanation").textContent = explanation(claim);
+  const meterInfo = meter(strengthOf(claim.for) + strengthOf(claim.against));
+  document.getElementById("meter-label").textContent = "Claim strength: " + meterInfo.label +
+    " (for " + strengthOf(claim.for) + " + against " + strengthOf(claim.against) + ")";
+  document.getElementById("meter-fill").style.width = meterInfo.percent + "%";
+  document.getElementById("change-mind").textContent = claim.changeMind;
+  document.getElementById("next-question").textContent = NEXT_QUESTION[claim.verdict];
+  document.getElementById("for-text").textContent = claim.for.text;
+  document.getElementById("for-trust").textContent = claim.for.source + ", trust " + SOURCE_TRUST[claim.for.source];
+  document.getElementById("for-strength").textContent = "evidence strength " + strengthOf(claim.for);
+  document.getElementById("for-score").textContent = strengthOf(claim.for);
+  document.getElementById("against-text").textContent = claim.against.text;
+  document.getElementById("against-trust").textContent = claim.against.source + ", trust " + SOURCE_TRUST[claim.against.source];
+  document.getElementById("against-strength").textContent = "evidence strength " + strengthOf(claim.against);
+  document.getElementById("against-score").textContent = strengthOf(claim.against);
+  document.getElementById("match-status").textContent = statusText;
+
+  const rows = document.querySelectorAll(".claim-row");
+  for (const row of rows) {
+    row.classList.toggle("selected", row.dataset.claim === claim.claim);
+    row.setAttribute("aria-current", row.dataset.claim === claim.claim ? "true" : "false");
+  }
+}
+
+function saveClaim(claim) {
+  const note = document.getElementById("saved-note");
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ claim: claim.claim, verdict: claim.verdict, savedAt: new Date().toISOString() }));
+    note.textContent = "Saved in this browser: last viewed claim \"" + claim.claim + "\" — verdict " + claim.verdict + ".";
+  } catch (err) {
+    note.textContent = "Could not save in this browser (storage blocked: " + err.message + "). The verdicts above still work.";
+  }
+}
+
+function renderClaimList() {
+  const list = document.getElementById("claim-list");
+  list.innerHTML = "";
+  CLAIMS.forEach(function (claim) {
+    const li = document.createElement("li");
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "claim-row";
+    button.dataset.claim = claim.claim;
+    button.textContent = claim.claim;
+    const badge = document.createElement("span");
+    badge.className = "badge " + claim.verdict;
+    badge.textContent = claim.verdict;
+    const scores = document.createElement("span");
+    scores.className = "scores";
+    scores.textContent = "for " + strengthOf(claim.for) + " / against " + strengthOf(claim.against) +
+      " · trust " + SOURCE_TRUST[claim.for.source] + " vs " + SOURCE_TRUST[claim.against.source];
+    button.appendChild(badge);
+    button.appendChild(scores);
+    button.addEventListener("click", function () {
+      document.getElementById("claim-input").value = claim.claim;
+      renderClaim(claim, "Selected sample claim: " + claim.claim);
+      saveClaim(claim);
+    });
+    li.appendChild(button);
+    list.appendChild(li);
+  });
+}
+
+function loadSaved() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return null;
+    const saved = JSON.parse(raw);
+    const claim = byClaim(saved.claim);
+    if (!claim) return null;
+    document.getElementById("saved-note").textContent = "Loaded the last claim saved in this browser: \"" + claim.claim + "\" — verdict " + claim.verdict + ".";
+    return claim;
+  } catch (err) {
+    document.getElementById("saved-note").textContent = "Could not read saved claims in this browser (storage blocked: " + err.message + ").";
+    return null;
+  }
+}
+
+renderClaimList();
+
+const savedClaim = loadSaved();
+if (savedClaim) {
+  document.getElementById("claim-input").value = savedClaim.claim;
+  renderClaim(savedClaim, "Showing the claim saved in this browser.");
+} else {
+  renderClaim(byClaim(DEFAULT_CLAIM), "Showing the preloaded example claim: " + DEFAULT_CLAIM);
+}
+
+document.getElementById("claim-form").addEventListener("submit", function (event) {
+  event.preventDefault();
+  const input = document.getElementById("claim-input").value;
+  const match = matchClaim(input);
+  const claim = byClaim(match ? match.claim : DEFAULT_CLAIM);
+  const status = match
+    ? "Matched keyword \"" + match.keyword + "\" — showing: " + match.claim
+    : "No keyword match — showing the default claim: " + DEFAULT_CLAIM;
+  renderClaim(claim, status);
+  saveClaim(claim);
+});
+</script>
+</body>
+</html>
