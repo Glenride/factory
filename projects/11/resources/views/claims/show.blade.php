@@ -18,7 +18,7 @@
 
         <p class="muted">
             Claimant: {{ $claim->claimant?->display_name ?? $claim->claimant_workos_id }}
-            · League: <a href="{{ route('leagues.show', $claim->league) }}">{{ $claim->league->name }}</a>
+            · League: @if ($canViewLeague)<a href="{{ route('leagues.show', $claim->league) }}">{{ $claim->league->name }}</a>@else{{ $claim->league->name }}@endif
             · Posted {{ $claim->created_at->toDateString() }}
         </p>
 
@@ -95,6 +95,8 @@
     <div class="row">
         @if ($canEdit)
             <a class="button secondary" href="{{ route('claims.edit', $claim) }}">Edit claim</a>
+        @endif
+        @if ($canDelete)
             <form class="inline" method="POST" action="{{ route('claims.delete', $claim) }}"
                   onsubmit="return confirm('Remove this claim from the ledger?');">
                 @csrf

@@ -70,10 +70,16 @@ class Claim extends Model
             && $this->deadline->isPast();
     }
 
+    /**
+     * The landing-page preview: resolved claims from leagues the public may
+     * read. A private league's claims stay private even after they are
+     * resolved, so the league's status is part of the query.
+     */
     public static function publicPreview(int $limit = 5)
     {
         return self::whereNull('deleted_at')
             ->where('status', '!=', 'pending')
+            ->whereIn('league_id', League::where('status', 'public')->pluck('id'))
             ->orderBy('created_at', 'desc')
             ->limit($limit)
             ->get();

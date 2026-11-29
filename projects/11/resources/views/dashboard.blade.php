@@ -23,8 +23,12 @@
                 <span>Your points: <span class="number">{{ $myPoints?->points ?? 0 }}</span></span>
             </p>
             <p class="muted">
-                <a href="{{ route('leagues.show', $league) }}">League settings</a>
-                · <a href="{{ route('leaderboard', ['league' => $league->slug]) }}">Leaderboard for this league</a>
+                @if ($league->isMember($user->workos_id) || $league->isOwner($user->workos_id))
+                    <a href="{{ route('leagues.show', $league) }}">League settings</a> ·
+                @else
+                    <span class="muted">League settings are open to league members only</span> ·
+                @endif
+                <a href="{{ route('leaderboard', ['league' => $league->slug]) }}">Leaderboard for this league</a>
             </p>
         @else
             <p class="muted">No league yet. Subscribe to a Community League to get your own private league.</p>

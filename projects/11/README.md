@@ -1,6 +1,6 @@
 # 11 — Skin-in-the-game platform
 
-Naomi PRD: PRD.md. GitHub issue names this folder. Prototype: single HTML page per the PRD, no login, no backend, no auth.
+Naomi PRD: PRD.md. GitHub issue names this folder. The PRD's original prototype sketch was a single static page; the build in this folder replaces it with the real app the PRD asks for.
 
 ## What is built here
 

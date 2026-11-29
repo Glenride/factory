@@ -30,6 +30,8 @@
         <env name="SESSION_DRIVER" value="array"/>
         <env name="WORKOS_CLIENT_ID" value="client_01JTESTSHAREDALBERTPASS"/>
         <env name="WORKOS_API_KEY" value="sk_test_shared_albert_pass_key"/>
+        <!-- Pin the redirect so the suite never picks up a developer's local .env. -->
+        <env name="WORKOS_REDIRECT_URL" value="http://localhost:8000/authenticate"/>
         <env name="STRIPE_KEY" value=""/>
         <env name="STRIPE_SECRET" value=""/>
     </php>

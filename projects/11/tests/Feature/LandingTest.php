@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Claim;
+use App\Models\League;
 use App\Models\Resolution;
 use App\Models\Rule;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -38,6 +39,33 @@ class LandingTest extends TestCase
         $this->assertSame(-100, Rule::forOutcome('false')->points);
         $this->assertSame(0, Rule::forOutcome('pending')->points);
         $this->assertSame(-50, Rule::forOutcome('unresolved')->points);
+    }
+
+    public function test_the_landing_preview_never_shows_a_private_league_claim(): void
+    {
+        $league = League::create([
+            'name' => 'Private Pilot League',
+            'slug' => 'private-pilot',
+            'owner_workos_id' => 'private_owner',
+            'status' => 'active',
+        ]);
+
+        Claim::create([
+            'league_id' => $league->id,
+            'claim_text' => 'A resolved claim inside a private league.',
+            'claimant_workos_id' => 'private_owner',
+            'stake_points' => 90,
+            'deadline' => '2026-12-01',
+            'verification_method' => 'Public artifact',
+            'status' => 'correct',
+        ]);
+
+        $response = $this->get('/');
+
+        $response->assertOk();
+        $response->assertDontSee('A resolved claim inside a private league.');
+        // The public sample league's seeded claims still show.
+        $response->assertSee('This product will hit 10k users by June.');
     }
 
     public function test_visitors_can_read_the_public_leaderboard_without_signing_in(): void

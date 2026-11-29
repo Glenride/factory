@@ -81,6 +81,8 @@ class ClaimController extends Controller
             'rules' => Rule::ordered(),
             'canResolve' => $user && $league->canManage($user->workos_id),
             'canEdit' => $user && $user->workos_id === $claim->claimant_workos_id,
+            'canDelete' => $user && ($user->workos_id === $claim->claimant_workos_id || $league->isOwner($user->workos_id)),
+            'canViewLeague' => $user && ($league->isMember($user->workos_id) || $league->isOwner($user->workos_id)),
         ]);
     }
 
