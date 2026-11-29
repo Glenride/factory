@@ -11,7 +11,7 @@
             @auth
                 <a class="button" href="{{ route('dashboard') }}">Go to dashboard</a>
             @else
-                <a class="button" href="{{ route('login') }}">Sign in with WorkOS</a>
+                <a class="button" href="{{ route('login') }}">Sign in with Albert Pass</a>
             @endauth
             <a class="button secondary" href="{{ route('leaderboard') }}">View leaderboard</a>
             <a class="button secondary" href="{{ route('billing') }}">Pricing</a>
@@ -21,7 +21,7 @@
     <div class="card">
         <h2>How it works</h2>
         <ol>
-            <li>Sign in with your real WorkOS identity — no anonymous posting.</li>
+            <li>Sign in with your real Albert Pass identity — no anonymous posting.</li>
             <li>Post a claim with a stake, a deadline, and a verification path (metric, deadline, public artifact, or third-party check).</li>
             <li>A league owner or member resolves it: Correct, False, Pending, or Unresolved.</li>
             <li>The scoring rules below move the points, and the leaderboard is recomputed server-side.</li>
