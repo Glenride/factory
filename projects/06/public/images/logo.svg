@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- Day-2 Ops mark: a calendar page with a wrench whose handle forms the "2",
+       and a checkmark in the corner.
+       Palette: Rust #B34A27, Slate #2F3A45, Paper #F4F1EA, Signal #E8A33D, Ink #111827. -->
+  <rect x="4" y="4" width="56" height="56" rx="10" fill="#2F3A45"/>
+  <rect x="4" y="4" width="56" height="14" rx="7" fill="#111827"/>
+  <circle cx="18" cy="11" r="3" fill="#F4F1EA"/>
+  <circle cx="46" cy="11" r="3" fill="#F4F1EA"/>
+  <!-- The wrench handle is drawn as the number 2: open jaw at the top curve,
+       the diagonal, and the flat base. -->
+  <path d="M20 24a11 11 0 1 1 22 9L20 48h22"
+        fill="none" stroke="#B34A27" stroke-width="7"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M16 19l6 6" fill="none" stroke="#B34A27" stroke-width="3" stroke-linecap="round"/>
+  <!-- Checkmark in the corner. -->
+  <path d="M42 52l6 7 12-16" fill="none" stroke="#E8A33D" stroke-width="4" stroke-linecap="round"/>
+</svg>
