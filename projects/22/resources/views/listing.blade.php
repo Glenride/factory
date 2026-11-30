@@ -34,10 +34,10 @@
             <input type="text" id="promo_code" name="promo_code" value="{{ $listing->promo_code ?? '' }}">
 
             <label for="start_date">Featured from</label>
-            <input type="date" id="start_date" name="start_date" value="{{ $listing->start_date ? $listing->start_date->format('Y-m-d') : now()->toDateString() }}">
+            <input type="date" id="start_date" name="start_date" value="{{ $listing?->start_date?->format('Y-m-d') ?? now()->toDateString() }}">
 
             <label for="end_date">Featured through</label>
-            <input type="date" id="end_date" name="end_date" value="{{ $listing->end_date ? $listing->end_date->format('Y-m-d') : now()->addDays(7)->toDateString() }}">
+            <input type="date" id="end_date" name="end_date" value="{{ $listing?->end_date?->format('Y-m-d') ?? now()->addDays(7)->toDateString() }}">
 
             <div class="row" style="margin-top: 14px;">
                 <button type="submit" class="button">Pay and feature</button>

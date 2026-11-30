@@ -51,6 +51,19 @@ class BillingTest extends TestCase
         $this->assertSame('Over-the-Rhine Coffee House', $listing->business_name);
     }
 
+    public function test_the_listing_form_renders_with_defaults_when_no_draft_exists(): void
+    {
+        $user = User::factory()->create();
+
+        FeaturedListing::where('status', 'draft')->delete();
+
+        $this->actingAs($user)->get('/listing')
+            ->assertStatus(200)
+            ->assertSee('Feature your business')
+            ->assertSee(now()->toDateString())
+            ->assertSee(now()->addDays(7)->toDateString());
+    }
+
     public function test_the_listing_form_requires_a_business_name_and_dates(): void
     {
         $user = User::factory()->create();
