@@ -18,3 +18,5 @@ yarn-error.log
 /storage/framework/views/*.php
 /storage/logs/*.log
 database/*.sqlite
+/storage/app/private/proofs/*
+!/storage/app/private/proofs/.gitkeep
