@@ -5,7 +5,7 @@
 @section('content')
     <div class="card">
         <h1>Settings</h1>
-        <p class="muted">Your profile, the WorkOS (Albert Pass) email you signed in with, your plan,
+        <p class="muted">Your profile, the Albert Pass email you signed in with, your plan,
             your credits, and how you want to be notified.</p>
 
         <form method="POST" action="{{ route('settings.update') }}">
@@ -15,7 +15,7 @@
             <label for="name">Name</label>
             <input type="text" id="name" name="name" value="{{ $user->name }}" required>
 
-            <label for="email">Albert Pass email (WorkOS)</label>
+            <label for="email">Albert Pass email</label>
             <input type="email" id="email" value="{{ $user->email }}" readonly>
 
             <label>Notification preferences</label>
