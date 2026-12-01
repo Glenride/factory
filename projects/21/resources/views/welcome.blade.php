@@ -58,7 +58,7 @@
 
     <div class="card">
         <h2>Browse the marketplace</h2>
-        <p>Public listings show the creator, the price, the score and the badge. Buying and submitting need a sign in through the shared Albert Pass WorkOS account.</p>
+        <p>Public listings show the creator, the price, the score and the badge. Buying and submitting need a sign in through Albert Pass by Glenride.</p>
         <div class="row" style="margin-top: 12px;">
             <a class="button secondary" href="{{ route('marketplace') }}">Open the marketplace</a>
         </div>

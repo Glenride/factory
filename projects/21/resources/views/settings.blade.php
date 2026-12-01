@@ -5,9 +5,9 @@
 @section('content')
     <div class="card">
         <h2>Account</h2>
-        <p class="label">WorkOS identity</p>
+        <p class="label">Albert Pass identity</p>
         <p>{{ $user->name }} — {{ $user->email }}</p>
-        <p class="muted">WorkOS user id: {{ $user->workos_user_id ?? 'not linked' }}. Sign-in runs through the shared Albert Pass WorkOS application; there is no local password.</p>
+        <p class="muted">Albert Pass user id: {{ $user->workos_user_id ?? 'not linked' }}. Sign-in runs through Albert Pass by Glenride; there is no local password.</p>
 
         <form method="POST" action="{{ route('settings.update') }}">
             @csrf
@@ -18,7 +18,7 @@
 
             <label for="email">Email</label>
             <input type="email" id="email" value="{{ $user->email }}" readonly>
-            <p class="muted">Email is managed in WorkOS and cannot be changed here.</p>
+            <p class="muted">Email is managed in Albert Pass and cannot be changed here.</p>
 
             <div class="row" style="margin-top: 16px;">
                 <button type="submit" class="button">Save profile</button>
@@ -41,7 +41,7 @@
 
     <div class="card">
         <h2>Sign out</h2>
-        <p class="muted">Signing out ends this browser session. Handmark keeps no WorkOS session of its own.</p>
+        <p class="muted">Signing out ends this browser session. Handmark keeps no Albert Pass session of its own.</p>
         <form method="POST" action="{{ route('logout') }}">
             @csrf
             <button type="submit" class="button secondary">Sign out</button>
