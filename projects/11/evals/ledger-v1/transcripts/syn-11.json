@@ -1,0 +1,17 @@
+{
+  "case": {
+    "id": "syn-11",
+    "kind": "standings",
+    "source": "synthetic-anchored",
+    "status_filter": null,
+    "rows": [],
+    "expected_order": [],
+    "expected_resolved": {},
+    "why_hard": "Empty league returns empty standings, no error."
+  },
+  "got": {
+    "order": [],
+    "resolved": {}
+  },
+  "pass": true
+}

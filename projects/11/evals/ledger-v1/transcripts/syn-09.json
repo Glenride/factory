@@ -1,0 +1,56 @@
+{
+  "case": {
+    "id": "syn-09",
+    "kind": "standings",
+    "source": "synthetic-anchored",
+    "status_filter": "false",
+    "rows": [
+      {
+        "workos_id": "a",
+        "points": 0,
+        "claims": [
+          {
+            "status": "correct",
+            "deadline": "2026-01-01",
+            "created_at": "2026-01-01",
+            "resolutions": 1,
+            "deleted": false
+          }
+        ]
+      },
+      {
+        "workos_id": "b",
+        "points": 0,
+        "claims": [
+          {
+            "status": "false",
+            "deadline": "2026-12-31",
+            "created_at": "2026-01-01",
+            "resolutions": 1,
+            "deleted": false
+          }
+        ]
+      }
+    ],
+    "expected_order": [
+      "b",
+      "a"
+    ],
+    "expected_resolved": {
+      "a": 0,
+      "b": 1
+    },
+    "why_hard": "Status filter false. Only false claims count toward resolved and deadlines."
+  },
+  "got": {
+    "order": [
+      "b",
+      "a"
+    ],
+    "resolved": {
+      "b": 1,
+      "a": 0
+    }
+  },
+  "pass": true
+}

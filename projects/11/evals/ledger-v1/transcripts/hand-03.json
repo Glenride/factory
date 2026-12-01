@@ -1,0 +1,56 @@
+{
+  "case": {
+    "id": "hand-03",
+    "kind": "standings",
+    "source": "hand-prd-rule",
+    "status_filter": null,
+    "rows": [
+      {
+        "workos_id": "a",
+        "points": 100,
+        "claims": [
+          {
+            "status": "correct",
+            "deadline": "2026-03-01",
+            "created_at": "2026-01-05",
+            "resolutions": 1,
+            "deleted": false
+          }
+        ]
+      },
+      {
+        "workos_id": "b",
+        "points": 100,
+        "claims": [
+          {
+            "status": "correct",
+            "deadline": "2026-03-01",
+            "created_at": "2026-01-02",
+            "resolutions": 1,
+            "deleted": false
+          }
+        ]
+      }
+    ],
+    "expected_order": [
+      "b",
+      "a"
+    ],
+    "expected_resolved": {
+      "a": 1,
+      "b": 1
+    },
+    "why_hard": "Full tie on points, resolved, and deadline. Earlier claim posted wins."
+  },
+  "got": {
+    "order": [
+      "b",
+      "a"
+    ],
+    "resolved": {
+      "b": 1,
+      "a": 1
+    }
+  },
+  "pass": true
+}

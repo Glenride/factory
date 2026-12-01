@@ -1,0 +1,25 @@
+{
+  "case": {
+    "id": "syn-04",
+    "kind": "points",
+    "source": "synthetic-anchored",
+    "start_points": 0,
+    "rules": {
+      "correct": 50,
+      "false": -100,
+      "pending": 0,
+      "unresolved": -50
+    },
+    "outcomes": [
+      "correct"
+    ],
+    "expected_points": 50,
+    "expected_status": "correct",
+    "why_hard": "Owner edited the correct rule to +50. Resolution must use the current rule value."
+  },
+  "got": {
+    "points": 50,
+    "status": "correct"
+  },
+  "pass": true
+}

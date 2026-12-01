@@ -1,0 +1,56 @@
+{
+  "case": {
+    "id": "syn-10",
+    "kind": "standings",
+    "source": "synthetic-anchored",
+    "status_filter": null,
+    "rows": [
+      {
+        "workos_id": "a",
+        "points": 100,
+        "claims": [
+          {
+            "status": "correct",
+            "deadline": "2026-01-01",
+            "created_at": "2026-01-01",
+            "resolutions": 1,
+            "deleted": true
+          }
+        ]
+      },
+      {
+        "workos_id": "b",
+        "points": 100,
+        "claims": [
+          {
+            "status": "correct",
+            "deadline": "2026-12-31",
+            "created_at": "2026-01-01",
+            "resolutions": 1,
+            "deleted": false
+          }
+        ]
+      }
+    ],
+    "expected_order": [
+      "b",
+      "a"
+    ],
+    "expected_resolved": {
+      "a": 0,
+      "b": 1
+    },
+    "why_hard": "Soft-deleted claim and its resolution leave the ledger counts."
+  },
+  "got": {
+    "order": [
+      "b",
+      "a"
+    ],
+    "resolved": {
+      "b": 1,
+      "a": 0
+    }
+  },
+  "pass": true
+}

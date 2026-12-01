@@ -1,0 +1,49 @@
+{
+  "case": {
+    "id": "syn-05",
+    "kind": "standings",
+    "source": "synthetic-anchored",
+    "status_filter": null,
+    "rows": [
+      {
+        "workos_id": "neg100",
+        "points": -100,
+        "claims": []
+      },
+      {
+        "workos_id": "zero",
+        "points": 0,
+        "claims": []
+      },
+      {
+        "workos_id": "neg50",
+        "points": -50,
+        "claims": []
+      }
+    ],
+    "expected_order": [
+      "zero",
+      "neg50",
+      "neg100"
+    ],
+    "expected_resolved": {
+      "zero": 0,
+      "neg50": 0,
+      "neg100": 0
+    },
+    "why_hard": "Negative totals still sort descending. -50 ranks above -100."
+  },
+  "got": {
+    "order": [
+      "zero",
+      "neg50",
+      "neg100"
+    ],
+    "resolved": {
+      "zero": 0,
+      "neg50": 0,
+      "neg100": 0
+    }
+  },
+  "pass": true
+}

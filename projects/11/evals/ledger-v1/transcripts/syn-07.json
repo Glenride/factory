@@ -1,0 +1,26 @@
+{
+  "case": {
+    "id": "syn-07",
+    "kind": "points",
+    "source": "synthetic-anchored",
+    "start_points": 0,
+    "rules": {
+      "correct": 100,
+      "false": -100,
+      "pending": 0,
+      "unresolved": -50
+    },
+    "outcomes": [
+      "correct",
+      "maybe"
+    ],
+    "expected_points": 100,
+    "expected_status": "correct",
+    "why_hard": "Unknown outcome must be rejected by validation. Points and status stay at the last valid resolution."
+  },
+  "got": {
+    "points": 100,
+    "status": "correct"
+  },
+  "pass": true
+}

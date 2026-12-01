@@ -1,0 +1,49 @@
+{
+  "case": {
+    "id": "hand-05",
+    "kind": "standings",
+    "source": "hand-prd-rule",
+    "status_filter": null,
+    "rows": [
+      {
+        "workos_id": "low",
+        "points": 100,
+        "claims": []
+      },
+      {
+        "workos_id": "high",
+        "points": 300,
+        "claims": []
+      },
+      {
+        "workos_id": "mid",
+        "points": 200,
+        "claims": []
+      }
+    ],
+    "expected_order": [
+      "high",
+      "mid",
+      "low"
+    ],
+    "expected_resolved": {
+      "high": 0,
+      "mid": 0,
+      "low": 0
+    },
+    "why_hard": "Points alone decide when nobody has claims."
+  },
+  "got": {
+    "order": [
+      "high",
+      "mid",
+      "low"
+    ],
+    "resolved": {
+      "high": 0,
+      "mid": 0,
+      "low": 0
+    }
+  },
+  "pass": true
+}

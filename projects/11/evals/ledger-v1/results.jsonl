@@ -1,0 +1,20 @@
+{"id": "hand-01", "kind": "standings", "split": "train", "pass": true, "got": {"order": ["p_bob", "p_dave", "p_alice", "p_carol"], "resolved": {"p_bob": 2, "p_dave": 1, "p_alice": 1, "p_carol": 0}}}
+{"id": "hand-02", "kind": "standings", "split": "train", "pass": true, "got": {"order": ["naomi", "den", "prism", "dvaughn"], "resolved": {"naomi": 1, "den": 0, "prism": 0, "dvaughn": 1}}}
+{"id": "hand-03", "kind": "standings", "split": "train", "pass": true, "got": {"order": ["b", "a"], "resolved": {"b": 1, "a": 1}}}
+{"id": "hand-04", "kind": "standings", "split": "train", "pass": true, "got": {"order": ["a", "b"], "resolved": {"a": 2, "b": 1}}}
+{"id": "hand-05", "kind": "standings", "split": "test", "pass": true, "got": {"order": ["high", "mid", "low"], "resolved": {"high": 0, "mid": 0, "low": 0}}}
+{"id": "hand-06", "kind": "points", "split": "test", "pass": true, "got": {"points": 100, "status": "correct"}}
+{"id": "hand-07", "kind": "points", "split": "train", "pass": true, "got": {"points": -50, "status": "unresolved"}}
+{"id": "syn-01", "kind": "standings", "split": "train", "pass": false, "got": {"order": ["undated", "dated"], "resolved": {"undated": 0, "dated": 0}}}
+{"id": "syn-02", "kind": "points", "split": "train", "pass": false, "got": {"points": 0, "status": "false"}}
+{"id": "syn-03", "kind": "standings", "split": "test", "pass": false, "got": {"order": ["b", "a"], "resolved": {"b": 1, "a": 1}}}
+{"id": "syn-04", "kind": "points", "split": "train", "pass": true, "got": {"points": 50, "status": "correct"}}
+{"id": "syn-05", "kind": "standings", "split": "train", "pass": true, "got": {"order": ["zero", "neg50", "neg100"], "resolved": {"zero": 0, "neg50": 0, "neg100": 0}}}
+{"id": "syn-06", "kind": "points", "split": "train", "pass": true, "got": {"points": 100, "status": "false"}}
+{"id": "syn-07", "kind": "points", "split": "test", "pass": true, "got": {"points": 100, "status": "correct"}}
+{"id": "syn-08", "kind": "points", "split": "test", "pass": true, "got": {"points": 0, "status": "unresolved"}}
+{"id": "syn-09", "kind": "standings", "split": "train", "pass": true, "got": {"order": ["b", "a"], "resolved": {"b": 1, "a": 0}}}
+{"id": "syn-10", "kind": "standings", "split": "train", "pass": true, "got": {"order": ["b", "a"], "resolved": {"b": 1, "a": 0}}}
+{"id": "syn-11", "kind": "standings", "split": "train", "pass": true, "got": {"order": [], "resolved": {}}}
+{"id": "syn-12", "kind": "points", "split": "train", "pass": true, "got": {"points": 0, "status": "pending"}}
+{"id": "syn-13", "kind": "standings", "split": "test", "pass": true, "got": {"order": ["b", "a"], "resolved": {"b": 1, "a": 0}}}

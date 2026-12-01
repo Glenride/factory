@@ -1,0 +1,27 @@
+{
+  "case": {
+    "id": "syn-06",
+    "kind": "points",
+    "source": "synthetic-anchored",
+    "start_points": 0,
+    "rules": {
+      "correct": 100,
+      "false": -100,
+      "pending": 0,
+      "unresolved": -50
+    },
+    "outcomes": [
+      "correct",
+      "correct",
+      "false"
+    ],
+    "expected_points": 100,
+    "expected_status": "false",
+    "why_hard": "Three separate claims resolve in sequence. Deltas accumulate: +100 +100 -100 = +100."
+  },
+  "got": {
+    "points": 100,
+    "status": "false"
+  },
+  "pass": true
+}

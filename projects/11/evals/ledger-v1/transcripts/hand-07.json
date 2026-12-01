@@ -1,0 +1,25 @@
+{
+  "case": {
+    "id": "hand-07",
+    "kind": "points",
+    "source": "hand-existing-test",
+    "start_points": 0,
+    "rules": {
+      "correct": 100,
+      "false": -100,
+      "pending": 0,
+      "unresolved": -50
+    },
+    "outcomes": [
+      "unresolved"
+    ],
+    "expected_points": -50,
+    "expected_status": "unresolved",
+    "why_hard": "Existing ClaimTest case. Unresolved after deadline scores -50."
+  },
+  "got": {
+    "points": -50,
+    "status": "unresolved"
+  },
+  "pass": true
+}

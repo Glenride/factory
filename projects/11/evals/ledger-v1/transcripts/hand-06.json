@@ -1,0 +1,25 @@
+{
+  "case": {
+    "id": "hand-06",
+    "kind": "points",
+    "source": "hand-existing-test",
+    "start_points": 0,
+    "rules": {
+      "correct": 100,
+      "false": -100,
+      "pending": 0,
+      "unresolved": -50
+    },
+    "outcomes": [
+      "correct"
+    ],
+    "expected_points": 100,
+    "expected_status": "correct",
+    "why_hard": "Existing ClaimTest resolution case. Correct moves +100."
+  },
+  "got": {
+    "points": 100,
+    "status": "correct"
+  },
+  "pass": true
+}

@@ -1,0 +1,48 @@
+{
+  "case": {
+    "id": "syn-01",
+    "kind": "standings",
+    "source": "synthetic-anchored",
+    "status_filter": null,
+    "rows": [
+      {
+        "workos_id": "dated",
+        "points": 100,
+        "claims": [
+          {
+            "status": "pending",
+            "deadline": "2026-06-01",
+            "created_at": "2026-01-01",
+            "resolutions": 0,
+            "deleted": false
+          }
+        ]
+      },
+      {
+        "workos_id": "undated",
+        "points": 100,
+        "claims": []
+      }
+    ],
+    "expected_order": [
+      "dated",
+      "undated"
+    ],
+    "expected_resolved": {
+      "dated": 0,
+      "undated": 0
+    },
+    "why_hard": "Null deadline tiebreak. Intent: a real earlier deadline ranks before no deadline at all. SQLite sorts NULL first on ASC, Postgres sorts NULL last, so test and prod diverge."
+  },
+  "got": {
+    "order": [
+      "undated",
+      "dated"
+    ],
+    "resolved": {
+      "undated": 0,
+      "dated": 0
+    }
+  },
+  "pass": false
+}

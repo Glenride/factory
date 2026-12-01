@@ -1,0 +1,56 @@
+{
+  "case": {
+    "id": "syn-03",
+    "kind": "standings",
+    "source": "synthetic-anchored",
+    "status_filter": null,
+    "rows": [
+      {
+        "workos_id": "a",
+        "points": 0,
+        "claims": [
+          {
+            "status": "pending",
+            "deadline": "2026-12-31",
+            "created_at": "2026-01-01",
+            "resolutions": 1,
+            "deleted": false
+          }
+        ]
+      },
+      {
+        "workos_id": "b",
+        "points": 0,
+        "claims": [
+          {
+            "status": "correct",
+            "deadline": "2026-01-01",
+            "created_at": "2026-01-01",
+            "resolutions": 1,
+            "deleted": false
+          }
+        ]
+      }
+    ],
+    "expected_order": [
+      "b",
+      "a"
+    ],
+    "expected_resolved": {
+      "a": 0,
+      "b": 1
+    },
+    "why_hard": "A pending outcome writes a Resolution row. Intent: pending is not resolved, count 0. Code counts resolution rows, count 1."
+  },
+  "got": {
+    "order": [
+      "b",
+      "a"
+    ],
+    "resolved": {
+      "b": 1,
+      "a": 1
+    }
+  },
+  "pass": false
+}
