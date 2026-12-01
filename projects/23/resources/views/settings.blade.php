@@ -20,7 +20,7 @@
 
             <label for="email">Email</label>
             <input type="email" id="email" name="email" value="{{ $user->email }}" readonly>
-            <p class="muted">Email is managed by Albert Pass (WorkOS) and cannot be changed here.</p>
+            <p class="muted">Email is managed by Albert Pass and cannot be changed here.</p>
 
             <div class="row" style="margin-top: 16px;">
                 <button type="submit" class="button">Save settings</button>
