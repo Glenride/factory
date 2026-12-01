@@ -1,0 +1,20 @@
+{
+  "case": {
+    "id": "prec-01",
+    "source": "hand-precedence-round2",
+    "title": "Copy for the error page",
+    "notes": "",
+    "severity": "medium",
+    "impact": "usability",
+    "effort": "low",
+    "explicit_type": null,
+    "expected_type": "improvement",
+    "expected_score": 5,
+    "why_hard": "Mixed keywords copy (improvement) first and error (bug) second. Founder leads with the work: writing copy."
+  },
+  "got": {
+    "type": "improvement",
+    "score": 5
+  },
+  "pass": true
+}

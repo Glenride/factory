@@ -1,0 +1,20 @@
+{
+  "case": {
+    "id": "prec-02",
+    "source": "hand-precedence-round2",
+    "title": "Error in the copy",
+    "notes": "",
+    "severity": "high",
+    "impact": "usability",
+    "effort": "medium",
+    "explicit_type": null,
+    "expected_type": "bug",
+    "expected_score": 7,
+    "why_hard": "Mixed keywords error (bug) first and copy (improvement) second. Founder leads with the defect."
+  },
+  "got": {
+    "type": "bug",
+    "score": 7
+  },
+  "pass": true
+}

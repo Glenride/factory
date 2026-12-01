@@ -1,0 +1,20 @@
+{
+  "case": {
+    "id": "prec-04",
+    "source": "hand-precedence-round2",
+    "title": "Login referral flow broken",
+    "notes": "",
+    "severity": "critical",
+    "impact": "revenue",
+    "effort": "medium",
+    "explicit_type": null,
+    "expected_type": "bug",
+    "expected_score": 14,
+    "why_hard": "Mixed keywords login and broken (bug) around referral (experiment). Founder leads with the defect."
+  },
+  "got": {
+    "type": "bug",
+    "score": 14
+  },
+  "pass": true
+}

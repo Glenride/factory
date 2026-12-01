@@ -35,6 +35,10 @@ Confirm these inputs and expected outputs before any hillclimb. Expected values 
 | syn-13 | Polish the footer | low / nice-to-have / high | improvement / -2 |
 | syn-14 | Retention experiment results | medium / retention / low | experiment / 7 |
 | syn-15 | Broken navigation on mobile | high / usability / medium | bug / 7 |
+| prec-01 | Copy for the error page | medium / usability / low | improvement / 5 |
+| prec-02 | Error in the copy | high / usability / medium | bug / 7 |
+| prec-03 | Referral login page | medium / retention / low | experiment / 7 |
+| prec-04 | Login referral flow broken | critical / revenue / medium | bug / 14 |
 
 ## Grader
 
@@ -63,3 +67,4 @@ Outputs: `results.jsonl` (one line per case), `transcripts/` (one file per case)
 
 - Baseline (Dec 1, 2026): 17/20 (85.0%, 95% CI 64.0% to 94.8%). Train 12/14, test 5/6.
 - Round 1 (Dec 1, 2026, his order "fix substring matching"): keywords must start a word (`\b` + keyword) in `Issue::classify()` and in `runner.py`. Result 19/20 (95.0%, 95% CI 76.4% to 99.1%). Train 14/14, test 5/6 flat. Two train substring traps fixed, 18 cases unchanged, zero regressions. Test holds no substring cases, so flat test is uninformative rather than evidence of overfit. Kept on branch under his explicit fix order; merge still needs his `ai-human-review` tap with these numbers in front of him. One failure remains: a held-out precedence case (mixed keywords, first-match wins), which is round 2 material. Test transcripts stay unread by the climber.
+- Round 2 (Dec 1, 2026, his order "fix keyword precedence"): split frozen in `grader.py` (original six test IDs held out forever), four hand-written train precedence cases added (prec-01 to prec-04). Starting point on the expanded eval: 21/24, train 16/18, test 5/6. Patch: earliest keyword in the text wins in `Issue::classify()` and `runner.py` (founder leads with the point; ties keep rule order). Result 24/24 (100.0%, 95% CI 86.2% to 100.0%). Train 18/18, test 6/6. Both rise, zero regressions, kept under the standard rule. Eval is now saturated: further rounds need harder cases or a cost and latency goal. Test n=6 stays small evidence on its own (CI 61.0% to 100.0%).

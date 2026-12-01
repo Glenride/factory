@@ -1,12 +1,12 @@
 # Triage eval v1 baseline results
 
-- All: 19/20 (95.0%), 95% CI 76.4% to 99.1%
-- Train: 14/14 (100.0%), 95% CI 78.5% to 100.0%
-- Test (held out): 5/6 (83.3%), 95% CI 43.6% to 97.0%
+- All: 24/24 (100.0%), 95% CI 86.2% to 100.0%
+- Train: 18/18 (100.0%), 95% CI 82.4% to 100.0%
+- Test (held out): 6/6 (100.0%), 95% CI 61.0% to 100.0%
 
 ## Failures
 
-- syn-05 (test): expected improvement/4, got bug/4
+- None.
 
 ## Diagnostics
 

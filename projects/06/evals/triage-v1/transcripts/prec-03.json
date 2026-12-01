@@ -1,0 +1,20 @@
+{
+  "case": {
+    "id": "prec-03",
+    "source": "hand-precedence-round2",
+    "title": "Referral login page",
+    "notes": "",
+    "severity": "medium",
+    "impact": "retention",
+    "effort": "low",
+    "explicit_type": null,
+    "expected_type": "experiment",
+    "expected_score": 7,
+    "why_hard": "Mixed keywords referral (experiment) first and login (bug) second. Founder leads with the experiment."
+  },
+  "got": {
+    "type": "experiment",
+    "score": 7
+  },
+  "pass": true
+}

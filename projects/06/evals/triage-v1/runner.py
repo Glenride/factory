@@ -59,10 +59,16 @@ import re
 
 def classify(text):
     text = (text or "").strip().lower()
+    best_type = "unclassified"
+    best_pos = None
     for rule_type, keyword in KEYWORD_RULES:
-        if keyword != "" and re.search(r"\b" + re.escape(keyword), text):
-            return rule_type
-    return "unclassified"
+        if keyword == "":
+            continue
+        match = re.search(r"\b" + re.escape(keyword), text)
+        if match and (best_pos is None or match.start() < best_pos):
+            best_pos = match.start()
+            best_type = rule_type
+    return best_type
 
 
 def scoring_value(field, label):

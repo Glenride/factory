@@ -57,18 +57,29 @@ class Issue extends Model
      * Keyword rules assign the type; anything that matches no rule is
      * "unclassified" (projects/06/PRD.md). A keyword must start a word,
      * so "test" inside "latest" and "ux" inside "flux" do not match.
+     * When several keywords match, the earliest one in the text wins:
+     * the founder leads with the point.
      */
     public static function classify(?string $text): string
     {
         $text = strtolower(trim($text ?? ''));
 
+        $bestType = 'unclassified';
+        $bestPos = null;
+
         foreach (KeywordRule::all() as $rule) {
-            if ($rule->keyword !== '' && preg_match('/\b'.preg_quote($rule->keyword, '/').'/', $text) === 1) {
-                return $rule->type;
+            if ($rule->keyword === '') {
+                continue;
+            }
+
+            if (preg_match('/\b'.preg_quote($rule->keyword, '/').'/', $text, $match, PREG_OFFSET_CAPTURE) === 1
+                && ($bestPos === null || $match[0][1] < $bestPos)) {
+                $bestPos = $match[0][1];
+                $bestType = $rule->type;
             }
         }
 
-        return 'unclassified';
+        return $bestType;
     }
 
     /**

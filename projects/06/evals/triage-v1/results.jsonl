@@ -7,7 +7,7 @@
 {"id": "syn-02", "split": "train", "pass": true, "expected_type": "unclassified", "got_type": "unclassified", "expected_score": 0, "got_score": 0}
 {"id": "syn-03", "split": "train", "pass": true, "expected_type": "unclassified", "got_type": "unclassified", "expected_score": 0, "got_score": 0}
 {"id": "syn-04", "split": "train", "pass": true, "expected_type": "bug", "got_type": "bug", "expected_score": 9, "got_score": 9}
-{"id": "syn-05", "split": "test", "pass": false, "expected_type": "improvement", "got_type": "bug", "expected_score": 4, "got_score": 4}
+{"id": "syn-05", "split": "test", "pass": true, "expected_type": "improvement", "got_type": "improvement", "expected_score": 4, "got_score": 4}
 {"id": "syn-06", "split": "train", "pass": true, "expected_type": "unclassified", "got_type": "unclassified", "expected_score": 0, "got_score": 0}
 {"id": "syn-07", "split": "train", "pass": true, "expected_type": "bug", "got_type": "bug", "expected_score": 14, "got_score": 14}
 {"id": "syn-08", "split": "train", "pass": true, "expected_type": "experiment", "got_type": "experiment", "expected_score": 8, "got_score": 8}
@@ -18,3 +18,7 @@
 {"id": "syn-13", "split": "train", "pass": true, "expected_type": "improvement", "got_type": "improvement", "expected_score": -2, "got_score": -2}
 {"id": "syn-14", "split": "train", "pass": true, "expected_type": "experiment", "got_type": "experiment", "expected_score": 7, "got_score": 7}
 {"id": "syn-15", "split": "test", "pass": true, "expected_type": "bug", "got_type": "bug", "expected_score": 7, "got_score": 7}
+{"id": "prec-01", "split": "train", "pass": true, "expected_type": "improvement", "got_type": "improvement", "expected_score": 5, "got_score": 5}
+{"id": "prec-02", "split": "train", "pass": true, "expected_type": "bug", "got_type": "bug", "expected_score": 7, "got_score": 7}
+{"id": "prec-03", "split": "train", "pass": true, "expected_type": "experiment", "got_type": "experiment", "expected_score": 7, "got_score": 7}
+{"id": "prec-04", "split": "train", "pass": true, "expected_type": "bug", "got_type": "bug", "expected_score": 14, "got_score": 14}

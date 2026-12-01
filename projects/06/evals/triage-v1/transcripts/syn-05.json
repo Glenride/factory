@@ -13,8 +13,8 @@
     "why_hard": "Mixed keywords speed (improvement) and login (bug). Intent is speed work, not a defect report."
   },
   "got": {
-    "type": "bug",
+    "type": "improvement",
     "score": 4
   },
-  "pass": false
+  "pass": true
 }
