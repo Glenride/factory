@@ -4,11 +4,11 @@
 
 @section('content')
     <div class="card">
-        <h2>WorkOS profile</h2>
-        <p class="muted">Sign-in is handled by Albert Pass (WorkOS). Email is managed there, not here.</p>
+        <h2>Albert Pass profile</h2>
+        <p class="muted">Sign-in is handled by Albert Pass. Email is managed there, not here.</p>
         <p>Name: <strong>{{ $user->name }}</strong></p>
         <p>Email: <strong>{{ $user->email }}</strong></p>
-        <p>WorkOS user id: <span class="muted">{{ $user->workos_id }}</span></p>
+        <p>Albert Pass user id: <span class="muted">{{ $user->workos_id }}</span></p>
 
         <form method="POST" action="{{ route('settings.update') }}">
             @csrf
