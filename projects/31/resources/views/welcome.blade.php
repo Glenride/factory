@@ -16,7 +16,7 @@
             <a class="button secondary" href="#plans">View plans</a>
             <a class="button secondary" href="{{ route('pilot.start') }}">Start pilot</a>
         </div>
-        <p class="muted">Sign-in is Albert Pass (WorkOS). The pilot is proof-only: no ad spend, no charge.</p>
+        <p class="muted">Sign-in is Albert Pass by Glenride. The pilot is proof-only: no ad spend, no charge.</p>
     </div>
 
     <div class="card">

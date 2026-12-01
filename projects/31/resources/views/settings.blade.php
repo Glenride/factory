@@ -6,7 +6,7 @@
     <div class="card">
         <h2>Account</h2>
         <p>{{ $user->name }} · {{ $user->email }}</p>
-        <p class="muted">Email is managed by Albert Pass (WorkOS) and cannot be changed here. Plan:
+        <p class="muted">Email is managed by Albert Pass and cannot be changed here. Plan:
             <strong>{{ ucfirst($user->plan) }}</strong> · pilot: {{ $user->pilot_status ?? 'none' }}.</p>
 
         <form method="POST" action="{{ route('settings.update') }}">
