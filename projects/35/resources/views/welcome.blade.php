@@ -1,26 +1,21 @@
-@extends('layouts.app')
+@extends('layout')
 
 @section('content')
-    <div class="card">
-        <h2>{{ config('theme.name') }}</h2>
-        @if (config('theme.tagline'))
-            <p>{{ config('theme.tagline') }}</p>
-        @endif
-        <p class="muted">This is the starter kit's landing page. Replace this copy with the app's own story — what it does, who it is for, and what happens after sign-up.</p>
-        <div class="row" style="margin-top: 16px;">
-            @auth
-                <a class="button" href="{{ route('dashboard') }}">Go to dashboard</a>
-            @else
-                <a class="button" href="{{ route('login') }}">Sign in</a>
-            @endauth
-        </div>
-    </div>
+    <section class="hero">
+        <h1>{{ config('theme.name') }}</h1>
+        <p>{{ config('theme.tagline') }}</p>
+        <p class="muted">Same place, same time, every week. No accounts to chase, no feeds.</p>
+    </section>
 
-    <div class="card">
-        <h2>Already built in</h2>
-        <p>Sign-in through WorkOS AuthKit — email, social login, magic links, passkeys, and SSO.</p>
-        <p>Billing through Stripe Cashier — subscriptions, Stripe Checkout, and the billing portal.</p>
-        <p>Shared database on the iMac — this app's tables live in their own schema, so apps sharing one database never collide.</p>
-        <p>Branding from the theme config — name, logo, colors, and fonts come from the preproduction branding step.</p>
-    </div>
+    <section class="filters" aria-label="Filters">
+        @foreach($rules as $rule)
+            <a class="chip" href="{{ route('places.index', ['filter' => $rule->keyword]) }}">{{ $rule->keyword }}</a>
+        @endforeach
+    </section>
+
+    <section class="places">
+        @foreach($places as $place)
+            @include('partials/place-card')
+        @endforeach
+    </section>
 @endsection

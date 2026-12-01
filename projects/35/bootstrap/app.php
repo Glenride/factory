@@ -11,14 +11,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
-        // Cashier's Stripe webhook verifies its own signature; it must skip CSRF.
-        $middleware->validateCsrfTokens(except: [
-            'stripe/webhook',
-        ]);
-
-        // Guests go to sign-in; signed-in users go to the dashboard.
-        $middleware->redirectGuestsTo('/login');
-        $middleware->redirectUsersTo('/dashboard');
+        // Unauthenticated visitors go to the sign-in page. The listing pages stay
+        // public: a visitor can browse places without an account (PRD core flow).
+        $middleware->redirectGuestsTo(fn () => route('login'));
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //

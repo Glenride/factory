@@ -39,7 +39,8 @@ class FactoryDbStatus extends Command
         try {
             $pdo = DB::connection()->getPdo();
             $this->info('Database reachable: yes ('.$pdo->getAttribute(\PDO::ATTR_DRIVER_NAME).')');
-            $this->line('Users table: '.(Schema::hasTable('users') ? 'present' : 'missing — run php artisan migrate'));
+            $usersTable = (new \App\Models\User)->getTable();
+            $this->line('Users table ('.$usersTable.'): '.(Schema::hasTable($usersTable) ? 'present' : 'missing — run php artisan migrate'));
 
             return self::SUCCESS;
         } catch (\Throwable $e) {

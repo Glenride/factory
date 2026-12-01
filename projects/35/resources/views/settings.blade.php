@@ -1,33 +1,26 @@
-@extends('layouts.app')
-
-@section('title', 'Settings')
+@extends('layout')
 
 @section('content')
-    <div class="card">
-        <h2>Account settings</h2>
-        <form method="POST" action="{{ route('settings.update') }}">
-            @csrf
-            @method('PUT')
+    <h1>Settings</h1>
 
-            <label for="name">Display name</label>
-            <input type="text" id="name" name="name" value="{{ old('name', $user->name) }}" required>
+    <p class="muted">Sign-in identity (email, WorkOS user) is managed by Albert Pass and cannot be changed here.</p>
 
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" value="{{ $user->email }}" readonly>
-            <p class="muted">Email is managed by WorkOS and cannot be changed here.</p>
+    <form action="{{ route('settings.update') }}" method="post" class="form">
+        {{ csrf_token() }}
 
-            <div class="row" style="margin-top: 16px;">
-                <button type="submit" class="button">Save changes</button>
-            </div>
-        </form>
-    </div>
+        <label>
+            Display name
+            <input type="text" name="display_name" value="{{ $user->display_name }}" required>
+        </label>
 
-    <div class="card">
-        <h2>Sign out</h2>
-        <p class="muted">Signing out ends this browser session and clears the WorkOS session cookie.</p>
-        <form method="POST" action="{{ route('logout') }}">
-            @csrf
-            <button type="submit" class="button secondary">Sign out</button>
-        </form>
-    </div>
+        <label>
+            Neighborhood
+            <input type="text" name="neighborhood" value="{{ $user->neighborhood }}">
+        </label>
+
+        <button type="submit" class="button">Save</button>
+    </form>
+
+    <p class="muted">WorkOS user ID: {{ $user->workos_user_id }}</p>
+    <p class="muted">Role: {{ $user->role }}</p>
 @endsection

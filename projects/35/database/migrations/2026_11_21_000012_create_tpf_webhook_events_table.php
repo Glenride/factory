@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('event_type', 100);
             $table->timestamp('processed_at');
             $table->text('payload_json');
+            $table->timestamps();
         });
     }
 

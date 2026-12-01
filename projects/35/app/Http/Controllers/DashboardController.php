@@ -2,22 +2,29 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Support\Facades\Auth;
+use App\Models\Place;
+use App\Models\Venue;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
 {
     /**
-     * Signed-in home. Shows the account and subscription summary.
-     * Factory apps add their own sections here.
+     * Signed-in home: nearby places with live join counts, the user's own RSVPs,
+     * and the venue billing status when the user hosts a venue.
      */
     public function index(): View
     {
-        $user = Auth::user();
+        $user = request()->user();
+
+        $places = Place::orderBy('distance_miles')->get();
+
+        $rsvpsByPlace = $user->rsvps()->get()
+            ->keyBy('place_id');
 
         return view('dashboard', [
-            'user' => $user,
-            'subscription' => $user->subscription('default'),
+            'places' => $places,
+            'rsvpsByPlace' => $rsvpsByPlace,
+            'venue' => $user->venues()->first(),
         ]);
     }
 }

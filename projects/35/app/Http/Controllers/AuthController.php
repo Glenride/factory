@@ -13,7 +13,8 @@ use WorkOS\WorkOS;
 class AuthController extends Controller
 {
     /**
-     * Show the sign-in page. The only sign-in path is WorkOS AuthKit.
+     * Show the sign-in page. The only sign-in path is WorkOS AuthKit through the
+     * shared Albert Pass application.
      */
     public function showLoginForm(): View
     {
@@ -25,17 +26,27 @@ class AuthController extends Controller
      *
      * workos-php 4.x has no `new WorkOS($apiKey)` constructor and no
      * `->userManagement` property: WorkOS is a static config holder and
-     * UserManagement is instantiated directly. (Verified against the
-     * installed workos-php 4.32.0 in vendor/.)
+     * UserManagement is instantiated directly (verified against the installed
+     * workos-php in vendor/).
      */
     public function login(): RedirectResponse
     {
-        WorkOS::setApiKey(config('workos.api_key'));
-        WorkOS::setClientId(config('workos.client_id'));
+        $clientId = config('workos.client_id');
+        $apiKey = config('workos.api_key');
 
-        $userManagement = new UserManagement();
+        // PRD failure mode: "WorkOS redirect fails (misconfigured app)"
+        // — send the visitor back with the reason instead of a 500.
+        if (! $clientId || ! $apiKey || str_contains($clientId, 'your_') || str_contains($apiKey, 'redacted')) {
+            return redirect()->route('login')->with(
+                'error',
+                'Sign-in is not configured yet. Set WORKOS_CLIENT_ID and WORKOS_API_KEY in .env, then try again.',
+            );
+        }
 
-        $url = $userManagement->getAuthorizationUrl(
+        WorkOS::setApiKey($apiKey);
+        WorkOS::setClientId($clientId);
+
+        $url = (new UserManagement())->getAuthorizationUrl(
             config('workos.redirect_url'),
             null, // state
             'authkit',
@@ -45,11 +56,8 @@ class AuthController extends Controller
     }
 
     /**
-     * WorkOS redirects back here after sign-in. Exchange the code for a
-     * user, create or update the local user record, and start a Laravel
-     * session. The session is Laravel's own encrypted session cookie;
-     * the kit stores no WorkOS access/refresh tokens and uses no
-     * WorkOS sealed session.
+     * WorkOS redirects back here after sign-in. Exchange the code for a user,
+     * create or update the tpf_users record, and start a Laravel session.
      */
     public function callback(Request $request): RedirectResponse
     {
@@ -63,9 +71,7 @@ class AuthController extends Controller
         WorkOS::setApiKey(config('workos.api_key'));
         WorkOS::setClientId(config('workos.client_id'));
 
-        $userManagement = new UserManagement();
-
-        $authResponse = $userManagement->authenticateWithCode(
+        $authResponse = (new UserManagement())->authenticateWithCode(
             config('workos.client_id'),
             $code,
         );
@@ -75,10 +81,10 @@ class AuthController extends Controller
         $name = trim(($workosUser->firstName ?? '').' '.($workosUser->lastName ?? ''));
 
         $user = User::updateOrCreate(
-            ['workos_id' => $workosUser->id],
+            ['workos_user_id' => $workosUser->id],
             [
-                'name' => $name !== '' ? $name : $workosUser->email,
                 'email' => $workosUser->email,
+                'display_name' => $name !== '' ? $name : $workosUser->email,
             ],
         );
 
@@ -88,9 +94,8 @@ class AuthController extends Controller
     }
 
     /**
-     * Sign out locally. The kit stores no WorkOS session, so there is
-     * no WorkOS session to revoke here. Apps that keep WorkOS tokens
-     * can add a WorkOS-side logout via UserManagement::getLogoutUrl().
+     * Sign out locally. The app stores no WorkOS session, so there is no
+     * WorkOS session to revoke here.
      */
     public function logout(Request $request): RedirectResponse
     {

@@ -20,7 +20,7 @@ return [
             'price' => env('STRIPE_PRICE_FEATURED_MONTHLY', 'price_your_third_place_commons_featured_price_id'),
             'price_cents' => 2500,
             'interval' => 'month',
-            'unlocks' => 'Featured badge, weekly "what's on" line, venue dashboard, billing portal',
+            'unlocks' => "Featured badge, weekly what's-on line, venue dashboard, billing portal",
         ],
     ],
 
