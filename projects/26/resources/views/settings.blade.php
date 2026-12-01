@@ -19,7 +19,7 @@
                 <button type="submit" class="button">Update contact email</button>
             </div>
         </form>
-        <p class="muted">Sign-in and the account email are managed by WorkOS (Albert Pass). Billing status: {{ $settings->billing_status }}.</p>
+        <p class="muted">Sign-in and the account email are managed by Albert Pass. Billing status: {{ $settings->billing_status }}.</p>
     </div>
 
     <div class="card">
