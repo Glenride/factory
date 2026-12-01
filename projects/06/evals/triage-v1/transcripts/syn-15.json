@@ -1,0 +1,20 @@
+{
+  "case": {
+    "id": "syn-15",
+    "source": "synthetic-anchored",
+    "title": "Broken navigation on mobile",
+    "notes": "",
+    "severity": "high",
+    "impact": "usability",
+    "effort": "medium",
+    "explicit_type": null,
+    "expected_type": "bug",
+    "expected_score": 7,
+    "why_hard": "Mixed keywords broken (bug) and navigation (improvement). Defect dominates."
+  },
+  "got": {
+    "type": "bug",
+    "score": 7
+  },
+  "pass": true
+}

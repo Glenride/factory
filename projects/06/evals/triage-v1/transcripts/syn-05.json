@@ -1,0 +1,20 @@
+{
+  "case": {
+    "id": "syn-05",
+    "source": "synthetic-anchored",
+    "title": "Speed up login",
+    "notes": "",
+    "severity": "medium",
+    "impact": "usability",
+    "effort": "medium",
+    "explicit_type": null,
+    "expected_type": "improvement",
+    "expected_score": 4,
+    "why_hard": "Mixed keywords speed (improvement) and login (bug). Intent is speed work, not a defect report."
+  },
+  "got": {
+    "type": "bug",
+    "score": 4
+  },
+  "pass": false
+}

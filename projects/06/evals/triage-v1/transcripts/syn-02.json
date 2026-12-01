@@ -1,0 +1,20 @@
+{
+  "case": {
+    "id": "syn-02",
+    "source": "synthetic-anchored",
+    "title": "Latest release notes",
+    "notes": "",
+    "severity": "low",
+    "impact": "nice-to-have",
+    "effort": "low",
+    "explicit_type": null,
+    "expected_type": "unclassified",
+    "expected_score": 0,
+    "why_hard": "Substring trap: test inside latest must not classify as experiment."
+  },
+  "got": {
+    "type": "experiment",
+    "score": 0
+  },
+  "pass": false
+}

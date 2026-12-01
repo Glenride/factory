@@ -1,0 +1,20 @@
+{
+  "case": {
+    "id": "hand-04",
+    "source": "hand-prd-sample",
+    "title": "Dashboard metrics missing",
+    "notes": "",
+    "severity": "high",
+    "impact": "usability",
+    "effort": "medium",
+    "explicit_type": null,
+    "expected_type": "bug",
+    "expected_score": 7,
+    "why_hard": "PRD sample row 4. Bug keyword missing."
+  },
+  "got": {
+    "type": "bug",
+    "score": 7
+  },
+  "pass": true
+}

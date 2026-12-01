@@ -1,0 +1,20 @@
+{
+  "case": {
+    "id": "hand-01",
+    "source": "hand-prd-sample",
+    "title": "Login button crashes on Safari",
+    "notes": "",
+    "severity": "critical",
+    "impact": "revenue",
+    "effort": "medium",
+    "explicit_type": null,
+    "expected_type": "bug",
+    "expected_score": 14,
+    "why_hard": "PRD sample row 1. Two bug keywords present (login, crash)."
+  },
+  "got": {
+    "type": "bug",
+    "score": 14
+  },
+  "pass": true
+}

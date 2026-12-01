@@ -1,0 +1,20 @@
+{
+  "case": {
+    "id": "hand-05",
+    "source": "hand-prd-sample",
+    "title": "Churn spike in week 2",
+    "notes": "",
+    "severity": "critical",
+    "impact": "retention",
+    "effort": "high",
+    "explicit_type": null,
+    "expected_type": "bug",
+    "expected_score": 11,
+    "why_hard": "PRD sample row 5. Bug keyword churn."
+  },
+  "got": {
+    "type": "bug",
+    "score": 11
+  },
+  "pass": true
+}

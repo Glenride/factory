@@ -1,0 +1,20 @@
+{
+  "case": {
+    "id": "syn-07",
+    "source": "synthetic-anchored",
+    "title": "Fix it",
+    "notes": "users churn after week 2",
+    "severity": "critical",
+    "impact": "revenue",
+    "effort": "medium",
+    "explicit_type": null,
+    "expected_type": "bug",
+    "expected_score": 14,
+    "why_hard": "Keyword lives only in notes. Classifier must search title plus notes."
+  },
+  "got": {
+    "type": "bug",
+    "score": 14
+  },
+  "pass": true
+}

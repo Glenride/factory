@@ -1,0 +1,20 @@
+{
+  "case": {
+    "id": "syn-12",
+    "source": "synthetic-anchored",
+    "title": "Login crash",
+    "notes": "",
+    "severity": "critical",
+    "impact": "revenue",
+    "effort": "low",
+    "explicit_type": null,
+    "expected_type": "bug",
+    "expected_score": 15,
+    "why_hard": "Maximum possible score: 3*3 + 3*2 - 0 = 15."
+  },
+  "got": {
+    "type": "bug",
+    "score": 15
+  },
+  "pass": true
+}

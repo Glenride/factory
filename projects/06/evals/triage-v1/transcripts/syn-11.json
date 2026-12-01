@@ -1,0 +1,20 @@
+{
+  "case": {
+    "id": "syn-11",
+    "source": "synthetic-anchored",
+    "title": "Rename the workspace",
+    "notes": "",
+    "severity": "low",
+    "impact": "usability",
+    "effort": "low",
+    "explicit_type": null,
+    "expected_type": "unclassified",
+    "expected_score": 2,
+    "why_hard": "No keyword matches. Score still computes from labels alone."
+  },
+  "got": {
+    "type": "unclassified",
+    "score": 2
+  },
+  "pass": true
+}

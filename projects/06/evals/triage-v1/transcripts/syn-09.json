@@ -1,0 +1,20 @@
+{
+  "case": {
+    "id": "syn-09",
+    "source": "synthetic-anchored",
+    "title": "Deploy fails on Fridays",
+    "notes": "",
+    "severity": "critical",
+    "impact": "revenue",
+    "effort": "high",
+    "explicit_type": null,
+    "expected_type": "bug",
+    "expected_score": 13,
+    "why_hard": "Two bug keywords deploy and fails. High effort still leaves a high score."
+  },
+  "got": {
+    "type": "bug",
+    "score": 13
+  },
+  "pass": true
+}

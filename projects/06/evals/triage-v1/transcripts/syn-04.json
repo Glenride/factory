@@ -1,0 +1,20 @@
+{
+  "case": {
+    "id": "syn-04",
+    "source": "synthetic-anchored",
+    "title": "Slow onboarding",
+    "notes": "",
+    "severity": "high",
+    "impact": "retention",
+    "effort": "medium",
+    "explicit_type": null,
+    "expected_type": "bug",
+    "expected_score": 9,
+    "why_hard": "Mixed keywords slow (bug) and onboarding (improvement). Performance defect dominates."
+  },
+  "got": {
+    "type": "bug",
+    "score": 9
+  },
+  "pass": true
+}

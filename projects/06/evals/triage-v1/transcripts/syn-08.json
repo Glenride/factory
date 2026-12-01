@@ -1,0 +1,20 @@
+{
+  "case": {
+    "id": "syn-08",
+    "source": "synthetic-anchored",
+    "title": "Login crash test",
+    "notes": "",
+    "severity": "high",
+    "impact": "retention",
+    "effort": "high",
+    "explicit_type": "experiment",
+    "expected_type": "experiment",
+    "expected_score": 8,
+    "why_hard": "Explicit type must be preserved. Auto-classification runs only when type is empty."
+  },
+  "got": {
+    "type": "experiment",
+    "score": 8
+  },
+  "pass": true
+}

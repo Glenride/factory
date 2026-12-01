@@ -1,0 +1,20 @@
+{
+  "case": {
+    "id": "hand-02",
+    "source": "hand-prd-sample",
+    "title": "Onboarding copy unclear",
+    "notes": "",
+    "severity": "high",
+    "impact": "retention",
+    "effort": "medium",
+    "explicit_type": null,
+    "expected_type": "improvement",
+    "expected_score": 9,
+    "why_hard": "PRD sample row 2. Improvement keywords onboarding and copy."
+  },
+  "got": {
+    "type": "improvement",
+    "score": 9
+  },
+  "pass": true
+}

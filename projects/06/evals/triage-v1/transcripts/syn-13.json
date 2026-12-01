@@ -1,0 +1,20 @@
+{
+  "case": {
+    "id": "syn-13",
+    "source": "synthetic-anchored",
+    "title": "Polish the footer",
+    "notes": "",
+    "severity": "low",
+    "impact": "nice-to-have",
+    "effort": "high",
+    "explicit_type": null,
+    "expected_type": "improvement",
+    "expected_score": -2,
+    "why_hard": "Minimum possible score: 0 + 0 - 2 = -2. Negative scores are allowed."
+  },
+  "got": {
+    "type": "improvement",
+    "score": -2
+  },
+  "pass": true
+}

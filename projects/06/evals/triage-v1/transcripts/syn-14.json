@@ -1,0 +1,20 @@
+{
+  "case": {
+    "id": "syn-14",
+    "source": "synthetic-anchored",
+    "title": "Retention experiment results",
+    "notes": "",
+    "severity": "medium",
+    "impact": "retention",
+    "effort": "low",
+    "explicit_type": null,
+    "expected_type": "experiment",
+    "expected_score": 7,
+    "why_hard": "Retention is both an experiment keyword and an impact label. Type comes from text, score from labels."
+  },
+  "got": {
+    "type": "experiment",
+    "score": 7
+  },
+  "pass": true
+}

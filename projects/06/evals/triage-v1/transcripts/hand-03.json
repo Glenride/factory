@@ -1,0 +1,20 @@
+{
+  "case": {
+    "id": "hand-03",
+    "source": "hand-prd-sample",
+    "title": "Test referral banner",
+    "notes": "",
+    "severity": "medium",
+    "impact": "retention",
+    "effort": "high",
+    "explicit_type": null,
+    "expected_type": "experiment",
+    "expected_score": 5,
+    "why_hard": "PRD sample row 3. Experiment keywords test and referral."
+  },
+  "got": {
+    "type": "experiment",
+    "score": 5
+  },
+  "pass": true
+}
