@@ -20,7 +20,7 @@
     <div class="card">
         <h2>How it works</h2>
         <ol>
-            <li>Sign in with Albert Pass (WorkOS) — one account for every factory app.</li>
+            <li>Sign in with Albert Pass — one account for every factory app.</li>
             <li>Import a calendar (ICS or CSV), an inbox export (CSV or JSON), or a task list (CSV or JSON).</li>
             <li>Rules scan the stored rows for signals: an overdue invoice, a meeting in the next two hours, a reply someone is waiting on.</li>
             <li>You accept, edit, ignore, or snooze the suggestion. The app writes the action and the log entry.</li>
