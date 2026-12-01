@@ -5,7 +5,7 @@
 @section('content')
     <div class="card">
         <h2>Account</h2>
-        <p class="muted">Identity comes from WorkOS (Albert Pass). This page only stores what the app needs: your default neighborhood, goal, and email.</p>
+        <p class="muted">Identity comes from Albert Pass by Glenride. This page only stores what the app needs: your default neighborhood, goal, and email.</p>
         <form method="POST" action="{{ route('settings.update') }}">
             @csrf
             @method('PUT')
