@@ -6,7 +6,7 @@
     <div class="card">
         <h1>Team &amp; account</h1>
         <p class="muted">Signed in as <strong>{{ $user->display_name }}</strong> ({{ $user->email }}) — identity is
-            managed by Albert Pass / WorkOS, so there is nothing to change here. Sign out from the header.</p>
+            managed by Albert Pass, so there is nothing to change here. Sign out from the header.</p>
 
         <form method="POST" action="{{ route('settings.team') }}" class="row">
             @csrf

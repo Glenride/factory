@@ -5,7 +5,7 @@
 @section('content')
     <div class="card">
         <h1>Sign in to {{ config('theme.name') }}</h1>
-        <p class="muted">Sign-in is WorkOS AuthKit through the shared Albert Pass application — one WorkOS
+        <p class="muted">Sign-in is handled by Albert Pass by Glenride — one Albert Pass
             application for every factory app, so there is no SpendGate password to remember.</p>
         <div class="row" style="margin-top: 14px;">
             <a class="button" href="{{ route('auth.start') }}">Sign in with Albert Pass</a>
