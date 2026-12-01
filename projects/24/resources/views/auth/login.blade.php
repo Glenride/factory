@@ -6,7 +6,7 @@
     <div class="card">
         <h2>Sign in to {{ config('theme.name') }}</h2>
         <p class="muted">
-            Sign-in is handled by Albert Pass (WorkOS AuthKit) — the one WorkOS
+            Sign-in is handled by Albert Pass by Glenride — the one
             application every factory app shares. Email, social login, magic
             links, passkeys, and SSO all work; there is no password stored here.
         </p>

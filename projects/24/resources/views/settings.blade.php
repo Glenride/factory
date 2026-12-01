@@ -5,7 +5,7 @@
 @section('content')
     <div class="card">
         <h2>Account</h2>
-        <p class="muted">Your identity comes from Albert Pass (WorkOS). WorkOS fields are read-only here.</p>
+        <p class="muted">Your identity comes from Albert Pass. Albert Pass fields are read-only here.</p>
 
         <form method="POST" action="{{ route('settings.update') }}">
             @csrf
@@ -57,7 +57,7 @@
 
     <div class="card">
         <h2>Sign out</h2>
-        <p class="muted">Signing out ends this browser session. WorkOS keeps your account.</p>
+        <p class="muted">Signing out ends this browser session. Albert Pass keeps your account.</p>
         <form method="POST" action="{{ route('logout') }}">
             @csrf
             <button type="submit" class="button secondary">Sign out</button>

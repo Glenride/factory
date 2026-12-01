@@ -42,6 +42,6 @@
                 <p class="muted">Weekly card sets in the draw, plus CSV or JSON exports of your saved cards and each weekly set.</p>
             </div>
         </div>
-        <p class="muted">Payment runs through Stripe. Sign-in runs through Albert Pass (WorkOS).</p>
+        <p class="muted">Payment runs through Stripe. Sign-in runs through Albert Pass.</p>
     </div>
 @endsection
