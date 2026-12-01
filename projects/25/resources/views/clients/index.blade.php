@@ -24,7 +24,7 @@
             @csrf
             <label for="display_name">Display name</label>
             <input type="text" id="display_name" name="display_name" required>
-            <label for="email">Email for the WorkOS sign-in link</label>
+            <label for="email">Email for the Albert Pass sign-in link</label>
             <input type="email" id="email" name="email" required>
             <label for="housing_situation">Current housing situation</label>
             <input type="text" id="housing_situation" name="housing_situation">

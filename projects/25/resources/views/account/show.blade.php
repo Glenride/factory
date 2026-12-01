@@ -8,7 +8,7 @@
         <p class="muted">
             Role: {{ $user->role }} ·
             Organization: {{ $org?->name ?? 'none yet' }} ·
-            Provider: WorkOS (Albert Pass), no local password.
+            Provider: Albert Pass by Glenride, no local password.
         </p>
         <form method="POST" action="{{ route('account.update') }}">
             @csrf
