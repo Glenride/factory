@@ -13,8 +13,8 @@
     "why_hard": "Substring trap: ux inside flux must not classify as improvement."
   },
   "got": {
-    "type": "improvement",
+    "type": "unclassified",
     "score": 0
   },
-  "pass": false
+  "pass": true
 }

@@ -58,3 +58,8 @@ Outputs: `results.jsonl` (one line per case), `transcripts/` (one file per case)
 - Never paste test failures into code or prompts. Read train transcripts only.
 - Stall after two or three rounds: bucket failures by cause and fix eval defects first.
 - Report test against baseline with confidence intervals. Recommend against merging within noise.
+
+## Round log
+
+- Baseline (Dec 1, 2026): 17/20 (85.0%, 95% CI 64.0% to 94.8%). Train 12/14, test 5/6.
+- Round 1 (Dec 1, 2026, his order "fix substring matching"): keywords must start a word (`\b` + keyword) in `Issue::classify()` and in `runner.py`. Result 19/20 (95.0%, 95% CI 76.4% to 99.1%). Train 14/14, test 5/6 flat. Two train substring traps fixed, 18 cases unchanged, zero regressions. Test holds no substring cases, so flat test is uninformative rather than evidence of overfit. Kept on branch under his explicit fix order; merge still needs his `ai-human-review` tap with these numbers in front of him. One failure remains: a held-out precedence case (mixed keywords, first-match wins), which is round 2 material. Test transcripts stay unread by the climber.

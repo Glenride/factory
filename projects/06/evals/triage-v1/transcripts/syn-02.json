@@ -13,8 +13,8 @@
     "why_hard": "Substring trap: test inside latest must not classify as experiment."
   },
   "got": {
-    "type": "experiment",
+    "type": "unclassified",
     "score": 0
   },
-  "pass": false
+  "pass": true
 }

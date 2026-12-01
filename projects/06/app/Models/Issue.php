@@ -55,14 +55,15 @@ class Issue extends Model
 
     /**
      * Keyword rules assign the type; anything that matches no rule is
-     * "unclassified" (projects/06/PRD.md).
+     * "unclassified" (projects/06/PRD.md). A keyword must start a word,
+     * so "test" inside "latest" and "ux" inside "flux" do not match.
      */
     public static function classify(?string $text): string
     {
         $text = strtolower(trim($text ?? ''));
 
         foreach (KeywordRule::all() as $rule) {
-            if ($rule->keyword !== '' && str_contains($text, $rule->keyword)) {
+            if ($rule->keyword !== '' && preg_match('/\b'.preg_quote($rule->keyword, '/').'/', $text) === 1) {
                 return $rule->type;
             }
         }

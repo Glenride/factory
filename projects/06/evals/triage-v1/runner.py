@@ -54,10 +54,13 @@ SCORING_RULES = {
 }
 
 
+import re
+
+
 def classify(text):
     text = (text or "").strip().lower()
     for rule_type, keyword in KEYWORD_RULES:
-        if keyword != "" and keyword in text:
+        if keyword != "" and re.search(r"\b" + re.escape(keyword), text):
             return rule_type
     return "unclassified"
 
