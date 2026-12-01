@@ -16,7 +16,7 @@
         </ol>
         <p class="muted">Everything is stored in your workspace. No live telemetry — manual capture, CSV import, and stored status only.</p>
         <div class="row" style="margin-top: 12px;">
-            <a class="button" href="{{ route('login') }}">Sign in with WorkOS</a>
+            <a class="button" href="{{ route('login') }}">Sign in with Albert Pass</a>
         </div>
     </div>
 
