@@ -109,4 +109,10 @@ class SettingsTest extends TestCase
         $response->assertSee('4-week sprint');
         $response->assertSee("Billing isn't set up yet.", false);
     }
+    public function test_db_status_command_reports_the_namespaced_users_table(): void
+    {
+        $this->artisan('factory:db-status')
+            ->expectsOutputToContain('Users table: present')
+            ->assertExitCode(0);
+    }
 }
