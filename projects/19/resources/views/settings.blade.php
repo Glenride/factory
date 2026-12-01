@@ -18,9 +18,9 @@
             <label for="contact_email">Contact email</label>
             <input type="email" id="contact_email" name="contact_email" value="{{ old('contact_email', $profile->contact_email) }}">
 
-            <label for="workos_email">WorkOS email</label>
+            <label for="workos_email">Albert Pass email</label>
             <input type="email" id="workos_email" value="{{ $user->email }}" readonly>
-            <p class="muted">Identity and password live in WorkOS (Albert Pass), not here.</p>
+            <p class="muted">Identity and password live in Albert Pass, not here.</p>
 
             <div class="row" style="margin-top: 16px;">
                 <button type="submit" class="button">Save changes</button>
@@ -53,7 +53,7 @@
 
     <div class="card">
         <h2>Sign out</h2>
-        <p class="muted">Signing out clears this browser session and the WorkOS session cookie.</p>
+        <p class="muted">Signing out clears this browser session and the Albert Pass session cookie.</p>
         <form method="POST" action="{{ route('logout') }}">
             @csrf
             <button type="submit" class="button secondary">Sign out</button>
