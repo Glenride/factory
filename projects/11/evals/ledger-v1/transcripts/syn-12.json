@@ -10,12 +10,14 @@
       "pending": 0,
       "unresolved": -50
     },
-    "outcomes": [
-      "pending"
-    ],
     "expected_points": 0,
     "expected_status": "pending",
-    "why_hard": "Pending outcome moves zero points and sets status pending."
+    "why_hard": "Pending outcome moves zero points and sets status pending.",
+    "claims": [
+      [
+        "pending"
+      ]
+    ]
   },
   "got": {
     "points": 0,

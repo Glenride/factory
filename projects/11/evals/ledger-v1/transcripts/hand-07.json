@@ -10,12 +10,14 @@
       "pending": 0,
       "unresolved": -50
     },
-    "outcomes": [
-      "unresolved"
-    ],
     "expected_points": -50,
     "expected_status": "unresolved",
-    "why_hard": "Existing ClaimTest case. Unresolved after deadline scores -50."
+    "why_hard": "Existing ClaimTest case. Unresolved after deadline scores -50.",
+    "claims": [
+      [
+        "unresolved"
+      ]
+    ]
   },
   "got": {
     "points": -50,

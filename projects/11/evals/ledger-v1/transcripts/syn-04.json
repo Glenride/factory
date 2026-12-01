@@ -10,12 +10,14 @@
       "pending": 0,
       "unresolved": -50
     },
-    "outcomes": [
-      "correct"
-    ],
     "expected_points": 50,
     "expected_status": "correct",
-    "why_hard": "Owner edited the correct rule to +50. Resolution must use the current rule value."
+    "why_hard": "Owner edited the correct rule to +50. Resolution must use the current rule value.",
+    "claims": [
+      [
+        "correct"
+      ]
+    ]
   },
   "got": {
     "points": 50,

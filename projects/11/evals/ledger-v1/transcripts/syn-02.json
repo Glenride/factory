@@ -10,17 +10,19 @@
       "pending": 0,
       "unresolved": -50
     },
-    "outcomes": [
-      "correct",
-      "false"
-    ],
     "expected_points": -100,
     "expected_status": "false",
-    "why_hard": "Same claim resolved twice. Intent: latest outcome decides the ledger, -100. Code adds both deltas for a net 0."
+    "why_hard": "Same claim resolved twice. Intent: latest outcome decides the ledger, -100. Code adds both deltas for a net 0.",
+    "claims": [
+      [
+        "correct",
+        "false"
+      ]
+    ]
   },
   "got": {
-    "points": 0,
+    "points": -100,
     "status": "false"
   },
-  "pass": false
+  "pass": true
 }

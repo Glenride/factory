@@ -133,7 +133,10 @@ class ClaimController extends Controller
 
     /**
      * Resolve a claim: record the outcome, apply the league's scoring rule,
-     * and update the leaderboard.
+     * and update the leaderboard. The latest outcome wins: resolving a claim
+     * that already has a resolution reverses the previous outcome's points
+     * before the new outcome's points apply, so one claim moves the ledger
+     * once, by its current outcome.
      */
     public function resolve(Request $request, Claim $claim): RedirectResponse
     {
@@ -148,6 +151,16 @@ class ClaimController extends Controller
             'outcome' => ['required', 'string', 'in:correct,false,pending,unresolved'],
             'evidence_url' => ['nullable', 'string', 'max:500'],
         ]);
+
+        $previous = $claim->latestResolution();
+
+        if ($previous) {
+            $previousRule = Rule::forOutcome($previous->outcome);
+
+            if ($previousRule) {
+                Point::addPoints($claim->claimant_workos_id, $league->id, -$previousRule->points);
+            }
+        }
 
         Resolution::create([
             'claim_id' => $claim->id,

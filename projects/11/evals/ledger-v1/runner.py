@@ -32,7 +32,11 @@ def run_standings(case):
             if not c.get("deleted")
             and (status_filter is None or c.get("status") == status_filter)
         ]
-        resolved = sum(c.get("resolutions", 0) for c in claims)
+        resolved = sum(
+            1
+            for c in claims
+            if c.get("resolutions", 0) >= 1 and c.get("status") != "pending"
+        )
         deadlines = [c["deadline"] for c in claims if c.get("deadline")]
         created = [c["created_at"] for c in claims if c.get("created_at")]
         rows.append(
@@ -66,11 +70,14 @@ def run_points(case):
     points = case.get("start_points", 0)
     rules = case.get("rules", {})
     status = "pending"
-    for outcome in case.get("outcomes", []):
-        if outcome not in VALID_OUTCOMES:
-            continue
-        status = outcome
-        points += rules.get(outcome, 0)
+    for claim_outcomes in case.get("claims", []):
+        latest = None
+        for outcome in claim_outcomes:
+            if outcome in VALID_OUTCOMES:
+                latest = outcome
+        if latest is not None:
+            status = latest
+            points += rules.get(latest, 0)
     return {"points": points, "status": status}
 
 

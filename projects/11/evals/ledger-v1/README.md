@@ -58,3 +58,7 @@ Outputs: `results.jsonl` (one line per case), `transcripts/` (one file per case)
 - Never paste test failures into code or prompts. Read train transcripts only.
 - Stall after two or three rounds: bucket failures by cause and fix eval defects first.
 - Report test against baseline with confidence intervals. Recommend against merging within noise.
+
+## Round log
+
+- Round 1 (Dec 1, 2026, his tap "latest outcome wins"): test split frozen first (hand-05, hand-06, syn-03, syn-07, syn-08, syn-13). Eval harness fix before patching: points cases now group outcomes per claim (`claims: [[...], ...]`), because a flat list could not tell one claim resolved twice from three claims resolved once. Harness fix verified neutral at 17/20. Patch (one root cause: per-resolution-row accounting to per-claim latest-outcome accounting): `ClaimController::resolve()` reverses the previous resolution's points before applying the new outcome; `Leaderboard::standings()` counts distinct claims whose latest resolution outcome is not pending; runner ported to match. Result: 19/20 (95.0%, CI 76.4–99.1%), train 12/14 to 13/14, test 5/6 to 6/6 (CI 61.0–100.0%, n=6 thin), zero regressions. Both-rise rule met, patch kept. Remaining failure syn-01 (null-deadline ordering) is a separate root cause for a later round. PHP verified by read-back only; no PHP runtime on the VM, so the PHPUnit suite did not run. Known edge: reversal uses the current rule value for the previous outcome, so editing rules between two resolutions of one claim reverses at the new value.

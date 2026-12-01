@@ -7,21 +7,20 @@ Reads cases.jsonl, runs each case through runner.py, grades exact match,
 writes one JSON line per case to results.jsonl, one transcript per case
 to transcripts/, and a summary to results.md.
 
-Split: deterministic shuffle with seed 42. Six cases are held out as test
-and must stay unseen by any hillclimb. The rest are train. Freeze the
-test IDs in this file before adding cases in later rounds.
+Split: frozen Dec 1, 2026 for round 1. The original seed-42 shuffle picked
+six test cases (TEST_IDS below). They stay held out forever so new cases
+can join train without reshuffling test. Every case outside TEST_IDS is
+train.
 """
 
 import json
 import math
-import random
 from pathlib import Path
 
 from runner import run_case
 
 HERE = Path(__file__).parent
-SEED = 42
-TEST_COUNT = 6
+TEST_IDS = {"hand-05", "hand-06", "syn-03", "syn-07", "syn-08", "syn-13"}
 
 
 def wilson_interval(passes, total, z=1.96):
@@ -52,9 +51,7 @@ def main():
         for line in (HERE / "cases.jsonl").read_text().splitlines()
         if line.strip()
     ]
-    order = list(range(len(cases)))
-    random.Random(SEED).shuffle(order)
-    test_ids = {cases[i]["id"] for i in order[:TEST_COUNT]}
+    test_ids = TEST_IDS
 
     results = []
     for case in cases:

@@ -49,8 +49,8 @@
     ],
     "resolved": {
       "b": 1,
-      "a": 1
+      "a": 0
     }
   },
-  "pass": false
+  "pass": true
 }

@@ -9,12 +9,14 @@
       "false": -100,
       "pending": 0
     },
-    "outcomes": [
-      "unresolved"
-    ],
     "expected_points": 0,
     "expected_status": "unresolved",
-    "why_hard": "Rule row missing for the outcome. Code moves no points but still records the status."
+    "why_hard": "Rule row missing for the outcome. Code moves no points but still records the status.",
+    "claims": [
+      [
+        "unresolved"
+      ]
+    ]
   },
   "got": {
     "points": 0,

@@ -10,14 +10,20 @@
       "pending": 0,
       "unresolved": -50
     },
-    "outcomes": [
-      "correct",
-      "correct",
-      "false"
-    ],
     "expected_points": 100,
     "expected_status": "false",
-    "why_hard": "Three separate claims resolve in sequence. Deltas accumulate: +100 +100 -100 = +100."
+    "why_hard": "Three separate claims resolve in sequence. Deltas accumulate: +100 +100 -100 = +100.",
+    "claims": [
+      [
+        "correct"
+      ],
+      [
+        "correct"
+      ],
+      [
+        "false"
+      ]
+    ]
   },
   "got": {
     "points": 100,

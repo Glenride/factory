@@ -10,13 +10,15 @@
       "pending": 0,
       "unresolved": -50
     },
-    "outcomes": [
-      "correct",
-      "maybe"
-    ],
     "expected_points": 100,
     "expected_status": "correct",
-    "why_hard": "Unknown outcome must be rejected by validation. Points and status stay at the last valid resolution."
+    "why_hard": "Unknown outcome must be rejected by validation. Points and status stay at the last valid resolution.",
+    "claims": [
+      [
+        "correct",
+        "maybe"
+      ]
+    ]
   },
   "got": {
     "points": 100,

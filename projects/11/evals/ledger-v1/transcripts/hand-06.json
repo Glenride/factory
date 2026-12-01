@@ -10,12 +10,14 @@
       "pending": 0,
       "unresolved": -50
     },
-    "outcomes": [
-      "correct"
-    ],
     "expected_points": 100,
     "expected_status": "correct",
-    "why_hard": "Existing ClaimTest resolution case. Correct moves +100."
+    "why_hard": "Existing ClaimTest resolution case. Correct moves +100.",
+    "claims": [
+      [
+        "correct"
+      ]
+    ]
   },
   "got": {
     "points": 100,

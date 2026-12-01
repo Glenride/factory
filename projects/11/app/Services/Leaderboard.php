@@ -37,7 +37,7 @@ class Leaderboard
                 'l.name as league_name',
                 'l.slug as league_slug',
                 'p.points',
-                DB::raw('COUNT(DISTINCT r.id) as resolved_claims'),
+                DB::raw("COUNT(DISTINCT CASE WHEN r.id = (SELECT MAX(r2.id) FROM skin_resolutions r2 WHERE r2.claim_id = c.id) AND r.outcome != 'pending' THEN c.id END) as resolved_claims"),
                 DB::raw('COUNT(DISTINCT c.id) as claim_count'),
                 DB::raw('MIN(c.deadline) as earliest_deadline'),
                 DB::raw('MIN(c.created_at) as earliest_claim'),
