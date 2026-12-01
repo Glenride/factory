@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -13,28 +14,27 @@ class User extends Authenticatable
     use Billable, HasFactory, Notifiable;
 
     /**
-     * The attributes that are mass assignable.
-     *
-     * Sign-in goes through WorkOS AuthKit only. There is no local password
-     * login, so `password` stays nullable and is never set by the kit.
+     * This app's identity table is namespaced tpf_ inside the shared database.
      */
-    protected $fillable = [
-        'name',
-        'email',
-        'workos_id',
-    ];
+    protected $table = 'tpf_users';
 
     /**
-     * The attributes that should be hidden for serialization.
+     * Sign-in goes through the shared Albert Pass WorkOS application only, so
+     * `password` stays nullable and is never set by the app.
      */
+    protected $fillable = [
+        'workos_user_id',
+        'email',
+        'display_name',
+        'role',
+        'neighborhood',
+    ];
+
     protected $hidden = [
         'password',
         'remember_token',
     ];
 
-    /**
-     * Get the attributes that should be cast.
-     */
     protected function casts(): array
     {
         return [
@@ -42,5 +42,24 @@ class User extends Authenticatable
             'password' => 'hashed',
             'trial_ends_at' => 'datetime',
         ];
+    }
+
+    public function isVenueHost(): bool
+    {
+        return $this->role === 'venue_host';
+    }
+
+    /**
+     * Venues whose host email matches this user's WorkOS email (PRD: venue
+     * dashboard access rule).
+     */
+    public function venues(): Builder
+    {
+        return Venue::where('email', $this->email);
+    }
+
+    public function rsvps(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Rsvp::class, 'user_id');
     }
 }
