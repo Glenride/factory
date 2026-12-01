@@ -6,7 +6,7 @@
     <div class="card">
         <h2>Account</h2>
         <p>{{ $user->name }} — {{ $user->email }}</p>
-        <p class="muted">Your email is managed by Albert Pass. There is no local password. WorkOS id: <code>{{ $user->workos_user_id }}</code></p>
+        <p class="muted">Your email is managed by Albert Pass. There is no local password. Albert Pass id: <code>{{ $user->workos_user_id }}</code></p>
         @if ($user->isCurator())
             <p class="muted">Curator role: you can answer the queue and edit the library.</p>
         @endif
