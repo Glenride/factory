@@ -5,12 +5,12 @@
 @section('content')
     <div class="card">
         <h1>Account</h1>
-        <p class="muted">Your identity comes from WorkOS (Albert Pass). There is no local password.</p>
+        <p class="muted">Your identity comes from Albert Pass. There is no local password.</p>
 
-        <label for="workos_email">WorkOS email</label>
+        <label for="workos_email">Albert Pass email</label>
         <input type="email" id="workos_email" value="{{ $user->email }}" readonly>
 
-        <label for="workos_id">WorkOS user id</label>
+        <label for="workos_id">Albert Pass user id</label>
         <input type="text" id="workos_id" class="mono" value="{{ $user->workos_id }}" readonly>
 
         <form method="POST" action="{{ route('settings.update') }}">
