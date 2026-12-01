@@ -16,7 +16,7 @@
 
             <label for="email">Email</label>
             <input type="email" id="email" name="email" value="{{ $user->email }}" readonly>
-            <p class="muted">Email is managed by Albert Pass (WorkOS) and cannot be changed here.</p>
+            <p class="muted">Email is managed by Albert Pass and cannot be changed here.</p>
 
             <div class="row" style="margin-top: 16px;">
                 <button type="submit" class="button">Save changes</button>
@@ -25,8 +25,8 @@
     </div>
 
     <div class="card">
-        <h2>Albert Pass (WorkOS) connection</h2>
-        <p>Signed in as <strong>{{ $user->name }}</strong> (WorkOS id: {{ $user->workos_id ?? 'not set' }}).</p>
+        <h2>Albert Pass connection</h2>
+        <p>Signed in as <strong>{{ $user->name }}</strong> (Albert Pass id: {{ $user->workos_id ?? 'not set' }}).</p>
         <p>Callback URL this app registered under the shared Albert Pass application:
             <code>{{ $callbackUrl }}</code></p>
         <p>

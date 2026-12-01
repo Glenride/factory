@@ -6,7 +6,7 @@
     <div class="card">
         <h2>Sign in to {{ config('theme.name') }}</h2>
         <p class="muted">
-            Sign-in runs through Albert Pass (WorkOS AuthKit) — the one WorkOS application every
+            Sign-in runs through Albert Pass by Glenride — the one Albert Pass application every
             factory app shares. This app registers only its own callback URL under it; there is no
             separate OnlyHere account and no password stored here.
         </p>
