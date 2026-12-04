@@ -64,6 +64,6 @@
         <p>Free demo: the action timeline, execute and undo, and the audit trail for your own workspace.</p>
         <p>Team pilot, $99/mo per team: webhook action intake, audit trail CSV export, team rule overrides,
             team members and billing history.</p>
-        <p class="muted">Sign-in is Albert Pass (WorkOS AuthKit). Billing is Stripe.</p>
+        <p class="muted">Sign-in is Albert Pass. Billing is Stripe.</p>
     </div>
 @endsection

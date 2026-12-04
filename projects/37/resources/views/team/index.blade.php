@@ -19,7 +19,7 @@
                 <tr>
                     <th>Member</th>
                     <th>Role</th>
-                    <th>Linked to WorkOS</th>
+                    <th>Linked to Albert Pass</th>
                 </tr>
             </thead>
             <tbody>

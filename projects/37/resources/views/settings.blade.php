@@ -8,7 +8,7 @@
 
     <div class="card">
         <h2>Account</h2>
-        <p>{{ $user->email }} · WorkOS id <span class="mono">{{ $user->id }}</span></p>
+        <p>{{ $user->email }} · Albert Pass id <span class="mono">{{ $user->id }}</span></p>
         <form method="POST" action="{{ route('settings.update') }}">
             @csrf
             <label for="name">Display name</label>
