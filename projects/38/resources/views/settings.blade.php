@@ -6,7 +6,7 @@
     <div class="card">
         <h2>Account</h2>
         <p class="muted">
-            WorkOS manages your sign-in and email. The fields below are stored in
+            Albert Pass manages your sign-in and email. The fields below are stored in
             Hangover Ledger's own tables.
         </p>
         <form method="POST" action="{{ route('settings.update') }}">
@@ -16,7 +16,7 @@
             <label for="display_name">Display name</label>
             <input type="text" id="display_name" name="display_name" value="{{ old('display_name', $user->display_name) }}" required>
 
-            <label for="email">Email (managed by WorkOS)</label>
+            <label for="email">Email (managed by Albert Pass)</label>
             <input type="email" id="email" value="{{ $user->email }}" readonly>
 
             <label for="hourly_value">Default hourly value ($, used when a log leaves it blank)</label>
@@ -27,7 +27,7 @@
             </div>
         </form>
         <p class="muted">
-            Plan: {{ ucfirst($user->plan) }} · WorkOS user id: {{ $user->workos_user_id ?: 'not linked' }}
+            Plan: {{ ucfirst($user->plan) }} · Albert Pass user id: {{ $user->workos_user_id ?: 'not linked' }}
             · Logs: {{ $losses->count() }}
         </p>
     </div>
