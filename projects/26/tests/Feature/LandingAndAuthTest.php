@@ -25,7 +25,7 @@ class LandingAndAuthTest extends TestCase
         // Redesigned landing (Dec 3, 2026): hero CTA, Plain check front
         // door, before/after example, what-you-get, new footer tagline.
         $response->assertSee('Send me your current page — free before/after');
-        $response->assertSee("Check your page first. It's free.");
+        $response->assertSee("Check your page first. It's free.", false);
         $response->assertSee('Before — 14 buzzwords');
         $response->assertSee('After — 0 buzzwords');
         $response->assertSee('What you get');
