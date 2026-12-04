@@ -39,7 +39,7 @@ return [
         'key' => env('STRIPE_KEY'),
         'secret' => env('STRIPE_SECRET'),
         'webhook_secret' => env('STRIPE_WEBHOOK_SECRET'),
-        // PlainPage plans are one-time purchases (PRD): Template $49,
+        // PlainPage's paid plan is a one-time purchase (PRD addendum v2):
         // Build $299. Each app has its own Stripe products and prices.
         'product_template' => env('STRIPE_PRODUCT_TEMPLATE'),
         'price_template' => env('STRIPE_PRICE_TEMPLATE'),

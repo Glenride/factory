@@ -13,17 +13,15 @@
                     <td>{{ $plan->price() }} @if ($plan->price_cents > 0) one-time @endif</td>
                     <td>
                         @if ($plan->name === 'Free')
-                            One draft, one published page, the editor, rules, settings
-                        @elseif ($plan->name === 'Template')
-                            Copy review, plain template, export HTML, more pages
+                            The Plain check, one draft, one published page, the editor, rules, settings
                         @else
-                            Build brief, copy review, plain template, export HTML, more pages
+                            Plain Page in a Day: one page for one service, rewritten with the banned-word method, live at a real URL, HTML file included. Plus copy review, build brief, export HTML, more pages
                         @endif
                     </td>
                 </tr>
             @endforeach
         </table>
-        <p class="muted">Checkout runs through Stripe. Plan prices come from this app's Stripe products and Price IDs in <code>.env</code>.</p>
+        <p class="muted">The plain template is included with the $299 Build. Checkout runs through Stripe. Plan prices come from this app's Stripe products and Price IDs in <code>.env</code>.</p>
         @auth
             <div class="row"><a class="button" href="{{ route('billing') }}">Billing</a></div>
         @else

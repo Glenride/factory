@@ -40,7 +40,7 @@
 
         @if (! $billingConfigured)
             <p class="flag">Billing isn't set up yet.</p>
-            <p class="muted">Add real Stripe keys and Price IDs to this app's <code>.env</code> (STRIPE_KEY, STRIPE_SECRET, STRIPE_WEBHOOK_SECRET, STRIPE_PRICE_TEMPLATE, STRIPE_PRICE_BUILD), then point the Stripe webhook at <code>POST /stripe/webhook</code>. Until then, checkout stays off.</p>
+            <p class="muted">Add real Stripe keys and Price IDs to this app's <code>.env</code> (STRIPE_KEY, STRIPE_SECRET, STRIPE_WEBHOOK_SECRET, STRIPE_PRICE_BUILD), then point the Stripe webhook at <code>POST /stripe/webhook</code>. Until then, checkout stays off.</p>
         @else
             <table>
                 <tr><th>Plan</th><th>Price</th><th></th></tr>

@@ -15,11 +15,16 @@ class BillingTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_plans_are_seeded_from_the_prd(): void
+    public function test_plans_match_the_v2_ladder(): void
     {
-        $names = BillingPlan::all()->pluck('name', 'price_cents')->all();
+        $active = BillingPlan::where('active', true)->pluck('name', 'price_cents')->all();
 
-        $this->assertSame([0 => 'Free', 4900 => 'Template', 29900 => 'Build'], $names);
+        $this->assertSame([0 => 'Free', 29900 => 'Build'], $active);
+
+        $template = BillingPlan::where('name', 'Template')->first();
+        $this->assertNotNull($template);
+        $this->assertFalse((bool) $template->active);
+        $this->assertSame(0, $template->price_cents);
     }
 
     public function test_subscribe_is_honest_when_stripe_is_not_configured(): void

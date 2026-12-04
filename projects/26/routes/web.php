@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BillingController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PageController;
+use App\Http\Controllers\PlainCheckController;
 use App\Http\Controllers\PricingController;
 use App\Http\Controllers\PublicPageController;
 use App\Http\Controllers\RuleController;
@@ -20,6 +21,10 @@ Route::get('/', function () {
 })->name('home');
 
 Route::get('/pricing', [PricingController::class, 'index'])->name('pricing');
+
+// Free public Plain check: no sign-in, no account. The front door.
+Route::get('/plain-check', [PlainCheckController::class, 'index'])->name('plain-check');
+Route::post('/plain-check', [PlainCheckController::class, 'check'])->name('plain-check.run');
 
 // Anyone can read the rules; signed-in users manage them.
 Route::get('/rules', [RuleController::class, 'index'])->name('rules');

@@ -30,7 +30,7 @@ class PageController extends Controller
 
         if (! $user->canCreatePage()) {
             return redirect()->route('dashboard')
-                ->with('error', 'The free plan allows one page. Upgrade to Template or Build for more pages.');
+                ->with('error', 'The free plan allows one page. The $299 Build allows more pages.');
         }
 
         $page = Page::create([
@@ -133,7 +133,7 @@ class PageController extends Controller
 
         if (! $request->user()->isPaid()) {
             return redirect()->route('billing')
-                ->with('error', 'Copy review is part of the Template or Build plan.');
+                ->with('error', 'Copy review in the editor is part of the $299 Build. The free Plain check needs no account.');
         }
 
         $page->update($this->fieldValues($request));
@@ -209,7 +209,7 @@ class PageController extends Controller
 
         if (! $request->user()->isPaid()) {
             return redirect()->route('billing')
-                ->with('error', 'Export HTML is part of the Template or Build plan.');
+                ->with('error', 'Export HTML is part of the $299 Build.');
         }
 
         $filename = ($page->slug ?: 'page').'.html';

@@ -62,6 +62,7 @@
             {{ config('theme.name') }}
         </a>
         <nav>
+            <a href="{{ route('plain-check') }}">Plain check</a>
             <a href="{{ route('pricing') }}">Pricing</a>
             <a href="{{ route('rules') }}">Rules</a>
             @auth

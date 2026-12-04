@@ -33,7 +33,7 @@ class BillingController extends Controller
 
     /**
      * Start a one-time Stripe Checkout for the selected plan
-     * (Template $49, Build $299 — both one-time purchases per the PRD).
+     * (Build $299, one-time, per PRD addendum v2).
      */
     public function subscribe(Request $request): RedirectResponse
     {

@@ -17,9 +17,11 @@ class LandingAndAuthTest extends TestCase
         $response = $this->get('/');
 
         $response->assertOk();
+        $response->assertSee('A web page that sounds like a person wrote it.');
         $response->assertSee('I build plain pages for makers who hate marketing');
-        $response->assertSee('Template');
         $response->assertSee('Build');
+        $response->assertDontSee('$49');
+        $response->assertDontSee('Template');
     }
 
     public function test_public_pages_are_readable_by_guests(): void

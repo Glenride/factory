@@ -58,7 +58,7 @@ class User extends Authenticatable
     }
 
     /**
-     * A paid plan (Template or Build) unlocks copy review, the build brief,
+     * The paid plan (Build, $299) unlocks copy review, the build brief,
      * HTML export, and more than one page.
      */
     public function isPaid(): bool
@@ -82,7 +82,7 @@ class User extends Authenticatable
 
     /**
      * Free plan: one page total (one draft, published as that same page).
-     * Paid plans (Template, Build): unlimited pages.
+     * Paid plan (Build): unlimited pages.
      */
     public function canCreatePage(): bool
     {
