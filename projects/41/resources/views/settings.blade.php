@@ -14,7 +14,7 @@
 
             <label for="email">Email</label>
             <input type="email" id="email" name="email" value="{{ $user->email }}" readonly>
-            <p class="muted">Email is managed by Albert Pass WorkOS and cannot be changed here.</p>
+            <p class="muted">Email is managed by Albert Pass and cannot be changed here.</p>
 
             <p class="muted">Signed in since {{ $user->created_at->toDateString() }}.</p>
 
