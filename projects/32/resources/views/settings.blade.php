@@ -6,12 +6,12 @@
     <h1>Settings</h1>
 
     <div class="card">
-        <h2>WorkOS profile</h2>
+        <h2>Albert Pass profile</h2>
         <p>Name: {{ $user->name }}</p>
         <p>Email: {{ $user->email }}</p>
-        <p class="muted mono">WorkOS user id: {{ $user->workos_id }}</p>
-        <p class="muted">Sign-in is the shared Albert Pass WorkOS application; there is no local password.
-            Email and password are managed in WorkOS.</p>
+        <p class="muted mono">Albert Pass user id: {{ $user->workos_id }}</p>
+        <p class="muted">Sign-in is the shared Albert Pass application; there is no local password.
+            Email and password are managed in Albert Pass.</p>
 
         <form method="POST" action="{{ route('settings.update') }}">
             @csrf
