@@ -3,7 +3,7 @@
 @section('content')
     <h1>Settings</h1>
 
-    <p class="muted">Sign-in identity (email, WorkOS user) is managed by Albert Pass and cannot be changed here.</p>
+    <p class="muted">Sign-in identity (email, Albert Pass user) is managed by Albert Pass and cannot be changed here.</p>
 
     <form action="{{ route('settings.update') }}" method="post" class="form">
         {{ csrf_token() }}
@@ -21,6 +21,6 @@
         <button type="submit" class="button">Save</button>
     </form>
 
-    <p class="muted">WorkOS user ID: {{ $user->workos_user_id }}</p>
+    <p class="muted">Albert Pass user ID: {{ $user->workos_user_id }}</p>
     <p class="muted">Role: {{ $user->role }}</p>
 @endsection
