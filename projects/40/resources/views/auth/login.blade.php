@@ -6,7 +6,7 @@
     <div class="card">
         <h2>Sign in to {{ config('theme.name') }}</h2>
         <p class="muted">
-            Sign-in uses Albert Pass (WorkOS AuthKit): email, social login, magic links,
+            Sign-in uses Albert Pass: email, social login, magic links,
             passkeys and SSO. No password is stored here.
         </p>
         <div class="row" style="margin-top: 16px;">

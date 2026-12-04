@@ -5,8 +5,8 @@
 @section('content')
     <div class="card">
         <h2>Account</h2>
-        <p>Sign-in: <strong>{{ $user->email }}</strong> through Albert Pass (WorkOS). Email is managed
-            in WorkOS and cannot be changed here.</p>
+        <p>Sign-in: <strong>{{ $user->email }}</strong> through Albert Pass. Email is managed
+            in Albert Pass and cannot be changed here.</p>
         <p>Plan: <strong>{{ $user->plan }}</strong> · subscription: {{ $user->subscription_status }}
             @if ($user->subscription_expires_at)
                 · paid period ends {{ $user->subscription_expires_at->toDateString() }}
