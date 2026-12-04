@@ -3,14 +3,10 @@
 @section('content')
     {{-- 1. Hero --}}
     <section class="hero">
-        <p class="eyebrow">Plain Page in a Day</p>
         <h1>A web page that sounds like a person wrote it.</h1>
-        <p class="sub">I build a one-page site for your one service. No buzzwords. Live in a day. $299.</p>
-        <p class="promise">Visitors believe you in ten seconds.</p>
-        <p class="lede">Your site looks like everyone else's, and visitors can tell. I cut the hype, say what you sell and what it costs, and put your email where they can find it.</p>
+        <p class="sub">One page for your one service, live in a day — $299.</p>
         <div class="row">
             <a class="button" href="{{ route('plain-check') }}">Send me your current page — free before/after</a>
-            <a class="button secondary" href="#how-it-works">See how it works</a>
         </div>
     </section>
 
@@ -68,6 +64,7 @@
     <section class="section" id="how-it-works">
         <p class="eyebrow">How it works</p>
         <h2>Four steps. One day.</h2>
+        <p class="lede">Your site looks like everyone else's, and visitors can tell. I cut the hype, say what you sell and what it costs, and put your email where they can find it.</p>
         <ol class="steps">
             <li><p>Send me a few lines about your service.</p></li>
             <li><p>I send a plain draft, plus a list of the words I cut and why.</p></li>
@@ -123,6 +120,7 @@
     {{-- 7. Final call --}}
     <section class="final-cta">
         <h2>Send me your current page. I'll show you a before/after, free.</h2>
+        <p class="promise">Visitors believe you in ten seconds.</p>
         <div class="row">
             <a class="button" href="{{ route('plain-check') }}">Start with the free check</a>
         </div>

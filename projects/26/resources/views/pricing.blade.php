@@ -6,7 +6,7 @@
     <section class="hero" style="padding-top: 48px;">
         <p class="eyebrow">Pricing</p>
         <h1>What you pay, and what it unlocks</h1>
-        <p class="lede">Two prices. One of them is free. The paid one is a finished page, not a tool.</p>
+        <p class="lede">Two prices — one is free. The paid one is a finished page, not a tool.</p>
 
         <div class="price-grid">
             @foreach ($plans as $plan)
@@ -34,7 +34,7 @@
             @endforeach
         </div>
 
-        <p class="muted" style="margin-top: 20px;">The plain page starter is included with the $299 Build. Checkout runs through Stripe. Plan prices come from this app's Stripe products and Price IDs in <code>.env</code>.</p>
+        <p class="muted" style="margin-top: 20px;">The plain page starter is included with the $299 Build. Checkout runs through Stripe.</p>
 
         @auth
             <div class="row"><a class="button" href="{{ route('billing') }}">Billing</a></div>
