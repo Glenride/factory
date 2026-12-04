@@ -3,36 +3,50 @@
 @section('title', 'Plain check')
 
 @section('content')
-    <div class="card">
-        <h2>Plain check</h2>
-        <p>Paste your page text. Get a buzzword score and the words marked, with plainer replacements. Free. No sign-in.</p>
+    <section class="hero" style="padding-top: 48px;">
+        <p class="eyebrow">Free, no sign-in</p>
+        <h1>Plain check</h1>
+        <p class="lede">Paste your page text. Get a buzzword score and the words marked, with plainer replacements.</p>
         <form method="POST" action="{{ route('plain-check.run') }}">
             @csrf
             <label for="text">Your page text</label>
-            <textarea id="text" name="text" rows="8" required>{{ old('text', $result['text'] ?? '') }}</textarea>
+            <textarea id="text" name="text" rows="8" required placeholder="Paste the words from your page here.">{{ old('text', $result['text'] ?? '') }}</textarea>
             <div class="row">
                 <button type="submit" class="button">Run the check</button>
             </div>
         </form>
-    </div>
+    </section>
 
     @if ($result)
-        <div class="card">
-            <h2>Your page scored {{ $result['score'] }} {{ $result['score'] === 1 ? 'buzzword' : 'buzzwords' }}.</h2>
-            @if ($result['score'] === 0)
-                <p>No buzzwords found. It reads like a person wrote it.</p>
-            @else
-                <p class="muted">The marked words, and a plainer way to say each one:</p>
-                <ul class="list">
+        <section class="section" id="result">
+            <div class="score-block">
+                <div class="score-number">{{ $result['score'] }}</div>
+                <p class="score-line">Your page scored {{ $result['score'] }} {{ $result['score'] === 1 ? 'buzzword' : 'buzzwords' }}.</p>
+                @if ($result['score'] === 0)
+                    <p class="lede">No buzzwords found. It reads like a person wrote it.</p>
+                @else
+                    <p class="muted">The marked words, and a plainer way to say each one:</p>
+                @endif
+            </div>
+
+            @if ($result['score'] > 0)
+                <ul class="replace-list">
                     @foreach ($result['found'] as $item)
-                        <li>{{ $item['word'] }} ({{ $item['count'] }}×) — say: {{ $item['replacement'] }}</li>
+                        <li>
+                            <span class="word">{{ $item['word'] }}</span>
+                            <span class="count">{{ $item['count'] }}×</span>
+                            <span class="say">say: {{ $item['replacement'] }}</span>
+                        </li>
                     @endforeach
                 </ul>
-                <p>{!! nl2br($result['highlighted']) !!}</p>
+
+                <p class="eyebrow" style="margin-top: 28px;">Your text, marked</p>
+                <div class="check-text">{!! nl2br($result['highlighted']) !!}</div>
             @endif
-            <div class="row">
-                <a class="button" href="{{ route('pricing') }}">Want it fixed for you? Plain Page in a Day — $299</a>
+
+            <div class="row" style="margin-top: 28px;">
+                <a class="button" href="{{ route('pricing') }}">Want me to fix it? $299, live in a day.</a>
             </div>
-        </div>
+        </section>
     @endif
 @endsection

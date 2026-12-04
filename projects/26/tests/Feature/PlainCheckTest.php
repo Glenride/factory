@@ -25,6 +25,9 @@ class PlainCheckTest extends TestCase
         $response->assertSee('<mark', false);
         $response->assertSee('revolutionary');
         $response->assertSee('say: new');
+        // Redesigned result (Dec 3, 2026): big score + fix-it call to action.
+        $response->assertSee('Your page scored 8 buzzwords.');
+        $response->assertSee('Want me to fix it? $299, live in a day.');
     }
 
     public function test_plain_check_clean_text_scores_zero(): void
