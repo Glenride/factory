@@ -5,7 +5,7 @@
 @section('content')
     <div class="card">
         <h1>Account</h1>
-        <p class="muted">Signed in with WorkOS (Albert Pass): {{ $user->email }}</p>
+        <p class="muted">Signed in with Albert Pass: {{ $user->email }}</p>
         <form method="POST" action="{{ route('settings.update') }}">
             @csrf
             <label for="name">Name</label>

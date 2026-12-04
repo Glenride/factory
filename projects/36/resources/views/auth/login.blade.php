@@ -5,10 +5,10 @@
 @section('content')
     <div class="card">
         <h2>Sign in to {{ config('theme.name') }}</h2>
-        <p class="muted">Sign-in runs through Albert Pass (WorkOS AuthKit) — the shared
+        <p class="muted">Sign-in runs through Albert Pass — the shared
             factory sign-in. This app registers only its own callback URL,
             <code>{{ config('workos.redirect_url') }}</code>, under the one Albert Pass
-            WorkOS application. No password is stored here.</p>
+            Albert Pass application. No password is stored here.</p>
         <div class="row" style="margin-top: 16px;">
             <a class="button" href="{{ route('auth.start') }}">Continue with Albert Pass</a>
             <a class="button secondary" href="{{ route('home') }}">Back to the sample plan</a>

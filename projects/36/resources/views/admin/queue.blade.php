@@ -5,7 +5,7 @@
 @section('content')
     <div class="card">
         <h1>Income experiment review queue</h1>
-        <p class="muted">Staff only. Allowlisted WorkOS emails (stored in
+        <p class="muted">Staff only. Allowlisted Albert Pass emails (stored in
             <code>second_act_app_settings</code>): {{ implode(', ', $staff) }}</p>
     </div>
 
