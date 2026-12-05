@@ -6,26 +6,32 @@ use Illuminate\Support\Facades\Http;
 use RuntimeException;
 
 /**
- * Rewrites page copy into plain language with an API model (OpenAI).
- * Fail-closed: without OPENAI_API_KEY the app says so instead of faking it.
+ * Rewrites page copy into plain language with a free OpenRouter model.
+ * Fail-closed: without OPENROUTER_API_KEY the app says so instead of
+ * faking it. Free models are rate-limited upstream; a fallback list is
+ * sent so one busy model does not kill the rewrite.
  */
 class PlainRewriter
 {
     public function configured(): bool
     {
-        return filled(config('plainpage.openai_key'));
+        return filled(config('plainpage.openrouter_key'));
     }
 
     public function rewrite(string $text): string
     {
         if (! $this->configured()) {
-            throw new RuntimeException('Rewrite is not configured yet. Set OPENAI_API_KEY in .env.');
+            throw new RuntimeException('Rewrite is not configured yet. Set OPENROUTER_API_KEY in .env (free key at openrouter.ai/keys).');
         }
 
-        $response = Http::withToken(config('plainpage.openai_key'))
-            ->timeout(60)
-            ->post('https://api.openai.com/v1/chat/completions', [
-                'model' => config('plainpage.openai_model', 'gpt-4o-mini'),
+        $response = Http::withToken(config('plainpage.openrouter_key'))
+            ->withHeaders([
+                'HTTP-Referer' => config('app.url'),
+                'X-Title' => 'PlainPage',
+            ])
+            ->timeout(90)
+            ->post('https://openrouter.ai/api/v1/chat/completions', [
+                'models' => config('plainpage.rewrite_models'),
                 'temperature' => 0.4,
                 'messages' => [
                     [

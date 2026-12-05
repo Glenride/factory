@@ -12,7 +12,7 @@ class PlainRewriteTest extends TestCase
 
     public function test_rewrite_is_honest_when_no_key_is_set(): void
     {
-        config(['plainpage.openai_key' => '']);
+        config(['plainpage.openrouter_key' => '']);
 
         $this->post('/plain-check/rewrite', ['text' => 'Our revolutionary platform will unlock growth.'])
             ->assertOk()
@@ -21,9 +21,9 @@ class PlainRewriteTest extends TestCase
 
     public function test_rewrite_returns_model_text_and_its_score(): void
     {
-        config(['plainpage.openai_key' => 'sk-test']);
+        config(['plainpage.openrouter_key' => 'sk-or-test']);
         Http::fake([
-            'api.openai.com/*' => Http::response([
+            'openrouter.ai/*' => Http::response([
                 'choices' => [['message' => ['content' => 'I fix bikes. It costs $40. Book online.']]],
             ]),
         ]);
@@ -33,6 +33,7 @@ class PlainRewriteTest extends TestCase
             ->assertSee('I fix bikes. It costs $40. Book online.')
             ->assertSee('Rewritten plain — score 0');
 
-        Http::assertSent(fn ($request) => $request['model'] === 'gpt-4o-mini');
+        Http::assertSent(fn ($request) => str_contains($request->url(), 'openrouter.ai')
+            && in_array('meta-llama/llama-3.3-70b-instruct:free', $request['models'] ?? [], true));
     }
 }

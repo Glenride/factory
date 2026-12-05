@@ -5,7 +5,10 @@ return [
     'admin_token_hash' => env('PLAINPAGE_ADMIN_TOKEN_HASH', ''),
     'admin_email' => env('PLAINPAGE_ADMIN_EMAIL', ''),
 
-    // AI rewrite (OpenAI). Fail-closed when the key is absent.
-    'openai_key' => env('OPENAI_API_KEY', ''),
-    'openai_model' => env('OPENAI_MODEL', 'gpt-4o-mini'),
+    // AI rewrite (free OpenRouter models). Fail-closed when key absent.
+    'openrouter_key' => env('OPENROUTER_API_KEY', ''),
+    'rewrite_models' => array_filter(array_map('trim', explode(',', (string) env(
+        'PLAINPAGE_REWRITE_MODELS',
+        'meta-llama/llama-3.3-70b-instruct:free,deepseek/deepseek-chat-v3-0324:free,openrouter/free'
+    )))),
 ];
