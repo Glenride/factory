@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AdminLoginController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BillingController;
@@ -43,6 +44,7 @@ Route::get('/p/{slug}/share-card.png', [PublicPageController::class, 'shareCard'
 
 // Super-admin magic link (owner only; 404 unless PLAINPAGE_ADMIN_* env is set).
 Route::get('/admin/login/{token}', [AdminLoginController::class, 'login'])->name('admin.login');
+Route::get('/admin', [AdminController::class, 'index'])->name('admin')->middleware('auth');
 
 // WorkOS AuthKit sign-in flow (shared Albert Pass application).
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login')->middleware('guest');
