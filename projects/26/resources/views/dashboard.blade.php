@@ -3,10 +3,10 @@
 @section('title', 'Dashboard')
 
 @section('content')
-    <div class="card">
-        <h2>{{ $user->name }}</h2>
-        <p class="muted">{{ $user->email }} — plan: {{ $plan }}</p>
-        <div class="row">
+    <section class="page-head">
+        <h1>{{ $user->name }}</h1>
+        <p class="page-sub">{{ $user->email }} — plan: {{ $plan }}</p>
+        <div class="cta-row" style="margin-top: 20px;">
             <form method="POST" action="{{ route('pages.create') }}">
                 @csrf
                 <button type="submit" class="button">New page</button>
@@ -17,30 +17,14 @@
             <a class="button secondary" href="{{ route('rules') }}">Rules</a>
             <a class="button secondary" href="{{ route('billing') }}">Billing</a>
         </div>
-    </div>
+    </section>
 
-    <div class="card">
-        <h2>Email captures</h2>
-        @if ($captures->isEmpty())
-            <p class="muted">No emails captured yet. The landing and Plain check forms write here.</p>
-        @else
-            <table>
-                <tr><th>Email</th><th>Source</th><th>When</th></tr>
-                @foreach ($captures as $capture)
-                    <tr>
-                        <td>{{ $capture->email }}</td>
-                        <td>{{ $capture->source }}</td>
-                        <td>{{ $capture->created_at?->toDateString() }}</td>
-                    </tr>
-                @endforeach
-            </table>
-        @endif
-    </div>
-
-    <div class="card">
-        <h2>Your pages</h2>
+    <section class="section">
+        <div class="section-head">
+            <h2>Your pages</h2>
+        </div>
         @if ($pages->count() === 0)
-            <p class="muted">No pages yet. "New page" creates a draft.</p>
+            <p class="lede">No pages yet. "New page" creates a draft.</p>
         @else
             <table>
                 <tr><th>Title</th><th>Status</th><th>Views</th><th>Contact clicks</th><th></th></tr>
@@ -48,8 +32,8 @@
                     <tr>
                         <td>{{ $item['page']->title }}</td>
                         <td>{{ $item['page']->status }}</td>
-                        <td>{{ $item['views'] }}</td>
-                        <td>{{ $item['clicks'] }}</td>
+                        <td class="num">{{ $item['views'] }}</td>
+                        <td class="num">{{ $item['clicks'] }}</td>
                         <td>
                             <a href="{{ route('pages.edit', $item['page']->id) }}">Edit</a>
                             @if ($item['page']->isPublished())
@@ -60,5 +44,25 @@
                 @endforeach
             </table>
         @endif
-    </div>
+    </section>
+
+    <section class="section">
+        <div class="section-head">
+            <h2>Email captures</h2>
+        </div>
+        @if ($captures->isEmpty())
+            <p class="lede">No emails captured yet. The landing and Plain check forms write here.</p>
+        @else
+            <table>
+                <tr><th>Email</th><th>Source</th><th>When</th></tr>
+                @foreach ($captures as $capture)
+                    <tr>
+                        <td>{{ $capture->email }}</td>
+                        <td>{{ $capture->source }}</td>
+                        <td class="num">{{ $capture->created_at?->toDateString() }}</td>
+                    </tr>
+                @endforeach
+            </table>
+        @endif
+    </section>
 @endsection

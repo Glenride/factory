@@ -546,6 +546,12 @@ td.num { font-family: var(--font-mono); }
 
 .flag { color: var(--sienna-deep); font-size: 14px; font-weight: 600; }
 
+@media (max-width: 640px) {
+    th, td { padding: 9px 4px; font-size: 13px; }
+    th { font-size: 11px; }
+    td a { display: inline-block; padding: 2px 0; }
+}
+
 /* ---------- Dashboard ---------- */
 
 .page-head { padding: 56px 0 8px; }
@@ -560,6 +566,7 @@ td.num { font-family: var(--font-mono); }
 /* ---------- Editor / preview ---------- */
 
 .editor-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; align-items: start; }
+.editor-grid > * { min-width: 0; }
 .editor-fields { border-top: 1px solid var(--border); }
 .editor-field { padding: 18px 0; border-bottom: 1px solid var(--border); }
 .editor-field label { margin-top: 0; }
