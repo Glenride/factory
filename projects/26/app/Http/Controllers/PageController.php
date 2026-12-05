@@ -9,11 +9,14 @@ use App\Models\PageRevision;
 use App\Models\PageTweak;
 use App\Models\Rule;
 use App\Models\SeedPage;
+use App\Services\PlainRewriter;
+use App\Support\PageRewrite;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
+use RuntimeException;
 
 class PageController extends Controller
 {
@@ -56,6 +59,55 @@ class PageController extends Controller
             'flags' => $page->flags()->orderBy('id')->get(),
             'banned' => Rule::where('type', 'banned')->orderBy('word')->get(),
             'allowed' => Rule::where('type', 'allowed')->orderBy('word')->get(),
+            'rewrite' => session('rewrite'),
+        ]);
+    }
+
+    /**
+     * Rewrite: send the saved fields to the model and show the reply in
+     * the editor. This call never writes the page; applying is separate.
+     */
+    public function rewrite(Page $page, PlainRewriter $rewriter): RedirectResponse
+    {
+        $this->authorizePage($page);
+
+        if (! $rewriter->configured()) {
+            return redirect()->route('pages.edit', $page)
+                ->with('error', 'Rewrite is not configured yet.');
+        }
+
+        $before = [];
+
+        foreach (self::FIELDS as $field) {
+            $before[$field] = (string) $page->{$field};
+        }
+
+        try {
+            $output = trim($rewriter->rewrite(PageRewrite::input($before), PageRewrite::INSTRUCTIONS));
+        } catch (RuntimeException $e) {
+            return redirect()->route('pages.edit', $page)
+                ->with('error', $e->getMessage());
+        }
+
+        $parsed = PageRewrite::parse($output);
+        $fields = [];
+
+        foreach (self::FIELDS as $field) {
+            // A label the model dropped keeps the original text, so a
+            // missing line can never blank a field.
+            $fields[$field] = [
+                'label' => PageRewrite::LABELS[$field],
+                'before' => $before[$field],
+                'after' => $parsed[$field] ?? $before[$field],
+            ];
+        }
+
+        return redirect()->route('pages.edit', $page)->with('rewrite', [
+            'fields' => $parsed === null ? [] : $fields,
+            'raw' => $parsed === null ? $output : null,
+            'note' => $parsed === null
+                ? 'The model did not return the labeled format, so the whole rewrite is shown as one block. The page is unchanged.'
+                : null,
         ]);
     }
 

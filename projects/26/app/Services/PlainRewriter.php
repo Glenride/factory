@@ -18,21 +18,29 @@ class PlainRewriter
         return filled(config('plainpage.openai_key')) || filled(config('plainpage.openrouter_key'));
     }
 
-    public function rewrite(string $text): string
+    /**
+     * $instructions is an optional extra rule for callers that need the
+     * reply in a shape (the editor sends labeled lines), so one service
+     * serves both the public check and the editor.
+     */
+    public function rewrite(string $text, ?string $instructions = null): string
     {
         if (! $this->configured()) {
             throw new RuntimeException('Rewrite is not configured yet. Set OPENAI_API_KEY (or OPENROUTER_API_KEY) in .env.');
         }
 
+        $system = 'Rewrite the user\'s web page copy in plain language. Rules: '
+            .'say what is sold, what it costs, and how to buy it, in words a person would say out loud. '
+            .'No buzzwords (revolutionary, unlock, leverage, synergy, cutting-edge, game-changing, optimize, scale, funnel, premium, solution, platform, growth, branding, conversion). '
+            .'Short sentences. Keep every fact from the original; invent nothing. '
+            .'Return only the rewritten copy, no preamble.';
+
+        if (filled($instructions)) {
+            $system .= ' '.$instructions;
+        }
+
         $messages = [
-            [
-                'role' => 'system',
-                'content' => 'Rewrite the user\'s web page copy in plain language. Rules: '
-                    .'say what is sold, what it costs, and how to buy it, in words a person would say out loud. '
-                    .'No buzzwords (revolutionary, unlock, leverage, synergy, cutting-edge, game-changing, optimize, scale, funnel, premium, solution, platform, growth, branding, conversion). '
-                    .'Short sentences. Keep every fact from the original; invent nothing. '
-                    .'Return only the rewritten copy, no preamble.',
-            ],
+            ['role' => 'system', 'content' => $system],
             ['role' => 'user', 'content' => $text],
         ];
 

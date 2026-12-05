@@ -74,6 +74,7 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/pages/{page}/save', [PageController::class, 'save'])->name('pages.save');
     Route::get('/pages/{page}/preview', [PageController::class, 'preview'])->name('pages.preview');
     Route::post('/pages/{page}/publish', [PageController::class, 'publish'])->name('pages.publish');
+    Route::post('/pages/{page}/rewrite', [PageController::class, 'rewrite'])->name('pages.rewrite');
     Route::post('/pages/{page}/tweak', [PageController::class, 'requestTweak'])->name('pages.tweak');
     Route::post('/pages/{page}/delete', [PageController::class, 'destroy'])->name('pages.delete');
 

@@ -8,6 +8,21 @@
         <p class="page-sub">Status: {{ $page->status }} @if ($page->slug) · /p/{{ $page->slug }} @endif</p>
     </section>
 
+    @if ($rewrite)
+        <div class="panel" style="margin-top: 24px;">
+            <h2 style="font-size: 22px;">Rewrite</h2>
+            @if ($rewrite['note'])
+                <p class="muted small">{{ $rewrite['note'] }}</p>
+            @endif
+            @php
+                $rewriteLines = $rewrite['raw']
+                    ? [$rewrite['raw']]
+                    : collect($rewrite['fields'])->map(fn ($field) => $field['label'].': '.$field['after'])->all();
+            @endphp
+            <div style="white-space: pre-wrap;">{{ implode("\n", $rewriteLines) }}</div>
+        </div>
+    @endif
+
     <div class="editor-grid" style="margin-top: 28px;">
         <div>
             <form method="POST" action="{{ route('pages.save', $page->id) }}">
@@ -61,6 +76,10 @@
                 <form class="inline" method="POST" action="{{ route('pages.copy-review', $page->id) }}">
                     @csrf
                     <button type="submit" class="button secondary">Copy review</button>
+                </form>
+                <form class="inline" method="POST" action="{{ route('pages.rewrite', $page->id) }}">
+                    @csrf
+                    <button type="submit" class="button secondary">Rewrite</button>
                 </form>
                 <a class="button secondary" href="{{ route('pages.export', $page->id) }}">Export HTML</a>
                 <form class="inline" method="POST" action="{{ route('pages.delete', $page->id) }}"
