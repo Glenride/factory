@@ -1,48 +1,34 @@
 @extends('layouts.app')
 
 @section('content')
-    {{-- 1. Hero --}}
+    {{-- 1. Hero: headline, one line, one CTA. Detail lives in the collapsible. --}}
     <section class="hero">
-        <p class="eyebrow">Plain Page in a Day</p>
+        <div class="hero-mark" aria-hidden="true"></div>
         <h1>A web page that sounds like a person wrote it.</h1>
-        <p class="sub">I build a one-page site for your one service. No buzzwords. Live in a day. $299.</p>
-        <p class="promise">Visitors believe you in ten seconds.</p>
-        <p class="lede">Your site looks like everyone else's, and visitors can tell. I cut the hype, say what you sell and what it costs, and put your email where they can find it.</p>
-        <div class="row">
+        <p class="hero-line">I build a one-page site for your one service. No buzzwords. Live in a day. $299.</p>
+        <div class="cta-row">
             <a class="button" href="{{ route('plain-check') }}">Send me your current page — free before/after</a>
-            <a class="button secondary" href="#how-it-works">See how it works</a>
         </div>
+        <details class="more">
+            <summary>Why a plain page works</summary>
+            <p>Your site looks like everyone else's, and visitors can tell. I cut the hype, say what you sell and what it costs, and put your email where they can find it.</p>
+        </details>
     </section>
 
-    {{-- 2. Plain check front door --}}
-    <section class="section" id="plain-check">
-        <p class="eyebrow">Free, no sign-in</p>
-        <h2>Check your page first. It's free.</h2>
-        <p class="lede">Paste your page text. The score is a count of the buzzwords in it, marked, with a plainer way to say each one.</p>
-        <form method="POST" action="{{ route('plain-check.run') }}">
-            @csrf
-            <label for="landing-text">Your page text</label>
-            <textarea id="landing-text" name="text" rows="5" required placeholder="Paste the words from your page here."></textarea>
-            <div class="row">
-                <button type="submit" class="button">Run the Plain check</button>
-                <a class="button secondary" href="{{ route('plain-check') }}">Open the full check</a>
-            </div>
-        </form>
-    </section>
-
-    {{-- 3. Before / after --}}
+    {{-- 2. Before / after --}}
     <section class="section" id="before-after">
-        <p class="eyebrow">Example</p>
-        <h2>The same page, before and after.</h2>
-        <p class="lede">One sells. The other sounds like every site an AI built this week.</p>
-        <div class="ba-grid">
+        <div class="section-head">
+            <h2>The same page, before and after.</h2>
+            <p>One sells. The other sounds like every site an AI built this week.</p>
+        </div>
+        <div class="ba">
             <div class="ba-panel">
-                <p class="ba-label bad">Before — 14 buzzwords</p>
+                <p class="ba-label">Before — 14 buzzwords <span class="score-chip">14</span></p>
                 <p>Our <mark>revolutionary</mark> <mark>AI-powered</mark> <mark>platform</mark> will <mark>unlock</mark> <mark>growth</mark> for your <mark>premium</mark> brand. A <mark>game-changing</mark> <mark>solution</mark> to <mark>optimize</mark> your <mark>funnel</mark>, <mark>scale</mark> <mark>conversion</mark>, and sharpen your <mark>cutting-edge</mark> <mark>branding</mark>.</p>
-                <p class="muted">Nothing here says what is sold, what it costs, or how to buy it.</p>
+                <p class="muted small ba-foot">Nothing here says what is sold, what it costs, or how to buy it.</p>
             </div>
             <div class="ba-panel after">
-                <p class="ba-label">After — 0 buzzwords</p>
+                <p class="ba-label">After — 0 buzzwords <span class="score-chip good">0</span></p>
                 @if ($sample)
                     <h3>{{ $sample->title }}</h3>
                     <p>{{ $sample->offer }}</p>
@@ -50,80 +36,128 @@
                     <p>Why it matters: {{ $sample->why }}</p>
                     <p>{{ $sample->proof }}</p>
                     <p>{{ $sample->cta }}</p>
-                    <p>Contact: {{ $sample->contact }}</p>
+                    <p class="muted small">Contact: {{ $sample->contact }}</p>
                 @else
                     <h3>I build plain pages for makers who hate marketing</h3>
                     <p>A one-page site that sells one service.</p>
                     <p>Who it is for: Indie makers, consultants, and small businesses.</p>
                     <p>Why it matters: Plain pages feel real; polished pages feel like AI slop.</p>
                     <p>Built in under 1 hour.</p>
-                    <p>Email me at maya@example.com</p>
-                    <p>Contact: maya@example.com</p>
+                    <p class="muted small">Contact: maya@example.com</p>
                 @endif
             </div>
         </div>
     </section>
 
-    {{-- 4. How it works --}}
+    {{-- 3. Free Plain check: the front door --}}
+    <section class="section" id="plain-check">
+        <div class="section-head">
+            <h2>Check your page first. It's free.</h2>
+            <p>Paste your page text. The score counts the buzzwords and shows a plainer way to say each one.</p>
+        </div>
+        <form class="check-form" method="POST" action="{{ route('plain-check.run') }}">
+            @csrf
+            <label for="landing-text">Your page text</label>
+            <textarea id="landing-text" name="text" rows="5" required placeholder="Paste the words from your page here."></textarea>
+            <div class="row">
+                <button type="submit" class="button">Run the Plain check</button>
+                <a class="button quiet" href="{{ route('plain-check') }}">Open the full check</a>
+            </div>
+        </form>
+    </section>
+
+    {{-- 4. How it works: stacked hairline rows, not a card grid --}}
     <section class="section" id="how-it-works">
-        <p class="eyebrow">How it works</p>
-        <h2>Four steps. One day.</h2>
-        <ol class="steps">
-            <li><p>Send me a few lines about your service.</p></li>
-            <li><p>I send a plain draft, plus a list of the words I cut and why.</p></li>
-            <li><p>You fix any facts I got wrong.</p></li>
-            <li><p>The page goes live. You also get the HTML file, so you can host it anywhere.</p></li>
-        </ol>
+        <div class="section-head">
+            <h2>Four steps. One day.</h2>
+        </div>
+        <div class="rows">
+            <div class="row-item">
+                <span class="row-num">01</span>
+                <div><h3>Send the facts</h3><p>A few lines about your service.</p></div>
+            </div>
+            <div class="row-item">
+                <span class="row-num">02</span>
+                <div><h3>Get a plain draft</h3><p>Plus the list of words I cut, and why.</p></div>
+            </div>
+            <div class="row-item">
+                <span class="row-num">03</span>
+                <div><h3>Fix the facts</h3><p>You correct anything I got wrong.</p></div>
+            </div>
+            <div class="row-item">
+                <span class="row-num">04</span>
+                <div><h3>Go live</h3><p>The page ships, and the HTML file is yours to host anywhere.</p></div>
+            </div>
+        </div>
     </section>
 
     {{-- 5. What you get --}}
     <section class="section" id="what-you-get">
-        <p class="eyebrow">What you get</p>
-        <h2>Everything, in writing.</h2>
-        <ul class="get-list">
-            <li><strong>A live page at a real URL</strong><span>Your one service, on one page, up in a day.</span></li>
-            <li><strong>The HTML file</strong><span>Yours to keep. Host it anywhere, change it any time.</span></li>
-            <li><strong>The cut list</strong><span>Every word I removed, and why, so you can see the work.</span></li>
-            <li><strong>One round of fact corrections</strong><span>You check the facts. I fix what I got wrong.</span></li>
-        </ul>
+        <div class="section-head">
+            <h2>What you get</h2>
+        </div>
+        <div class="rows">
+            <div class="row-item">
+                <span class="row-num">A</span>
+                <div><h3>A live page at a real URL</h3><p>Your one service, on one page, up in a day.</p></div>
+            </div>
+            <div class="row-item">
+                <span class="row-num">B</span>
+                <div><h3>The HTML file</h3><p>Yours to keep. Host it anywhere, change it any time.</p></div>
+            </div>
+            <div class="row-item">
+                <span class="row-num">C</span>
+                <div><h3>The cut list</h3><p>Every word I removed, and why.</p></div>
+            </div>
+            <div class="row-item">
+                <span class="row-num">D</span>
+                <div><h3>One round of fact corrections</h3><p>You check the facts. I fix what I got wrong.</p></div>
+            </div>
+        </div>
     </section>
 
-    {{-- 6. Pricing --}}
+    {{-- 6. Pricing: two rows, one price that is not zero --}}
     <section class="section" id="pricing">
-        <p class="eyebrow">Pricing</p>
-        <h2>Two prices. One of them is free.</h2>
-        <div class="price-grid">
+        <div class="section-head">
+            <h2>Two prices. One of them is free.</h2>
+        </div>
+        <div class="price-rows">
             @foreach ($plans as $plan)
-                <div class="price-card @if ($plan->price_cents > 0) featured @endif">
-                    <p class="price-name">{{ $plan->name }}@if ($plan->price_cents > 0) — Plain Page in a Day @endif</p>
-                    <p class="price-amount">{{ $plan->price() }}</p>
-                    <p class="price-note">@if ($plan->price_cents > 0) one-time, paid through Stripe @else no card, no sign-in @endif</p>
-                    @if ($plan->price_cents > 0)
-                        <ul>
+                <div class="price-row">
+                    <div>
+                        <p class="price-name">{{ $plan->name }}@if ($plan->price_cents > 0) — Plain Page in a Day @endif</p>
+                        <p class="price-amount">{{ $plan->price() }}</p>
+                        <p class="price-note">@if ($plan->price_cents > 0) one-time, paid through Stripe @else no card, no sign-in @endif</p>
+                    </div>
+                    <ul>
+                        @if ($plan->price_cents > 0)
                             <li>One page for one service, rewritten plain</li>
                             <li>Live at a real URL in a day</li>
-                            <li>HTML file included</li>
-                            <li>The list of words cut, and why</li>
-                            <li>One round of fact corrections</li>
-                        </ul>
-                        <a class="button" href="{{ route('pricing') }}">Get the Build — $299</a>
-                    @else
-                        <ul>
+                            <li>HTML file and the cut list included</li>
+                        @else
                             <li>The Plain check, as often as you like</li>
                             <li>One draft page of your own</li>
                             <li>The banned-word rules, in the open</li>
-                        </ul>
-                        <a class="button secondary" href="{{ route('plain-check') }}">Run the free check</a>
-                    @endif
+                        @endif
+                    </ul>
+                    <div class="price-action">
+                        @if ($plan->price_cents > 0)
+                            <a class="button" href="{{ route('pricing') }}">Get the Build — $299</a>
+                        @else
+                            <a class="button secondary" href="{{ route('plain-check') }}">Run the free check</a>
+                        @endif
+                    </div>
                 </div>
             @endforeach
         </div>
     </section>
 
     {{-- 7. Final call --}}
-    <section class="final-cta">
-        <h2>Send me your current page. I'll show you a before/after, free.</h2>
-        <div class="row">
+    <section class="section">
+        <div class="section-head">
+            <h2>Send me your current page. I'll show you a before/after, free.</h2>
+        </div>
+        <div class="cta-row">
             <a class="button" href="{{ route('plain-check') }}">Start with the free check</a>
         </div>
         @include('partials.email-capture', ['source' => 'landing'])
