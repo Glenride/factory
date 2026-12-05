@@ -42,6 +42,15 @@
 
                 <p class="eyebrow" style="margin-top: 28px;">Your text, marked</p>
                 <div class="check-text">{!! nl2br($result['highlighted']) !!}</div>
+
+                <div class="card" style="margin-top: 24px;" id="share-result">
+                    <h2>Share your score</h2>
+                    <p class="muted">A copyable summary, and a page you can send:</p>
+                    <input type="text" readonly value="My page scored {{ $result['score'] }} {{ $result['score'] === 1 ? 'buzzword' : 'buzzwords' }}. Check yours: {{ $result['shareUrl'] }}">
+                    <div class="row">
+                        <a class="button secondary" href="{{ $result['shareUrl'] }}">Open the shareable result</a>
+                    </div>
+                </div>
             @endif
 
             <div class="row" style="margin-top: 28px;">

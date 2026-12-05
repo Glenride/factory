@@ -26,6 +26,7 @@ Route::get('/pricing', [PricingController::class, 'index'])->name('pricing');
 // Free public Plain check: no sign-in, no account. The front door.
 Route::get('/plain-check', [PlainCheckController::class, 'index'])->name('plain-check');
 Route::post('/plain-check', [PlainCheckController::class, 'check'])->name('plain-check.run');
+Route::get('/plain-check/share', [PlainCheckController::class, 'share'])->name('plain-check.share');
 
 // Free email capture: the plain template and the free before/after mockup.
 Route::post('/email-capture', [EmailCaptureController::class, 'store'])->name('email-capture.store');

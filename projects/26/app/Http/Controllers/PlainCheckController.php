@@ -27,6 +27,9 @@ class PlainCheckController extends Controller
     {
         $validated = $request->validate([
             'text' => ['required', 'string', 'max:10000'],
+        ], [
+            'text.required' => 'Paste your page text first.',
+            'text.max' => 'That is a lot of text. Paste up to 10,000 characters.',
         ]);
 
         $text = $validated['text'];
@@ -37,8 +40,33 @@ class PlainCheckController extends Controller
             Rule::where('type', 'allowed')->pluck('word')->all(),
         );
 
+        $result['shareUrl'] = route('plain-check.share', [
+            'score' => $result['score'],
+            'words' => implode(',', collect($result['found'])->pluck('word')->all()),
+        ]);
+
         return view('plain-check', [
             'result' => $result + ['text' => $text],
+        ]);
+    }
+
+    /**
+     * A shareable result: the score and the words found travel in the
+     * URL, so a result can be sent without an account or a stored scan.
+     */
+    public function share(Request $request): View
+    {
+        $score = max(0, min(10000, (int) $request->query('score', 0)));
+
+        $words = collect(explode(',', (string) $request->query('words', '')))
+            ->map(fn ($word) => trim($word))
+            ->filter()
+            ->take(20)
+            ->values();
+
+        return view('plain-check-share', [
+            'score' => $score,
+            'words' => $words,
         ]);
     }
 }

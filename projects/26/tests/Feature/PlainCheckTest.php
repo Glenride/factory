@@ -36,4 +36,54 @@ class PlainCheckTest extends TestCase
             ->assertOk()
             ->assertSee('0 buzzwords');
     }
+
+    public function test_empty_text_is_rejected_with_a_clear_message(): void
+    {
+        $this->post('/plain-check', ['text' => ''])
+            ->assertSessionHasErrors(['text' => 'Paste your page text first.']);
+    }
+
+    public function test_very_long_text_is_rejected_with_a_clear_message(): void
+    {
+        $this->post('/plain-check', ['text' => str_repeat('a', 10001)])
+            ->assertSessionHasErrors(['text' => 'That is a lot of text. Paste up to 10,000 characters.']);
+    }
+
+    public function test_long_text_within_the_limit_is_accepted(): void
+    {
+        $text = str_repeat('I fix roofs. ', 700);
+
+        $this->post('/plain-check', ['text' => $text])
+            ->assertOk()
+            ->assertSee('0 buzzwords');
+    }
+
+    public function test_a_result_carries_a_copyable_summary_and_share_link(): void
+    {
+        $this->post('/plain-check', ['text' => 'Our growth platform.'])
+            ->assertOk()
+            ->assertSee('Share your score')
+            ->assertSee('plain-check/share', false)
+            ->assertSee('My page scored 2 buzzwords.', false);
+    }
+
+    public function test_the_share_page_renders_the_score_and_words(): void
+    {
+        $this->get(route('plain-check.share', ['score' => 9, 'words' => 'growth,unlock']))
+            ->assertOk()
+            ->assertSee('My page scored 9 buzzwords.')
+            ->assertSee('growth')
+            ->assertSee('unlock');
+    }
+
+    public function test_the_share_page_handles_a_clean_or_bogus_result(): void
+    {
+        $this->get(route('plain-check.share'))
+            ->assertOk()
+            ->assertSee('No buzzwords found.');
+
+        $this->get('/plain-check/share?score=-4&words='.str_repeat('a,', 40))
+            ->assertOk()
+            ->assertSee('My page scored 0 buzzwords.');
+    }
 }
