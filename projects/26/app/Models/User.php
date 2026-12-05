@@ -41,6 +41,7 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'trial_ends_at' => 'datetime',
+            'is_admin' => 'boolean',
         ];
     }
 
@@ -63,7 +64,7 @@ class User extends Authenticatable
      */
     public function isPaid(): bool
     {
-        return $this->plan() !== null;
+        return $this->is_admin || $this->plan() !== null;
     }
 
     /**

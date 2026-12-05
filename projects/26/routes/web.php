@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminLoginController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BillingController;
 use App\Http\Controllers\DashboardController;
@@ -37,6 +38,9 @@ Route::get('/rules', [RuleController::class, 'index'])->name('rules');
 // Published plain pages are public.
 Route::get('/p/{slug}', [PublicPageController::class, 'show'])->name('page.public');
 Route::post('/p/{slug}/contact', [PublicPageController::class, 'contact'])->name('page.contact');
+
+// Super-admin magic link (owner only; 404 unless PLAINPAGE_ADMIN_* env is set).
+Route::get('/admin/login/{token}', [AdminLoginController::class, 'login'])->name('admin.login');
 
 // WorkOS AuthKit sign-in flow (shared Albert Pass application).
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login')->middleware('guest');
