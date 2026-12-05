@@ -38,6 +38,7 @@ Route::get('/rules', [RuleController::class, 'index'])->name('rules');
 Route::get('/p/{slug}', [PublicPageController::class, 'show'])->name('page.public');
 Route::post('/p/{slug}/contact', [PublicPageController::class, 'contact'])->name('page.contact');
 Route::post('/p/{slug}/message', [PublicPageController::class, 'message'])->name('page.message');
+Route::get('/p/{slug}/share-card.png', [PublicPageController::class, 'shareCard'])->name('page.share-card');
 
 // WorkOS AuthKit sign-in flow (shared Albert Pass application).
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login')->middleware('guest');

@@ -43,6 +43,18 @@ class Page extends Model
     }
 
     /**
+     * The first line under the headline, used as the page's meta and share
+     * description. Trimmed to 160 characters, the usual search length.
+     */
+    public function metaDescription(): string
+    {
+        $line = (string) ($this->offer ?: $this->audience ?: $this->why ?: $this->proof);
+        $line = trim((string) preg_replace('/\s+/', ' ', $line));
+
+        return mb_substr($line, 0, 160);
+    }
+
+    /**
      * Plain HTML of the page, exactly what a visitor sees. Used for the
      * preview and for Export HTML.
      */

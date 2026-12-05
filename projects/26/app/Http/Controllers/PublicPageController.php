@@ -6,8 +6,10 @@ use App\Models\ContactClick;
 use App\Models\Page;
 use App\Models\PageContact;
 use App\Models\PageView;
+use App\Support\ShareCard;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\View\View;
 
 class PublicPageController extends Controller
@@ -43,6 +45,21 @@ class PublicPageController extends Controller
         ContactClick::create(['page_id' => $page->id, 'clicked_at' => now()]);
 
         return redirect('mailto:'.$page->contact);
+    }
+
+    /**
+     * The 1200x630 share image for this page, generated from its headline.
+     */
+    public function shareCard(string $slug): Response
+    {
+        $page = Page::where('slug', $slug)
+            ->where('status', 'published')
+            ->firstOrFail();
+
+        return response(ShareCard::png($page), 200, [
+            'Content-Type' => 'image/png',
+            'Cache-Control' => 'public, max-age=86400',
+        ]);
     }
 
     /**
