@@ -90,3 +90,59 @@ Banned-word copy review (the part of check 5 that is testable) **passes**:
 - Sign-in callback, dashboard, billing checkout, and Stripe webhook delivery against live/test external services (placeholder credentials, no accounts/keys in this environment).
 - Shared Postgres mode (`SHARED_DB_ENABLED=true`); verification ran disconnected on SQLite as the kit supports.
 - Visual/browser review of the pages; checks were HTTP status, rendered-HTML string matching, database rows, and the PHP test suite.
+
+---
+
+# Addendum — Order 02 build verification (2026-12-05, later the same day)
+
+Order 02 items 1–7 were built on `freebuff/plainpage-26` after D'Vaughn overrode the sequencing lock. This addendum re-runs the Order 01 checks against the built app; the original findings above are unchanged. Item-6 commit: `28e5f21`; this addendum is the item-7 commit.
+
+| # | Check | Result |
+|---|---|---|
+| 1 | Boot; root 200; `/auth/start` 302 → WorkOS | PASS |
+| 2 | Full test suite green | PASS — 59 passed (244 assertions), exit 0 |
+| 3 | Landing copy matches PRD v2 verbatim | PASS |
+| 4 | $299 only measured price; no $49 public | PASS — zero `$49`/`Template` on `/` and `/pricing` |
+| 5 | Stripe wired + copy review end to end | PARTIAL — copy review PASS; live Stripe purchase still blocked on owed keys (fails closed) |
+
+## Check 1 — boot and auth: PASS
+
+- `GET /` → 200, `/pricing` → 200, `/plain-check` → 200.
+- `GET /auth/start` → 302, `Location: https://api.workos.com/user_management/authorize?...provider=authkit`.
+- Sign-in now fails closed only when `WORKOS_CLIENT_ID`/`WORKOS_API_KEY` are absent — with values present (placeholders included) it still redirects to WorkOS, so this check holds.
+
+## Check 2 — suite: PASS
+
+- `php artisan test` → **59 passed (244 assertions)**, exit **0** (Order 01: exit 2, then 36 passed / 1 failed).
+- New coverage: 5 scorer unit tests, 6 email-capture tests, 6 Plain check hardening tests, 5 provider-configuration tests.
+
+## Check 3 — landing copy: PASS
+
+- All PRD v2 adopted lines still match verbatim; the footer now renders `PlainPage — Plain Page in a Day — a web page that sounds like a person wrote it.` (previously the pre-v2 tagline).
+
+## Check 4 — pricing: PASS
+
+- `/pricing` renders `$299` ×2 and `$0` ×1. `/` and `/pricing` contain zero `$49` and zero `Template`.
+- `grep -F '$49'` over `app config resources routes README.md .env.example` → **ZERO**. Remaining mentions in the tree are the superseded original `PRD.md`, the order file that names the purge, and migration history comments.
+- Build checkout price is now resolved from `STRIPE_PRICE_BUILD` at request time (not a migration-time snapshot), so pasting a real price ID needs no re-migrate.
+
+## Check 5 — Stripe and copy review: PARTIAL
+
+- Copy review and the shared banned-word scorer: PASS. 14 banned / 9 allowed rules; the scorer unit tests cover counts, mapping, fallback, clean text, and escaping; the editor copy-review/replace feature tests still pass.
+- Plain check: PASS end to end — score, highlights, plainer replacements, empty input rejected with `Paste your page text first.`, over-limit rejected with `That is a lot of text. Paste up to 10,000 characters.`, share page 200 (`My page scored 9 buzzwords.`), copyable summary on the result.
+- Email capture: PASS — landing and Plain check both render the form; valid save, source tagging, invalid rejection, and duplicate handling covered by tests; captures listed on the dashboard.
+- Stripe test purchase: **not run**. No real test-mode keys exist in this environment. Fail-closed is verified: `/billing` shows `Billing isn't set up yet.`, `Subscribe` is absent, checkout refuses without keys/Price ID, and an unsigned `POST /stripe/webhook` returns 403.
+
+## Gap list status after Order 02
+
+1. Test runner — **closed** (`tests/Unit/` with 5 real scorer tests).
+2. Footer tagline drift — **closed** (`APP_TAGLINE` aligned to the PRD v2 line).
+3. Stale $49 docs/config — **closed** in README, `.env.example`, and `config/services.php`; only the superseded `PRD.md`, the order file, and migration history still mention it.
+4. WorkOS credentials — **still owed** by D'Vaughn; fail-closed state verified, live callback not run.
+5. Stripe test-mode keys + $299 Price ID + webhook secret — **still owed** by D'Vaughn; fail-closed state verified, test purchase not run.
+8. Email capture — **closed**.
+
+## Not verified in this addendum
+
+- A real Stripe test purchase and webhook delivery, and a real WorkOS sign-in callback: both require the owed credentials, which were not present and were not committed.
+- Visual/browser review; this pass used HTTP status, rendered HTML, database rows, and the PHP test suite.
