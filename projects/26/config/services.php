@@ -40,9 +40,8 @@ return [
         'secret' => env('STRIPE_SECRET'),
         'webhook_secret' => env('STRIPE_WEBHOOK_SECRET'),
         // PlainPage's paid plan is a one-time purchase (PRD addendum v2):
-        // Build $299. Each app has its own Stripe products and prices.
-        'product_template' => env('STRIPE_PRODUCT_TEMPLATE'),
-        'price_template' => env('STRIPE_PRICE_TEMPLATE'),
+        // the $299 Build is the only price. Each app has its own Stripe
+        // products and prices.
         'product_build' => env('STRIPE_PRODUCT_BUILD'),
         'price_build' => env('STRIPE_PRICE_BUILD'),
     ],

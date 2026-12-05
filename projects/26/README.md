@@ -5,7 +5,7 @@ Naomi PRD: PRD.md. GitHub issue names this folder. Prototype: single HTML page p
 ## PlainPage (the real build)
 
 Built from the factory Laravel starter kit: WorkOS AuthKit sign-in (the shared
-Albert Pass application), Stripe one-time plans (Template $49, Build $299),
+Albert Pass application), Stripe one-time Build plan ($299),
 and the shared iMac Postgres namespaced by `DB_SCHEMA=plainpage` with the PRD's
 `am_` tables.
 
