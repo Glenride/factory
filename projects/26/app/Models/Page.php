@@ -10,12 +10,18 @@ class Page extends Model
 
     protected $fillable = [
         'user_id', 'slug', 'title', 'offer', 'audience', 'why', 'proof',
-        'cta', 'contact', 'brief', 'status', 'published_at',
+        'cta', 'contact', 'brief', 'status', 'published_at', 'tweak_until',
     ];
 
     protected $casts = [
         'published_at' => 'datetime',
+        'tweak_until' => 'datetime',
     ];
+
+    public function owner()
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
 
     public function revisions()
     {
@@ -27,9 +33,57 @@ class Page extends Model
         return $this->hasMany(CopyReviewFlag::class, 'page_id');
     }
 
+    public function views()
+    {
+        return $this->hasMany(PageView::class, 'page_id');
+    }
+
+    public function contacts()
+    {
+        return $this->hasMany(PageContact::class, 'page_id');
+    }
+
+    public function tweaks()
+    {
+        return $this->hasMany(PageTweak::class, 'page_id');
+    }
+
     public function isPublished(): bool
     {
         return $this->status === 'published';
+    }
+
+    /**
+     * The 30-day tweak window runs from publish, and only one request is
+     * allowed inside it.
+     */
+    public function tweakWindowOpen(): bool
+    {
+        return $this->isPublished()
+            && $this->tweak_until !== null
+            && $this->tweak_until->isFuture();
+    }
+
+    public function tweakRequested(): bool
+    {
+        return $this->tweaks()->count() > 0;
+    }
+
+    public function canRequestTweak(): bool
+    {
+        return $this->tweakWindowOpen() && ! $this->tweakRequested();
+    }
+
+    /**
+     * The first line under the headline, used as the page's meta and share
+     * description. Trimmed to 160 characters, the usual search length.
+     */
+    public function metaDescription(): string
+    {
+        $line = (string) ($this->offer ?: $this->audience ?: $this->why ?: $this->proof);
+        $line = trim((string) preg_replace('/\s+/', ' ', $line));
+
+        return mb_substr($line, 0, 160);
     }
 
     /**

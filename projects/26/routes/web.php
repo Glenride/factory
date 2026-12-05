@@ -38,6 +38,8 @@ Route::get('/rules', [RuleController::class, 'index'])->name('rules');
 // Published plain pages are public.
 Route::get('/p/{slug}', [PublicPageController::class, 'show'])->name('page.public');
 Route::post('/p/{slug}/contact', [PublicPageController::class, 'contact'])->name('page.contact');
+Route::post('/p/{slug}/message', [PublicPageController::class, 'message'])->name('page.message');
+Route::get('/p/{slug}/share-card.png', [PublicPageController::class, 'shareCard'])->name('page.share-card');
 
 // Super-admin magic link (owner only; 404 unless PLAINPAGE_ADMIN_* env is set).
 Route::get('/admin/login/{token}', [AdminLoginController::class, 'login'])->name('admin.login');
@@ -69,6 +71,7 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/pages/{page}/save', [PageController::class, 'save'])->name('pages.save');
     Route::get('/pages/{page}/preview', [PageController::class, 'preview'])->name('pages.preview');
     Route::post('/pages/{page}/publish', [PageController::class, 'publish'])->name('pages.publish');
+    Route::post('/pages/{page}/tweak', [PageController::class, 'requestTweak'])->name('pages.tweak');
     Route::post('/pages/{page}/delete', [PageController::class, 'destroy'])->name('pages.delete');
 
     // Rule engine: copy review, word replacement, and the rule list.

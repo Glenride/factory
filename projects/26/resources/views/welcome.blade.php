@@ -113,6 +113,26 @@
                 <span class="row-num">D</span>
                 <div><h3>One round of fact corrections</h3><p>You check the facts. I fix what I got wrong.</p></div>
             </div>
+            <div class="row-item">
+                <span class="row-num">E</span>
+                <div><h3>Proof numbers</h3><p>Page views and contact messages for the last 14 days, in your dashboard.</p></div>
+            </div>
+            <div class="row-item">
+                <span class="row-num">F</span>
+                <div><h3>Share card</h3><p>Title, description, and a 1200×630 image when someone shares your link.</p></div>
+            </div>
+            <div class="row-item">
+                <span class="row-num">G</span>
+                <div><h3>Contact routing</h3><p>The contact form emails you, and every message is saved.</p></div>
+            </div>
+            <div class="row-item">
+                <span class="row-num">H</span>
+                <div><h3>30-day tweak</h3><p>One tweak request in the 30 days after your page goes live.</p></div>
+            </div>
+            <div class="row-item">
+                <span class="row-num">I</span>
+                <div><h3>Your own domain</h3><p>Download the HTML file and follow the three-step guide to point your domain at it.</p></div>
+            </div>
         </div>
     </section>
 

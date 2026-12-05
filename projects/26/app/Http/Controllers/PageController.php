@@ -6,6 +6,7 @@ use App\Models\CopyReviewFlag;
 use App\Models\Export;
 use App\Models\Page;
 use App\Models\PageRevision;
+use App\Models\PageTweak;
 use App\Models\Rule;
 use App\Models\SeedPage;
 use Illuminate\Http\RedirectResponse;
@@ -105,11 +106,42 @@ class PageController extends Controller
         $page->update(array_merge($this->fieldValues($request), [
             'status' => 'published',
             'published_at' => now(),
+            'tweak_until' => $page->tweak_until ?? now()->addDays(30),
             'slug' => $this->uniqueSlug($validated['title'], $page),
         ]));
 
         return redirect()->route('page.public', $page->slug)
             ->with('status', 'Published: /p/'.$page->slug);
+    }
+
+    /**
+     * Tweak: one request per published page, inside the 30-day window.
+     */
+    public function requestTweak(Request $request, Page $page): RedirectResponse
+    {
+        $this->authorizePage($page);
+
+        if (! $page->tweakWindowOpen()) {
+            return redirect()->route('dashboard')
+                ->with('error', 'The 30-day tweak window is closed.');
+        }
+
+        if ($page->tweakRequested()) {
+            return redirect()->route('dashboard')
+                ->with('error', 'This page already used its one tweak request.');
+        }
+
+        $validated = $request->validate([
+            'body' => ['required', 'string', 'max:1000'],
+        ]);
+
+        PageTweak::create([
+            'page_id' => $page->id,
+            'body' => $validated['body'],
+        ]);
+
+        return redirect()->route('dashboard')
+            ->with('status', 'Tweak requested. It is queued inside the 30-day window.');
     }
 
     /**
