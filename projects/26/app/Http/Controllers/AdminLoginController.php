@@ -21,8 +21,8 @@ class AdminLoginController extends Controller
 {
     public function login(Request $request, string $token): RedirectResponse
     {
-        $hash = (string) env('PLAINPAGE_ADMIN_TOKEN_HASH', '');
-        $email = (string) env('PLAINPAGE_ADMIN_EMAIL', '');
+        $hash = (string) config('plainpage.admin_token_hash', '');
+        $email = (string) config('plainpage.admin_email', '');
 
         abort_if($hash === '' || $email === '', 404);
         abort_unless(hash_equals($hash, hash('sha256', $token)), 404);

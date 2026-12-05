@@ -21,7 +21,7 @@ class AdminController extends Controller
         abort_unless($request->user()?->is_admin, 404);
 
         return view('admin.index', [
-            'pages' => Page::with('user')->latest('id')->limit(100)->get(),
+            'pages' => Page::with('owner')->latest('id')->limit(100)->get(),
             'captures' => EmailCapture::latest('id')->limit(100)->get(),
             'tweaks' => DB::table('am_page_tweaks')->orderByDesc('id')->limit(50)->get(),
             'contacts' => PageContact::latest('id')->limit(50)->get(),

@@ -19,7 +19,7 @@
                 @foreach ($pages as $page)
                     <tr>
                         <td>{{ $page->title ?: '(untitled draft)' }}</td>
-                        <td>{{ $page->user?->email }}</td>
+                        <td>{{ $page->owner?->email }}</td>
                         <td>{{ $page->status }}</td>
                         <td>{{ $page->updated_at?->format('M j, g:ia') }}</td>
                     </tr>
