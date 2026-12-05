@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\ContactMessageReceived;
 use App\Models\ContactClick;
 use App\Models\Page;
 use App\Models\PageContact;
 use App\Models\PageView;
 use App\Support\ShareCard;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -78,12 +80,17 @@ class PublicPageController extends Controller
             'message' => ['required', 'string', 'max:2000'],
         ]);
 
-        PageContact::create([
+        $contact = PageContact::create([
             'page_id' => $page->id,
             'name' => $validated['name'],
             'email' => $validated['email'],
             'message' => $validated['message'],
         ]);
+
+        if ($page->owner?->email) {
+            Mail::to($page->owner->email)
+                ->send(new ContactMessageReceived($page, $contact));
+        }
 
         return redirect()->route('page.public', $page->slug)
             ->with('status', 'Message sent.');

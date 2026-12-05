@@ -17,6 +17,11 @@ class Page extends Model
         'published_at' => 'datetime',
     ];
 
+    public function owner()
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
+
     public function revisions()
     {
         return $this->hasMany(PageRevision::class, 'page_id');
