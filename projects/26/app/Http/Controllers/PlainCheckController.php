@@ -40,10 +40,12 @@ class PlainCheckController extends Controller
             Rule::where('type', 'allowed')->pluck('word')->all(),
         );
 
+        // Relative on purpose: a share link must work on whatever host
+        // the result page is served from.
         $result['shareUrl'] = route('plain-check.share', [
             'score' => $result['score'],
             'words' => implode(',', collect($result['found'])->pluck('word')->all()),
-        ]);
+        ], false);
 
         return view('plain-check', [
             'result' => $result + ['text' => $text],
