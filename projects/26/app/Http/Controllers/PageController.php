@@ -51,7 +51,7 @@ class PageController extends Controller
     /**
      * The editor.
      */
-    public function edit(Page $page): View
+    public function edit(Page $page, PlainRewriter $rewriter): View
     {
         $this->authorizePage($page);
 
@@ -61,6 +61,7 @@ class PageController extends Controller
             'banned' => Rule::where('type', 'banned')->orderBy('word')->get(),
             'allowed' => Rule::where('type', 'allowed')->orderBy('word')->get(),
             'rewrite' => session('rewrite'),
+            'rewriteConfigured' => $rewriter->configured(),
         ]);
     }
 

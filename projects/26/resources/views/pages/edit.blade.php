@@ -112,10 +112,15 @@
                     @csrf
                     <button type="submit" class="button secondary">Copy review</button>
                 </form>
-                <form class="inline" method="POST" action="{{ route('pages.rewrite', $page->id) }}">
-                    @csrf
-                    <button type="submit" class="button secondary">Rewrite</button>
-                </form>
+                @if ($rewriteConfigured)
+                    <form class="inline" method="POST" action="{{ route('pages.rewrite', $page->id) }}">
+                        @csrf
+                        <button type="submit" class="button secondary">Rewrite</button>
+                    </form>
+                @else
+                    <button type="button" class="button secondary" disabled>Rewrite</button>
+                    <p class="muted small" style="margin: 0; align-self: center;">Rewrite is not configured yet.</p>
+                @endif
                 <a class="button secondary" href="{{ route('pages.export', $page->id) }}">Export HTML</a>
                 <form class="inline" method="POST" action="{{ route('pages.delete', $page->id) }}"
                       onsubmit="return confirm('Delete this page?');">
