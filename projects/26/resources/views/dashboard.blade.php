@@ -85,6 +85,37 @@
 
     <section class="section">
         <div class="section-head">
+            <h2>Use your own domain</h2>
+            <p>Three steps. No DNS automation, no lock-in.</p>
+        </div>
+        <div class="panel">
+            <div class="rows">
+                <div class="row-item">
+                    <span class="row-num">01</span>
+                    <div><h3>Download the HTML file</h3><p>One plain HTML file, no build step.</p></div>
+                </div>
+                <div class="row-item">
+                    <span class="row-num">02</span>
+                    <div><h3>Point your domain at it</h3><p>Upload the file to your host and aim your domain's records at that folder.</p></div>
+                </div>
+                <div class="row-item">
+                    <span class="row-num">03</span>
+                    <div><h3>Done</h3><p>The page is yours. Change the file any time.</p></div>
+                </div>
+            </div>
+            @php $downloadable = $pages->filter(fn ($item) => $item['page']->isPublished()); @endphp
+            <div class="cta-row" style="margin-top: 20px;">
+                @forelse ($downloadable as $item)
+                    <a class="button secondary" href="{{ route('pages.export', $item['page']->id) }}">Download HTML — {{ $item['page']->title }}</a>
+                @empty
+                    <p class="muted small" style="margin: 0;">Publish a page to download its HTML file.</p>
+                @endforelse
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-head">
             <h2>Email captures</h2>
         </div>
         @if ($captures->isEmpty())

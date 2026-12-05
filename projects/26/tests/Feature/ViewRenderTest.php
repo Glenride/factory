@@ -17,10 +17,32 @@ class ViewRenderTest extends TestCase
         $user = User::create(['name' => 'Maya', 'email' => 'maya@example.com']);
         $page = Page::create(['user_id' => $user->id, 'title' => 'Bike repair', 'status' => 'draft']);
 
-        $this->actingAs($user)->get('/dashboard')->assertOk()->assertSee('Your pages');
+        $this->actingAs($user)->get('/dashboard')->assertOk()
+            ->assertSee('Your pages')
+            ->assertSee('Use your own domain')
+            ->assertSee('Download the HTML file')
+            ->assertSee('Point your domain at it');
         $this->actingAs($user)->get('/settings')->assertOk()->assertSee('Contact email shown on your pages');
         $this->actingAs($user)->get('/billing')->assertOk()->assertSee('No plan yet');
         $this->actingAs($user)->get(route('pages.preview', $page))->assertOk()->assertSee('Bike repair');
+    }
+
+    public function test_dashboard_offers_the_html_download_for_published_pages(): void
+    {
+        $user = User::create(['name' => 'Maya', 'email' => 'maya@example.com']);
+        AppSubscription::create(['user_id' => $user->id, 'plan_id' => 3, 'status' => 'active']);
+
+        $page = Page::create([
+            'user_id' => $user->id, 'title' => 'Bike repair', 'status' => 'published',
+            'slug' => 'bike-repair', 'offer' => 'Same-day repair.',
+            'cta' => 'Email me', 'contact' => 'maya@example.com', 'published_at' => now(),
+            'tweak_until' => now()->addDays(30),
+        ]);
+
+        $this->actingAs($user)->get('/dashboard')
+            ->assertOk()
+            ->assertSee('Download HTML — Bike repair')
+            ->assertSee(route('pages.export', $page->id), false);
     }
 
     public function test_paid_user_sees_the_brief_page_and_the_copy_review_panel(): void
