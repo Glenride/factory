@@ -22,18 +22,19 @@
     <section class="section">
         <div class="section-head">
             <h2>Your pages</h2>
+            <p>Proof, last 14 days: page views and contact-form messages.</p>
         </div>
         @if ($pages->count() === 0)
             <p class="lede">No pages yet. "New page" creates a draft.</p>
         @else
             <table>
-                <tr><th>Title</th><th>Status</th><th>Views</th><th>Contact clicks</th><th></th></tr>
+                <tr><th>Title</th><th>Status</th><th>Views (14 days)</th><th>Messages (14 days)</th><th></th></tr>
                 @foreach ($pages as $item)
                     <tr>
                         <td>{{ $item['page']->title }}</td>
                         <td>{{ $item['page']->status }}</td>
                         <td class="num">{{ $item['views'] }}</td>
-                        <td class="num">{{ $item['clicks'] }}</td>
+                        <td class="num">{{ $item['contacts'] }}</td>
                         <td>
                             <a href="{{ route('pages.edit', $item['page']->id) }}">Edit</a>
                             @if ($item['page']->isPublished())

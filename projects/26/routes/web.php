@@ -37,6 +37,7 @@ Route::get('/rules', [RuleController::class, 'index'])->name('rules');
 // Published plain pages are public.
 Route::get('/p/{slug}', [PublicPageController::class, 'show'])->name('page.public');
 Route::post('/p/{slug}/contact', [PublicPageController::class, 'contact'])->name('page.contact');
+Route::post('/p/{slug}/message', [PublicPageController::class, 'message'])->name('page.message');
 
 // WorkOS AuthKit sign-in flow (shared Albert Pass application).
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login')->middleware('guest');

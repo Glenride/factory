@@ -27,6 +27,16 @@ class Page extends Model
         return $this->hasMany(CopyReviewFlag::class, 'page_id');
     }
 
+    public function views()
+    {
+        return $this->hasMany(PageView::class, 'page_id');
+    }
+
+    public function contacts()
+    {
+        return $this->hasMany(PageContact::class, 'page_id');
+    }
+
     public function isPublished(): bool
     {
         return $this->status === 'published';

@@ -4,8 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Models\ContactClick;
 use App\Models\Page;
+use App\Models\PageContact;
 use App\Models\PageView;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class PublicPageController extends Controller
@@ -41,5 +43,32 @@ class PublicPageController extends Controller
         ContactClick::create(['page_id' => $page->id, 'clicked_at' => now()]);
 
         return redirect('mailto:'.$page->contact);
+    }
+
+    /**
+     * Contact form: store the message so the owner's dashboard counts it,
+     * then send the visitor back to the page.
+     */
+    public function message(Request $request, string $slug): RedirectResponse
+    {
+        $page = Page::where('slug', $slug)
+            ->where('status', 'published')
+            ->firstOrFail();
+
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:120'],
+            'email' => ['required', 'email', 'max:255'],
+            'message' => ['required', 'string', 'max:2000'],
+        ]);
+
+        PageContact::create([
+            'page_id' => $page->id,
+            'name' => $validated['name'],
+            'email' => $validated['email'],
+            'message' => $validated['message'],
+        ]);
+
+        return redirect()->route('page.public', $page->slug)
+            ->with('status', 'Message sent.');
     }
 }
