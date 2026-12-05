@@ -10,11 +10,12 @@ class Page extends Model
 
     protected $fillable = [
         'user_id', 'slug', 'title', 'offer', 'audience', 'why', 'proof',
-        'cta', 'contact', 'brief', 'status', 'published_at',
+        'cta', 'contact', 'brief', 'status', 'published_at', 'tweak_until',
     ];
 
     protected $casts = [
         'published_at' => 'datetime',
+        'tweak_until' => 'datetime',
     ];
 
     public function owner()
@@ -42,9 +43,35 @@ class Page extends Model
         return $this->hasMany(PageContact::class, 'page_id');
     }
 
+    public function tweaks()
+    {
+        return $this->hasMany(PageTweak::class, 'page_id');
+    }
+
     public function isPublished(): bool
     {
         return $this->status === 'published';
+    }
+
+    /**
+     * The 30-day tweak window runs from publish, and only one request is
+     * allowed inside it.
+     */
+    public function tweakWindowOpen(): bool
+    {
+        return $this->isPublished()
+            && $this->tweak_until !== null
+            && $this->tweak_until->isFuture();
+    }
+
+    public function tweakRequested(): bool
+    {
+        return $this->tweaks()->count() > 0;
+    }
+
+    public function canRequestTweak(): bool
+    {
+        return $this->tweakWindowOpen() && ! $this->tweakRequested();
     }
 
     /**

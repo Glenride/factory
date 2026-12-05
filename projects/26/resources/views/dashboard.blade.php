@@ -49,6 +49,42 @@
 
     <section class="section">
         <div class="section-head">
+            <h2>30-day tweak</h2>
+            <p>One tweak request per published page, for 30 days after it goes live.</p>
+        </div>
+        @php $published = $pages->filter(fn ($item) => $item['page']->isPublished()); @endphp
+        @if ($published->isEmpty())
+            <p class="lede">Publish a page to open its 30-day window.</p>
+        @else
+            <div class="rows">
+                @foreach ($published as $item)
+                    @php $tweakPage = $item['page']; @endphp
+                    <div class="row-item">
+                        <span class="row-num">{{ $tweakPage->tweak_until?->format('j M') ?? '—' }}</span>
+                        <div>
+                            <h3>{{ $tweakPage->title }}</h3>
+                            @if ($tweakPage->canRequestTweak())
+                                <p class="muted small">Window open until {{ $tweakPage->tweak_until->format('j M Y') }}.</p>
+                                <form method="POST" action="{{ route('pages.tweak', $tweakPage->id) }}">
+                                    @csrf
+                                    <label for="tweak-{{ $tweakPage->id }}">What should change?</label>
+                                    <textarea id="tweak-{{ $tweakPage->id }}" name="body" rows="2" required></textarea>
+                                    <button type="submit" class="button secondary" style="margin-top: 10px;">Request a tweak</button>
+                                </form>
+                            @elseif ($tweakPage->tweakRequested())
+                                <p class="muted small" style="margin: 0;">Tweak requested. This page has used its one request.</p>
+                            @else
+                                <p class="muted small" style="margin: 0;">Tweak window closed.</p>
+                            @endif
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        @endif
+    </section>
+
+    <section class="section">
+        <div class="section-head">
             <h2>Email captures</h2>
         </div>
         @if ($captures->isEmpty())
