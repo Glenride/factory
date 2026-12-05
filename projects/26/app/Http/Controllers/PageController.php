@@ -9,6 +9,7 @@ use App\Models\PageRevision;
 use App\Models\PageTweak;
 use App\Models\Rule;
 use App\Models\SeedPage;
+use App\Services\PlainCheckScorer;
 use App\Services\PlainRewriter;
 use App\Support\PageRewrite;
 use Illuminate\Http\RedirectResponse;
@@ -67,7 +68,7 @@ class PageController extends Controller
      * Rewrite: send the saved fields to the model and show the reply in
      * the editor. This call never writes the page; applying is separate.
      */
-    public function rewrite(Page $page, PlainRewriter $rewriter): RedirectResponse
+    public function rewrite(Page $page, PlainRewriter $rewriter, PlainCheckScorer $scorer): RedirectResponse
     {
         $this->authorizePage($page);
 
@@ -90,25 +91,79 @@ class PageController extends Controller
         }
 
         $parsed = PageRewrite::parse($output);
+        $banned = Rule::where('type', 'banned')->pluck('word')->all();
+        $allowed = Rule::where('type', 'allowed')->pluck('word')->all();
+        $rewritten = [];
         $fields = [];
 
         foreach (self::FIELDS as $field) {
             // A label the model dropped keeps the original text, so a
             // missing line can never blank a field.
-            $fields[$field] = [
+            $rewritten[$field] = $parsed[$field] ?? $before[$field];
+            $fields[] = [
+                'name' => $field,
                 'label' => PageRewrite::LABELS[$field],
                 'before' => $before[$field],
-                'after' => $parsed[$field] ?? $before[$field],
+                'after' => $rewritten[$field],
             ];
         }
 
         return redirect()->route('pages.edit', $page)->with('rewrite', [
             'fields' => $parsed === null ? [] : $fields,
             'raw' => $parsed === null ? $output : null,
+            'beforeScore' => $scorer->score(PageRewrite::input($before), $banned, $allowed)['score'],
+            'afterScore' => $scorer->score(
+                $parsed === null ? $output : PageRewrite::input($rewritten),
+                $banned,
+                $allowed,
+            )['score'],
             'note' => $parsed === null
                 ? 'The model did not return the labeled format, so the whole rewrite is shown as one block. The page is unchanged.'
                 : null,
         ]);
+    }
+
+    /**
+     * Apply: save a PageRevision, then update only the accepted fields.
+     * Every other field keeps the text it already had.
+     */
+    public function applyRewrite(Request $request, Page $page): RedirectResponse
+    {
+        $this->authorizePage($page);
+
+        $validated = $request->validate([
+            'accepted' => ['required', 'array', 'min:1'],
+            'accepted.*' => ['string', 'distinct', 'in:title,offer,audience,why,proof,cta,contact'],
+            'values' => ['required', 'array'],
+            'values.*' => ['nullable', 'string', 'max:2000'],
+        ], [
+            'accepted.required' => 'Accept at least one field first.',
+        ]);
+
+        $changes = [];
+
+        foreach ($validated['accepted'] as $field) {
+            if (array_key_exists($field, $validated['values'])) {
+                $changes[$field] = trim((string) $validated['values'][$field]);
+            }
+        }
+
+        if ($changes === []) {
+            return redirect()->route('pages.edit', $page)
+                ->with('error', 'Accept at least one field first.');
+        }
+
+        $merged = [];
+
+        foreach (self::FIELDS as $field) {
+            $merged[$field] = $changes[$field] ?? (string) $page->{$field};
+        }
+
+        PageRevision::create(array_merge($merged, ['page_id' => $page->id]));
+        $page->update($changes);
+
+        return redirect()->route('pages.edit', $page)
+            ->with('status', 'Applied the accepted fields.');
     }
 
     /**

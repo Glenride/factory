@@ -10,16 +10,51 @@
 
     @if ($rewrite)
         <div class="panel" style="margin-top: 24px;">
-            <h2 style="font-size: 22px;">Rewrite</h2>
+            <div class="rewrite-head">
+                <h2 style="font-size: 22px; margin: 0;">Rewrite</h2>
+                <p class="muted small" style="margin: 0;">Nothing is saved until you apply.</p>
+            </div>
+
+            <div class="stat-row">
+                <div class="stat">
+                    <span class="stat-num">{{ $rewrite['beforeScore'] }}</span>
+                    <span class="stat-label">Before — marketing words</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-num">{{ $rewrite['afterScore'] }}</span>
+                    <span class="stat-label">After — marketing words</span>
+                </div>
+            </div>
+
             @if ($rewrite['note'])
                 <p class="muted small">{{ $rewrite['note'] }}</p>
+                <div class="rewrite-raw">{{ $rewrite['raw'] }}</div>
+            @else
+                <form method="POST" action="{{ route('pages.rewrite.apply', $page->id) }}">
+                    @csrf
+                    @foreach ($rewrite['fields'] as $field)
+                        <div class="rewrite-row">
+                            <input type="checkbox" name="accepted[]" value="{{ $field['name'] }}"
+                                   id="accept-{{ $field['name'] }}"
+                                   aria-label="Accept {{ $field['label'] }}"
+                                   @checked($field['after'] !== $field['before'])>
+                            <div>
+                                <p class="rewrite-col-label">{{ $field['label'] }} — now</p>
+                                <p class="rewrite-text">{{ $field['before'] !== '' ? $field['before'] : 'Empty' }}</p>
+                            </div>
+                            <div class="rewrite-after">
+                                <p class="rewrite-col-label">Rewritten</p>
+                                <p class="rewrite-text">{{ $field['after'] !== '' ? $field['after'] : 'Empty' }}</p>
+                                <input type="hidden" name="values[{{ $field['name'] }}]" value="{{ $field['after'] }}">
+                            </div>
+                        </div>
+                    @endforeach
+
+                    <div class="editor-actions">
+                        <button type="submit" class="button">Apply accepted</button>
+                    </div>
+                </form>
             @endif
-            @php
-                $rewriteLines = $rewrite['raw']
-                    ? [$rewrite['raw']]
-                    : collect($rewrite['fields'])->map(fn ($field) => $field['label'].': '.$field['after'])->all();
-            @endphp
-            <div style="white-space: pre-wrap;">{{ implode("\n", $rewriteLines) }}</div>
         </div>
     @endif
 
