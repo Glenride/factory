@@ -11,6 +11,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
+        // Served behind Tailscale Serve / Cloudflare Tunnel (https -> http):
+        // trust forwarded headers so sessions + CSRF see the real scheme/host.
+        $middleware->trustProxies(at: '*');
+
         // Cashier's Stripe webhook verifies its own signature; it must skip CSRF.
         $middleware->validateCsrfTokens(except: [
             'stripe/webhook',
