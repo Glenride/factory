@@ -17,7 +17,7 @@ class AdminLoginTest extends TestCase
 
     public function test_admin_magic_link_logs_owner_in_with_build_plan(): void
     {
-        BillingPlan::create(['name' => 'Build', 'price_cents' => 29900, 'active' => true]);
+        \Illuminate\Support\Facades\DB::table('am_billing_plans')->insert(['name' => 'Build', 'price_cents' => 29900, 'active' => 1]);
         putenv('PLAINPAGE_ADMIN_TOKEN_HASH='.hash('sha256', 'test-token'));
         putenv('PLAINPAGE_ADMIN_EMAIL=owner@example.com');
         $_ENV['PLAINPAGE_ADMIN_TOKEN_HASH'] = hash('sha256', 'test-token');
