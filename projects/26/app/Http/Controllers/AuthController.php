@@ -17,7 +17,9 @@ class AuthController extends Controller
      */
     public function showLoginForm(): View
     {
-        return view('auth.login');
+        return view('auth.login', [
+            'configured' => $this->configured(),
+        ]);
     }
 
     /**
@@ -30,6 +32,11 @@ class AuthController extends Controller
      */
     public function login(): RedirectResponse
     {
+        if (! $this->configured()) {
+            return redirect()->route('login')->with('error',
+                'Sign-in is not configured yet. Set WORKOS_CLIENT_ID and WORKOS_API_KEY in .env (WorkOS Dashboard → Applications → Albert Pass).');
+        }
+
         WorkOS::setApiKey(config('workos.api_key'));
         WorkOS::setClientId(config('workos.client_id'));
 
@@ -53,6 +60,11 @@ class AuthController extends Controller
      */
     public function callback(Request $request): RedirectResponse
     {
+        if (! $this->configured()) {
+            return redirect()->route('login')->with('error',
+                'Sign-in is not configured yet. Set WORKOS_CLIENT_ID and WORKOS_API_KEY in .env.');
+        }
+
         $code = $request->query('code');
 
         if (! $code) {
@@ -92,6 +104,15 @@ class AuthController extends Controller
      * no WorkOS session to revoke here. Apps that keep WorkOS tokens
      * can add a WorkOS-side logout via UserManagement::getLogoutUrl().
      */
+    /**
+     * WorkOS is configured only when both values are present. With them
+     * absent the app says so instead of sending users to a broken URL.
+     */
+    protected function configured(): bool
+    {
+        return filled(config('workos.client_id')) && filled(config('workos.api_key'));
+    }
+
     public function logout(Request $request): RedirectResponse
     {
         Auth::logout();

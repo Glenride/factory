@@ -56,9 +56,11 @@ class BillingController extends Controller
                 ->with('error', 'Billing is not configured yet. Set STRIPE_KEY, STRIPE_SECRET, and the plan Price IDs in .env before checkout can run.');
         }
 
-        if (! $plan->stripe_price_id || str_contains($plan->stripe_price_id, 'your_')) {
+        $priceId = $plan->stripePriceId();
+
+        if (! $priceId || str_contains($priceId, 'your_')) {
             return redirect()->route('billing')
-                ->with('error', 'The '.$plan->name.' plan has no Stripe Price ID yet. Add '.$plan->name.' to Stripe and set its Price ID in .env.');
+                ->with('error', 'The '.$plan->name.' plan has no Stripe Price ID yet. Set STRIPE_PRICE_BUILD to the $299 one-time Price ID from Stripe (test mode).');
         }
 
         $stripe = new StripeClient(config('services.stripe.secret'));
@@ -66,7 +68,7 @@ class BillingController extends Controller
         $session = $stripe->checkout->sessions->create([
             'mode' => 'payment',
             'line_items' => [
-                ['price' => $plan->stripe_price_id, 'quantity' => 1],
+                ['price' => $priceId, 'quantity' => 1],
             ],
             'metadata' => [
                 'app' => config('factory.slug'),
