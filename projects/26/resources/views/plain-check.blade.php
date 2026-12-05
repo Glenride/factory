@@ -12,6 +12,7 @@
             <textarea id="text" name="text" rows="8" required placeholder="Paste the words from your page here.">{{ old('text', $result['text'] ?? '') }}</textarea>
             <div class="row">
                 <button type="submit" class="button">Run the check</button>
+                <button type="submit" class="button secondary" formaction="{{ route('plain-check.rewrite') }}">Rewrite it plain</button>
             </div>
         </form>
     </section>
@@ -43,6 +44,18 @@
                         <p class="result-label">Your text, marked</p>
                         <div class="check-text">{!! nl2br($result['highlighted']) !!}</div>
                     </div>
+                </div>
+            @endif
+
+            @if (! empty($rewriteError))
+                <div class="panel" style="margin-top: 28px;">
+                    <h2 style="font-size: 26px;">Rewrite</h2>
+                    <p class="lede">{{ $rewriteError }}</p>
+                </div>
+            @elseif (! empty($rewrite))
+                <div class="panel" style="margin-top: 28px;" id="rewrite-result">
+                    <h2 style="font-size: 26px;">Rewritten plain — score {{ $rewriteScore }}</h2>
+                    <div class="check-text">{!! nl2br(e($rewrite)) !!}</div>
                 </div>
             @endif
 

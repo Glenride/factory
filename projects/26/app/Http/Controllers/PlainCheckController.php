@@ -4,8 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Models\Rule;
 use App\Services\PlainCheckScorer;
+use App\Services\PlainRewriter;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
+use RuntimeException;
 
 class PlainCheckController extends Controller
 {
@@ -49,6 +51,47 @@ class PlainCheckController extends Controller
 
         return view('plain-check', [
             'result' => $result + ['text' => $text],
+        ]);
+    }
+
+    /**
+     * Rewrite the pasted text plain with the API model, then score the
+     * rewrite so the before/after is a number, not a claim.
+     */
+    public function rewrite(Request $request, PlainRewriter $rewriter, PlainCheckScorer $scorer): View
+    {
+        $validated = $request->validate([
+            'text' => ['required', 'string', 'max:10000'],
+        ], [
+            'text.required' => 'Paste your page text first.',
+            'text.max' => 'That is a lot of text. Paste up to 10,000 characters.',
+        ]);
+
+        $text = $validated['text'];
+        $banned = Rule::where('type', 'banned')->pluck('word')->all();
+        $allowed = Rule::where('type', 'allowed')->pluck('word')->all();
+
+        $result = $scorer->score($text, $banned, $allowed);
+        $result['shareUrl'] = route('plain-check.share', [
+            'score' => $result['score'],
+            'words' => implode(',', collect($result['found'])->pluck('word')->all()),
+        ], false);
+
+        $rewrite = null;
+        $rewriteScore = null;
+        $rewriteError = null;
+        try {
+            $rewrite = $rewriter->rewrite($text);
+            $rewriteScore = $scorer->score($rewrite, $banned, $allowed)['score'];
+        } catch (RuntimeException $e) {
+            $rewriteError = $e->getMessage();
+        }
+
+        return view('plain-check', [
+            'result' => $result + ['text' => $text],
+            'rewrite' => $rewrite,
+            'rewriteScore' => $rewriteScore,
+            'rewriteError' => $rewriteError,
         ]);
     }
 
