@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BillingController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\EmailCaptureController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\PlainCheckController;
 use App\Http\Controllers\PricingController;
@@ -25,6 +26,9 @@ Route::get('/pricing', [PricingController::class, 'index'])->name('pricing');
 // Free public Plain check: no sign-in, no account. The front door.
 Route::get('/plain-check', [PlainCheckController::class, 'index'])->name('plain-check');
 Route::post('/plain-check', [PlainCheckController::class, 'check'])->name('plain-check.run');
+
+// Free email capture: the plain template and the free before/after mockup.
+Route::post('/email-capture', [EmailCaptureController::class, 'store'])->name('email-capture.store');
 
 // Anyone can read the rules; signed-in users manage them.
 Route::get('/rules', [RuleController::class, 'index'])->name('rules');

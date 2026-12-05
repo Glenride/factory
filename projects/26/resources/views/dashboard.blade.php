@@ -20,6 +20,24 @@
     </div>
 
     <div class="card">
+        <h2>Email captures</h2>
+        @if ($captures->isEmpty())
+            <p class="muted">No emails captured yet. The landing and Plain check forms write here.</p>
+        @else
+            <table>
+                <tr><th>Email</th><th>Source</th><th>When</th></tr>
+                @foreach ($captures as $capture)
+                    <tr>
+                        <td>{{ $capture->email }}</td>
+                        <td>{{ $capture->source }}</td>
+                        <td>{{ $capture->created_at?->toDateString() }}</td>
+                    </tr>
+                @endforeach
+            </table>
+        @endif
+    </div>
+
+    <div class="card">
         <h2>Your pages</h2>
         @if ($pages->count() === 0)
             <p class="muted">No pages yet. "New page" creates a draft.</p>
