@@ -126,5 +126,6 @@
         <div class="row">
             <a class="button" href="{{ route('plain-check') }}">Start with the free check</a>
         </div>
+        @include('partials.email-capture', ['source' => 'landing'])
     </section>
 @endsection

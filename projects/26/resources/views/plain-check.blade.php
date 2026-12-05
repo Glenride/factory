@@ -47,6 +47,8 @@
             <div class="row" style="margin-top: 28px;">
                 <a class="button" href="{{ route('pricing') }}">Want me to fix it? $299, live in a day.</a>
             </div>
+
+            @include('partials.email-capture', ['source' => 'plain_check'])
         </section>
     @endif
 @endsection

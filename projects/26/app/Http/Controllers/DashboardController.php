@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\ContactClick;
+use App\Models\EmailCapture;
 use App\Models\Page;
 use App\Models\PageView;
 use Illuminate\Support\Facades\Auth;
@@ -30,6 +31,7 @@ class DashboardController extends Controller
             'user' => $user,
             'pages' => $pages,
             'plan' => $user->planName(),
+            'captures' => EmailCapture::latest('id')->limit(25)->get(),
         ]);
     }
 }
