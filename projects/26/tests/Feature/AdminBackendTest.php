@@ -19,6 +19,7 @@ class AdminBackendTest extends TestCase
 
         $this->actingAs($admin)->get('/admin')->assertOk()->assertSee('Fix bikes');
         $this->actingAs($owner)->get('/admin')->assertNotFound();
+        auth()->logout();
         $this->get('/admin')->assertRedirect('/login');
     }
 }
