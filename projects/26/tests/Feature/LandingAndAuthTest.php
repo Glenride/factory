@@ -32,6 +32,29 @@ class LandingAndAuthTest extends TestCase
         $response->assertSee('Plain Page in a Day — a web page that sounds like a person wrote it.');
     }
 
+    public function test_the_299_value_pack_is_listed_on_landing_and_pricing(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Proof numbers')
+            ->assertSee('Share card')
+            ->assertSee('Contact routing')
+            ->assertSee('30-day tweak')
+            ->assertSee('Your own domain')
+            ->assertSee('A web page that sounds like a person wrote it.')
+            ->assertDontSee('$49');
+
+        $this->get('/pricing')
+            ->assertOk()
+            ->assertSee('Proof numbers')
+            ->assertSee('Share card')
+            ->assertSee('Contact routing')
+            ->assertSee('30-day tweak window')
+            ->assertSee('A three-step guide to using your own domain')
+            ->assertSee('$299')
+            ->assertDontSee('$49');
+    }
+
     public function test_public_pages_are_readable_by_guests(): void
     {
         $this->get('/pricing')->assertOk()->assertSee('$299');

@@ -25,6 +25,11 @@
                             <li>The list of words cut, and why</li>
                             <li>One round of fact corrections</li>
                             <li>Copy review, build brief, export, more pages</li>
+                            <li>Proof numbers: page views and contact messages, last 14 days</li>
+                            <li>Share card: title, description, and a 1200×630 image</li>
+                            <li>Contact routing: the form emails you, and every message is saved</li>
+                            <li>30-day tweak window: one request after launch</li>
+                            <li>A three-step guide to using your own domain</li>
                         @else
                             <li>The Plain check, as often as you like</li>
                             <li>One draft, one published page</li>
