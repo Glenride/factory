@@ -115,10 +115,10 @@
                 @if ($rewriteConfigured)
                     <form class="inline" method="POST" action="{{ route('pages.rewrite', $page->id) }}">
                         @csrf
-                        <button type="submit" class="button secondary">Rewrite</button>
+                        <button type="submit" class="button secondary">Rewrite it plain</button>
                     </form>
                 @else
-                    <button type="button" class="button secondary" disabled>Rewrite</button>
+                    <button type="button" class="button secondary" disabled>Rewrite it plain</button>
                     <p class="muted small" style="margin: 0; align-self: center;">Rewrite is not configured yet.</p>
                 @endif
                 <a class="button secondary" href="{{ route('pages.export', $page->id) }}">Export HTML</a>

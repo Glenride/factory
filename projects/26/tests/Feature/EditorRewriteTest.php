@@ -80,7 +80,7 @@ class EditorRewriteTest extends TestCase
             ->assertSee('5')
             ->assertSee('0')
             ->assertSee('Apply accepted')
-            ->assertSee('Rewrite');
+            ->assertSee('Rewrite it plain');
 
         // The rewrite call itself never writes the page.
         $this->assertSame('Our revolutionary platform', $page->refresh()->title);
