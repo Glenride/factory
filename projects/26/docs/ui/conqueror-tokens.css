@@ -1,0 +1,110 @@
+/* conquerorapp.com — design tokens (RECREATION verified Dec 4, 2026 — MC 558)
+   Source: https://conquerorapp.com/, inspected Nov 29, 2026, 1:37 PM ET, desktop 1440x900.
+   VERIFIED values were measured with getComputedStyle / document.fonts on the live page.
+   APPROX values come from the palette heuristic (binned pixels) — see synthesis.
+   Token names are this template's, not the site's, unless a site :root var is quoted.
+   Re-skin by changing :root only. No hardcoded hex outside :root.
+   DRAFT: remove this banner only after the verification checklist passes. */
+
+/* Font loading: VERIFIED Dec 4, 2026 — live page loads EB Garamond 400/500 + Inconsolata 400/700 via WebFont.load Google Fonts; Manrope via Webflow CSS. Recreation uses local copies in fonts/ (Google Fonts TTF, hashes in evidence-manifest.json recreation.assets). */
+
+:root {
+  /* Color — measured values; role assignments (--bg/--muted) are validated heuristics — see AGENT caveats */
+  --conquerorapp-com-bg: #F6F6F1;          /* page background role — html/body backgrounds (html: transparent; body: rgb(246, 246, 241) (opaque)) — AGENT: confirm role; modal opaque background in distribution is #FFFFFF (63 elements) */
+  --conquerorapp-com-surface: #FFFFFF;     /* 2nd distinct background, 63 elements — AGENT: confirm role */
+  --conquerorapp-com-ink: #272835;         /* most common text color, 640 elements */
+  --conquerorapp-com-muted: #69655F;       /* low-saturation secondary text, 187 elements — AGENT: confirm role */
+  --conquerorapp-com-bg-2: #F0F0E8;      /* background, 31 elements — AGENT: name by role */
+  --conquerorapp-com-bg-3: #FDFDF7;      /* background, 27 elements — AGENT: name by role */
+  --conquerorapp-com-bg-4: #FDFDFB;      /* background, 8 elements — AGENT: name by role */
+  --conquerorapp-com-bg-5: #FEFDF9;      /* background, 6 elements — AGENT: name by role */
+  --conquerorapp-com-fg-2: #202124;      /* text color, 107 elements — AGENT: name by role */
+  --conquerorapp-com-fg-3: #FFFFFF;      /* text color, 31 elements — AGENT: name by role */
+  --conquerorapp-com-fg-4: #191919;      /* text color, 30 elements — AGENT: name by role */
+  --conquerorapp-com-fg-5: #353849;      /* text color, 24 elements — AGENT: name by role */
+  /* Site :root variables (names + values as served; VERIFIED names).
+     Namespaces: --(other)-* x119, --font-* x15, --brand-* x13, --neutral-* x13, --others-* x6, --letter-* x5, --loading-* x4, --success-* x2, --alpha-* x1, --table-* x1. AGENT: confirm which namespace is the site's own;
+     a dominant namespace often belongs to an embedded third-party widget. */
+  /*   --brand--tag-bg: rgba(2,2,2,.2) */
+  /*   --brand--nav-bg: rgba(255,255,255,.3) */
+  /*   --neutral--border: rgba(15,14,14,.06) */
+  /*   --neutral--border-strong: rgba(15,14,14,.1) */
+  /*   --alpha--overlay: rgba(246,246,241,.2) */
+  /*   --_sferha-tokens---brand--bg-light: #f6f6f1 */
+  /*   --_sferha-tokens---neutral--700: #272835 */
+  /*   --brand--blue: #2d62ff */
+  /*   --_sferha-tokens---brand--primary: #a9654e */
+  /*   --neutral--neutral-light: #eee */
+  /*   --_sferha-tokens---neutral--0: #fff */
+  /*   --_sferha-tokens---neutral--600: #69655f */
+  /*   --_sferha-tokens---brand--primary-start: #191919 */
+  /*   --_sferha-tokens---logo--woocommerce: #7f54b3 */
+  /*   --_sferha-tokens---logo--shopify: #95bf46 */
+  /*   --_sferha-tokens---logo--notion: #f1f9ff */
+  /*   --_sferha-tokens---logo--hubspot: #fe5c35 */
+  /*   --_sferha-tokens---brand--bg-dark: #f0f0e8 */
+  /*   --_sferha-tokens---brand--accent-light: #ffefd9 */
+  /*   --_sferha-tokens---brand--accent: #ff9f22 */
+  /* Color — APPROX (palette heuristic over downscaled pixels; do not present as CSS tokens) */
+  --conquerorapp-com-palette-ground: #F4F4F4; /* APPROX */
+  --conquerorapp-com-palette-ink: #0C1C54;    /* APPROX */
+  --conquerorapp-com-palette-accent: #BC9424; /* APPROX: most common saturated color */
+
+  /* Typography — measured computed styles */
+  --conquerorapp-com-font: Manrope;
+  --conquerorapp-com-h1-size: 58px; --conquerorapp-com-h1-weight: 500; --conquerorapp-com-h1-line-height: 69.6px;
+  --conquerorapp-com-h2-size: 48px; --conquerorapp-com-h2-weight: 400;
+  --conquerorapp-com-body-size: 20.8px; --conquerorapp-com-body-weight: 400; --conquerorapp-com-body-line-height: 28px;
+  --conquerorapp-com-button-size: 16px; --conquerorapp-com-button-weight: 400;
+  --conquerorapp-com-label-size: 16px; --conquerorapp-com-label-weight: 700;
+
+  /* Shape — measured radii/shadows (top observed values) */
+  --conquerorapp-com-radius-1: 8px; /* 52 elements — AGENT: name by role */
+  --conquerorapp-com-radius-2: 27%; /* 33 elements — AGENT: name by role */
+  --conquerorapp-com-radius-3: 6.6272px; /* 27 elements — AGENT: name by role */
+  --conquerorapp-com-radius-4: 50%; /* 25 elements — AGENT: name by role */
+  --conquerorapp-com-shadow-1: rgba(0, 0, 0, 0.25) 0px 3.5296px 1.912px 0px, rgba(0, 0, 0, 0.12) 0px 1.176px 2.3536px 0px;
+  --conquerorapp-com-shadow-2: rgba(0, 0, 0, 0.06) 0px 2px 2px 0px, rgba(0, 0, 0, 0.07) 0px 4px 3px 0px;
+
+  /* Layout — measured at desktop viewport; mobile values in synthesis */
+  --conquerorapp-com-max-section-width: 1440px;
+  --conquerorapp-com-section-gap: 0px; /* median measured section gap */
+  --conquerorapp-com-button-padding: 0px; /* largest measured button */
+
+  /* Motion — observed values only; empty means none observed */
+  --conquerorapp-com-motion-durations: 7000ms, 8000ms, 6500ms, 7500ms, 1s, 0.16s; /* observed */
+  /* Observed easings: linear, cubic-bezier(0.22, 1, 0.36, 1) */
+  /* Keyframes defined: sf-rise, sf-veil, sf-in-l, sf-in-r, sf-dove, sf-float, sf-drop, sf-reach-l, sf-reach-r, sf-pulse-dot, spin, shimmer */
+}
+
+/* Base — tokens only, no hardcoded values */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--conquerorapp-com-bg);
+  color: var(--conquerorapp-com-ink);
+  font-family: var(--conquerorapp-com-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+/* Primary button shape from the largest measured button. AGENT: confirm */
+/* this is the primary action (not a nav chip) before keeping it. */
+.conquerorapp-com-button {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 0px;
+  border-radius: 0px;
+  background: var(--conquerorapp-com-bg); /* AGENT: set to the measured button fill */
+  font-size: var(--conquerorapp-com-button-size, 16px);
+  cursor: pointer; text-decoration: none;
+}
+
+.conquerorapp-com-button:focus-visible, a:focus-visible, button:focus-visible {
+  outline: 2px solid currentColor; outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
