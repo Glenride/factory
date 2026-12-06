@@ -59,7 +59,8 @@ return [
     'workos' => [
         'client_id' => env('WORKOS_CLIENT_ID'),
         'api_key' => env('WORKOS_API_KEY'),
-        'redirect_url' => env('WORKOS_REDIRECT_URL'),
+        'redirect_uri' => env('WORKOS_REDIRECT_URI', env('WORKOS_REDIRECT_URL', env('APP_URL').'/authenticate')),
+        'redirect_url' => env('WORKOS_REDIRECT_URI', env('WORKOS_REDIRECT_URL', env('APP_URL').'/authenticate')),
     ],
 
 ];

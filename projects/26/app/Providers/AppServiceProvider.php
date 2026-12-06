@@ -7,6 +7,7 @@ use App\Models\BillingPlan;
 use App\Models\StripeEvent;
 use App\Models\User;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Cashier\Events\WebhookReceived;
 
@@ -30,9 +31,32 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        $this->forcePublicUrl();
+
         Event::listen(WebhookReceived::class, function (WebhookReceived $event) {
             $this->recordStripeEvent($event->payload);
         });
+    }
+
+    /**
+     * Every absolute URL the app generates (sign-in redirects, share links,
+     * published-page links, og:image, email links) is rooted at APP_URL, not
+     * at whatever Host header reaches the container behind the tunnel. When
+     * APP_URL is https, generated URLs are https too.
+     */
+    protected function forcePublicUrl(): void
+    {
+        $root = (string) config('app.url');
+
+        if ($root === '') {
+            return;
+        }
+
+        URL::forceRootUrl(rtrim($root, '/'));
+
+        if (str_starts_with($root, 'https://')) {
+            URL::forceScheme('https');
+        }
     }
 
     /**
