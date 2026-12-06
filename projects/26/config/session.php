@@ -31,7 +31,10 @@ return [
 
     'domain' => env('SESSION_DOMAIN'),
 
-    'secure' => env('SESSION_SECURE_COOKIE'),
+    // On a public https domain the session cookie must never travel over
+    // plain http. Set SESSION_SECURE_COOKIE explicitly to override; otherwise
+    // an https APP_URL turns it on automatically.
+    'secure' => env('SESSION_SECURE_COOKIE', str_starts_with((string) env('APP_URL', ''), 'https://')),
 
     'http_only' => env('SESSION_HTTP_ONLY', true),
 

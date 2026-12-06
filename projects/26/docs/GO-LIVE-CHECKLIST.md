@@ -187,3 +187,25 @@ Run all five from any machine with internet access. Replace the page slug with a
 | WorkOS says redirect URI mismatch | Step (c) value vs `WORKOS_REDIRECT_URI` vs `${APP_URL}/authenticate` must be identical strings. |
 | Sign-in returns "That sign-in link is no longer valid." | Session cookie not surviving the round trip: `APP_URL` scheme, `SESSION_SECURE_COOKIE`, or the tunnel not forwarding `X-Forwarded-Proto`. |
 | `og:image` shows an old/localhost host | `APP_URL` wrong on the host, or config cached: run `docker exec plainpage php artisan config:clear`. |
+
+---
+
+## Security sweep for public exposure (Dec 6, 2026)
+
+Checked against the code on this branch, with the test suite as evidence where a test covers it.
+
+| Check | Finding | Evidence |
+| --- | --- | --- |
+| `/admin` for non-admins | **Pass.** A signed-in user without `is_admin` gets a 404, not the owner back end. A guest is redirected to `/login` by the `auth` middleware and sees no admin data. | `AdminController::index()` starts with `abort_unless($request->user()?->is_admin, 404)`; `tests/Feature/AdminBackendTest.php` asserts admin 200 / non-admin 404 / guest redirect. |
+| `/admin/login/{token}` when unset | **Pass.** 404s unless `PLAINPAGE_ADMIN_TOKEN_HASH` and `PLAINPAGE_ADMIN_EMAIL` are set, and compares the token hash with `hash_equals`. Token is never stored or committed. | `AdminLoginController::login()`. |
+| Debug off in production | **Pass.** `APP_DEBUG` defaults to `false` in `config/app.php`, and `.env.production.example` sets `APP_DEBUG=false` with `APP_ENV=production`. With debug off, the sign-in failure page is plain HTML, never Whoops/Ignition. | `config/app.php`, `.env.production.example`. |
+| `.env` never committed | **Pass.** `.env` is git-ignored; `git ls-files` lists only `.env.example`, and no `.env` was ever added in the repository's history. Real WorkOS/Stripe values live only on the host. | `git ls-files \| grep -E '(^\|/)\.env'` → `.env.example`; `git log --all --diff-filter=A -- '*/.env'` → empty. |
+| Session cookie flags | **Fixed in code.** `SESSION_SECURE_COOKIE` now defaults to `true` automatically when `APP_URL` starts with `https://` (explicit env value still wins). Cookie is HttpOnly by default, `SameSite=Lax`, and the session payload is encrypted (`SESSION_ENCRYPT=true`). | `config/session.php` (`'secure' => env('SESSION_SECURE_COOKIE', str_starts_with(...))`). |
+| WorkOS secret exposure | **Pass.** `WORKOS_API_KEY` is read only server-side for the token exchange; it is never rendered into a page, URL, or log line. State nonce validated with `hash_equals`; denied/bad-state/missing-code/token-failure all return the plain 400 page. | `AuthController::callback()`, `tests/Feature/WorkOsSignInTest.php` (4 tests, `Http::fake`, no live calls). |
+| CSRF | **Pass.** Every form carries `@csrf`; the only exempt path is `stripe/webhook`, which rejects unsigned payloads with 403. | `bootstrap/app.php`, `ProviderConfigurationTest`. |
+| Unpublished pages | **Pass.** `/p/{slug}` and `/p/{slug}/share-card.png` 404 unless `status = published`. | `PublicPageController`, `ShareCardTest`, `LandingAndAuthTest`. |
+| Stripe | **Not in this phase.** No live keys, no products, no webhook endpoint. Billing fails closed when keys are absent. Price stays $299. | `BillingController::billingConfigured()`. |
+
+**Left to the owner (not code):** Cloudflare SSL/TLS mode must be **Full** (not Flexible); `cloudflared` credentials file kept `0600`; host firewall closes the app port to everything except the tunnel; a long random `PLAINPAGE_ADMIN_TOKEN_HASH` if the magic link is used; and a decision on edge rate limiting — the app itself has none on `/plain-check` or `/auth/start`, so Cloudflare rules are the place for it.
+
+**Code-level fixes in this commit:** the https session-cookie default above, and `.env.production.example` (debug off, https `APP_URL`, WorkOS values, no Stripe).
