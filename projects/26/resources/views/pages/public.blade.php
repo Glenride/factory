@@ -8,14 +8,14 @@
     <meta property="og:site_name" content="{{ config('theme.name') }}">
     <meta property="og:title" content="{{ $page->title }}">
     <meta property="og:description" content="{{ $page->metaDescription() }}">
-    <meta property="og:url" content="{{ route('page.public', $page->slug) }}">
-    <meta property="og:image" content="{{ route('page.share-card', $page->slug) }}">
+    <meta property="og:url" content="{{ rtrim(config('app.url'), '/') }}{{ route('page.public', $page->slug, false) }}">
+    <meta property="og:image" content="{{ rtrim(config('app.url'), '/') }}{{ route('page.share-card', $page->slug, false) }}">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{{ $page->title }}">
     <meta name="twitter:description" content="{{ $page->metaDescription() }}">
-    <meta name="twitter:image" content="{{ route('page.share-card', $page->slug) }}">
+    <meta name="twitter:image" content="{{ rtrim(config('app.url'), '/') }}{{ route('page.share-card', $page->slug, false) }}">
 @endsection
 
 @section('content')

@@ -15,6 +15,10 @@ use App\Http\Controllers\SettingsController;
 use App\Models\SeedPage;
 use Illuminate\Support\Facades\Route;
 
+// Tunnel / proxy health probe: cheap, no auth, no database. Used by the
+// Cloudflare tunnel monitor to tell a live app from a dead one.
+Route::get('/health', fn () => response()->json(['ok' => true]))->name('health');
+
 // Public landing page: what PlainPage is, the sample plain page, pricing.
 Route::get('/', function () {
     return view('welcome', [
